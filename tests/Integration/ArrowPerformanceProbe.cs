@@ -82,12 +82,12 @@ public sealed class ArrowPerformanceProbe : AbstractConsoleCmd
             await CardPileCmd.Add(arrow.Card, PileType.Discard, skipVisuals: true);
         }
         var room = NCombatRoom.Instance!;
-        if (room.GetNodeOrNull<ArrowHud>("JunnaArrows") is { } previous)
+        if (room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows") is { } previous)
         {
-            room.RemoveChild(previous);
+            room.SceneContainer.RemoveChild(previous);
             previous.QueueFree();
         }
-        room.AddChild(new ArrowHud { Name = "JunnaArrows" });
+        room.SceneContainer.AddChild(new ArrowHud { Name = "JunnaArrows" });
         foreach (var enemy in player.Creature.CombatState!.HittableEnemies)
         {
             await CreatureCmd.SetMaxHp(enemy, 10000);
@@ -154,7 +154,7 @@ public sealed class ArrowPerformanceProbe : AbstractConsoleCmd
     {
         CoreApi.Configuration.Update(CoreApi.Configuration.Current with { VfxLevel = CoreVfxLevel.Full });
         await Frames(5);
-        var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+        var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         var views = (System.Collections.IDictionary)AccessTools.Field(typeof(ArrowHud), "_views").GetValue(hud)!;
         var actual = (IEnumerable<ArrowDeployment>)AccessTools.Field(typeof(ArrowHud), "_displayOrder").GetValue(hud)!;
         bool order = actual.SequenceEqual(ArrowCombat.DisplayOrder());
@@ -211,7 +211,7 @@ public sealed class ArrowPerformanceProbe : AbstractConsoleCmd
         if (visible != 4) throw new InvalidOperationException("Unexpected visible hand cards");
     }
 
-    private static int Roots() => NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows")
+    private static int Roots() => NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows")
         .FindChildren("*", "Control", true, false).OfType<Control>().Count(node => node.HasNode("TiltedFrame"));
     private static async Task Frames(int count)
     {

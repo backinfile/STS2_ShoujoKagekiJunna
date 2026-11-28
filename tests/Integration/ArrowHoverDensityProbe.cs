@@ -92,13 +92,13 @@ public sealed class ArrowHoverDensityProbe : AbstractConsoleCmd
         var card = CardCatalog.Create("JB03", player);
         await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player);
         await TestGameApi.PaidPlay(context, card, target);
-        var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+        var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         for (int attempt = 0; attempt < 20 && !SnapshotHasCard(); attempt++)
         {
             Hover(player, "enemy");
             await Task.Delay(150);
         }
-        var preview = hud.GetNode<Control>("JunnaArrowHoverPreview").GetChildren().OfType<NCard>()
+        var preview = NCombatRoom.Instance!.GetNode<Control>("JunnaArrowHoverPreview").GetChildren().OfType<NCard>()
             .Single(node => node.IsVisibleInTree() && node.Model == card);
         var label = preview.GetNode<RichTextLabel>("%DescriptionLabel");
         var checks = new List<object>();
@@ -125,7 +125,7 @@ public sealed class ArrowHoverDensityProbe : AbstractConsoleCmd
         Directory.CreateDirectory(Path.GetDirectoryName(report)!);
         File.WriteAllText(report, JsonSerializer.Serialize(checks));
 
-        bool SnapshotHasCard() => hud.GetNodeOrNull<Control>("JunnaArrowHoverPreview")?.GetChildren().OfType<NCard>()
+        bool SnapshotHasCard() => NCombatRoom.Instance!.GetNodeOrNull<Control>("JunnaArrowHoverPreview")?.GetChildren().OfType<NCard>()
             .Any(node => node.IsVisibleInTree() && node.Model == card) == true;
     }
 
@@ -160,7 +160,7 @@ public sealed class ArrowHoverDensityProbe : AbstractConsoleCmd
         File.WriteAllText(Path.Combine(directory, "check-" + count + (self ? "-player" : "") + ".json"), JsonSerializer.Serialize(snapshot, new JsonSerializerOptions { WriteIndented = true }));
         if (!check) return;
         var room = NCombatRoom.Instance!;
-        var hud = room.GetNode<ArrowHud>("JunnaArrows");
+        var hud = room.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         var preview = (Control?)AccessTools.Field(typeof(ArrowHud), "_hoverPreview").GetValue(hud);
         var cards = preview?.GetChildren().OfType<NCard>().Where(card => card.IsVisibleInTree()).ToArray() ?? [];
         var canvas = hud.GetViewportRect();
@@ -253,7 +253,7 @@ public sealed class ArrowHoverDensityProbe : AbstractConsoleCmd
         Hover(player, "enemy");
         await Task.Delay(700);
         var room = NCombatRoom.Instance!;
-        var hud = room.GetNode<ArrowHud>("JunnaArrows");
+        var hud = room.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         var preview = (Control)AccessTools.Field(typeof(ArrowHud), "_hoverPreview").GetValue(hud)!;
         var enemy = room.GetCreatureNode(player.Creature.CombatState!.HittableEnemies.First())!.Hitbox.GetGlobalRect();
         var rect = preview.GetGlobalRect();
@@ -277,7 +277,7 @@ public sealed class ArrowHoverDensityProbe : AbstractConsoleCmd
     private static void Hover(Player player, string mode)
     {
         var room = NCombatRoom.Instance!;
-        var hud = room.GetNodeOrNull<ArrowHud>("JunnaArrows");
+        var hud = room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
         Control? anchor = mode switch {
             "player" => room.GetCreatureNode(player.Creature)!.Hitbox,
             "enemy" => room.GetCreatureNode(player.Creature.CombatState!.HittableEnemies.First())!.Hitbox,
@@ -320,7 +320,7 @@ public sealed class ArrowHoverDensityProbe : AbstractConsoleCmd
     private static object Snapshot()
     {
         var room = NCombatRoom.Instance!;
-        var hud = room.GetNodeOrNull<ArrowHud>("JunnaArrows");
+        var hud = room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
         if (hud == null) return new { deployed = 0, cardCount = 0, physicalTotal = 0, total = 0,
             index = 0, counter = "", cache = 0, preview = (object?)null, cards = Array.Empty<object>() };
         var preview = (Control?)AccessTools.Field(typeof(ArrowHud), "_hoverPreview").GetValue(hud);

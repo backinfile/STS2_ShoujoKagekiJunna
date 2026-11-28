@@ -54,7 +54,7 @@ public partial class KnowledgeHoverLinks : Control
             holder = candidate;
             break;
         }
-        var arrowHud = room.GetNodeOrNull<ArrowHud>("JunnaArrows");
+        var arrowHud = room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
         var arrows = arrowHud?.CardAnchors.ToArray() ?? [];
         var hoveredArrow = arrows.FirstOrDefault(pair => pair.Frame == hovered ||
             hovered != null && pair.Frame.IsAncestorOf(hovered));

@@ -137,8 +137,8 @@ public static partial class ArrowCombat
     private static void EnsureHud()
     {
         var room = NCombatRoom.Instance;
-        if (room != null && room.GetNodeOrNull<ArrowHud>("JunnaArrows") == null)
-            room.AddChild(new ArrowHud { Name = "JunnaArrows" });
+        if (room != null && room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows") == null)
+            room.SceneContainer.AddChild(new ArrowHud { Name = "JunnaArrows" });
     }
 
     private static async Task Place(ArrowDeployment arrow, Func<Task> move, bool generated = false)
@@ -246,7 +246,7 @@ public static partial class ArrowCombat
         int minimum = chain is { Completions: >= MaxStardustCompletions } ? 1 : 0;
         int previousRemaining = arrow.Remaining;
         arrow.Remaining = Math.Max(minimum, arrow.Remaining - Math.Max(0, turns));
-        var hud = NCombatRoom.Instance?.GetNodeOrNull<ArrowHud>("JunnaArrows");
+        var hud = NCombatRoom.Instance?.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
         if (arrow.Remaining != previousRemaining) hud?.CountdownChanged(arrow);
         if (arrow.Remaining > 0) return;
         // Ready arrows complete even when their target is temporarily unavailable.

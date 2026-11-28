@@ -146,14 +146,15 @@ public partial class ArrowHud
 
     private void EnsureHoverPreview()
     {
+        var room = NCombatRoom.Instance!;
         if (_hoverPreview != null)
         {
             // Godot GUI picking follows sibling order, independently of visual ZIndex.
-            if (_hoverPreview.GetIndex() != GetChildCount() - 1) MoveChild(_hoverPreview, GetChildCount() - 1);
+            if (_hoverPreview.GetIndex() != room.GetChildCount() - 1) room.MoveChild(_hoverPreview, room.GetChildCount() - 1);
             return;
         }
         _hoverPreview = new Control { Name = "JunnaArrowHoverPreview", MouseFilter = MouseFilterEnum.Stop, ZIndex = 20, Visible = false };
-        AddChild(_hoverPreview);
+        room.AddChild(_hoverPreview);
         _previewCount = MakeLabel("CardIndex", Vector2.Zero, new(110, 28), 22);
         _previewCount.AddThemeColorOverride("font_color", new Color("D0B775"));
         _previewCount.ZIndex = 30;
@@ -214,7 +215,9 @@ public partial class ArrowHud
     private void LayoutHoverPreview(Control anchor, bool animate = false)
     {
         var canvas = GetViewportRect().Size;
+        var shakeOffset = GlobalPosition - NCombatRoom.Instance!.GlobalPosition;
         var anchorRect = anchor.GetGlobalRect();
+        anchorRect.Position -= shakeOffset;
         int focus = _previewIndex - _previewStart;
         var layout = (canvas, anchorRect, focus, _hoverArrows.Count, _previewCards.Count);
         bool obstaclesChanged = false;
@@ -236,7 +239,9 @@ public partial class ArrowHud
         foreach (var creature in NCombatRoom.Instance!.CreatureNodes)
         {
             if (!creature.Entity.IsAlive) continue;
-            AddObstacle(creature.Hitbox.GetGlobalRect().GrowIndividual(24, 110, 24, 12));
+            var hitbox = creature.Hitbox.GetGlobalRect();
+            hitbox.Position -= shakeOffset;
+            AddObstacle(hitbox.GrowIndividual(24, 110, 24, 12));
         }
         int creatureObstacles = obstacleCount;
         foreach (var set in NGame.Instance?.HoverTipsContainer?.GetChildren().OfType<NHoverTipSet>() ?? [])

@@ -3,6 +3,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using ShoujoKagekiJunna.Models;
 
 namespace ShoujoKagekiJunna.Combat;
@@ -65,6 +66,15 @@ public partial class ArrowHud : Control
 
     public override void _Ready()
     {
+        // Keep the HUD's original canvas coordinates and icon size at the encounter's resting camera pose.
+        // The scene parent then supplies the same hit shake to the arrows, creatures and intent controls.
+        var scene = GetParent<Control>();
+        var shake = NGame.Instance!.GetNode<NScreenShake>("ScreenShake");
+        var rest = scene.GetTransform();
+        rest.Origin += shake.Get(NScreenShake.PropertyName._originalTargetPosition).AsVector2() - scene.Position;
+        var inverse = rest.AffineInverse();
+        Scale = inverse.Scale;
+        Position = inverse.Origin;
         CombatManager.Instance.StateTracker.CombatStateChanged += InvalidateHoverPreviews;
         MouseFilter = MouseFilterEnum.Ignore;
         ZIndex = 0;
@@ -138,7 +148,9 @@ public partial class ArrowHud : Control
         var reference = inventory.GetTransform();
         reference.Origin = inventory.GetDefaultPosition();
         var stableTransform = inventory.GetParent<CanvasItem>().GetGlobalTransform() * reference;
-        return LocalPoint(stableTransform * (first.Position + first.Size * .5f + Vector2.Down * rowStep)).Y;
+        var room = GetParent().GetParent<NCombatRoom>();
+        return (room.GetGlobalTransform().AffineInverse() * stableTransform
+            * (first.Position + first.Size * .5f + Vector2.Down * rowStep)).Y;
     }
 
     private Vector2 LocalPoint(Vector2 global) => GetGlobalTransform().AffineInverse() * global;

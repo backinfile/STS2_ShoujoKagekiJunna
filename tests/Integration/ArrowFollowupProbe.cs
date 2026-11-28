@@ -122,7 +122,7 @@ public sealed class ArrowFollowupProbe : AbstractConsoleCmd
 
         // Drive the actual HUD after one deployment disappears and another target moves.
         for (int i = 0; i < 3; i++) await CardActions.Fly(context, player, 1, targets[i % targets.Length]);
-        var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+        var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         await Task.Delay(500);
         hud.SetProcess(false);
         try
@@ -318,7 +318,7 @@ public sealed class ArrowCadenceProbe : AbstractConsoleCmd
         for (int i = 0; i < 60 && effect == null; i++)
         {
             await Task.Delay(20);
-            hud = room.GetNodeOrNull<ArrowHud>("JunnaArrows");
+            hud = room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
             effect = hud?.GetChildren().OfType<ArrowDeploymentVfx>().FirstOrDefault();
         }
         double leadSeconds = watch.Elapsed.TotalSeconds;

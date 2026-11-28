@@ -25,7 +25,7 @@ public sealed class ArrowPortraitCommand : AbstractConsoleCmd
         if (player?.PlayerCombatState == null) return new(false, "Combat required");
         if (args.Contains("hover"))
         {
-            var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+            var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
             var frame = hud.GetChildren().OfType<Control>().First(child => child.HasNode("TiltedFrame/Portrait"))
                 .GetNode<Control>("TiltedFrame");
             var position = frame.GetGlobalTransform() * (frame.Size * .5f);
@@ -81,7 +81,7 @@ public sealed class ArrowPortraitCommand : AbstractConsoleCmd
                 node.Position = new Vector2(850, 320);
                 node.Scale = Vector2.One * .8f;
                 var cardPolygon = node.Body.GetNode<Polygon2D>("JunnaArrowCard/ArrowPortrait");
-                var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+                var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
                 var hudPolygon = hud.GetChildren().OfType<Control>().Last(child => child.HasNode("TiltedFrame/Portrait"))
                     .GetNode<Polygon2D>("TiltedFrame/Portrait");
                 foreach (var (name, polygon) in new[] { ("card", cardPolygon), ("hud", hudPolygon) })

@@ -59,7 +59,7 @@ public sealed class ArrowSpeedProbe : AbstractConsoleCmd
         var watch = Stopwatch.StartNew();
         await TestGameApi.PaidPlay(context, star, target);
         double deploymentSeconds = watch.Elapsed.TotalSeconds;
-        var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+        var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         var effects = hud.GetChildren().OfType<ArrowDeploymentVfx>().ToArray();
         int activeAfterPlay = effects.Length;
         bool ownsFlyingCard = effects.Any(e => e.GetChildren()

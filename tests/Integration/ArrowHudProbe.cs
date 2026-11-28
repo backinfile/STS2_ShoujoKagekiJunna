@@ -68,7 +68,7 @@ public static class ArrowHudProbe
         if (args.FirstOrDefault() == "info")
         {
             var room = NCombatRoom.Instance!;
-            var hud = room.GetNodeOrNull<ArrowHud>("JunnaArrows");
+            var hud = room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
             var orb = NOrb.Create(true);
             room.AddChild(orb);
             var bounds = orb.GetNode<Control>("Bounds");
@@ -110,8 +110,8 @@ public static class ArrowHudProbe
         if (scenario == "clear") return;
         // Preview the current source SVG directly, without building a resource pack.
         var room = NCombatRoom.Instance!;
-        var hud = room.GetNodeOrNull<ArrowHud>("JunnaArrows");
-        if (hud == null) room.AddChild(hud = new ArrowHud { Name = "JunnaArrows" });
+        var hud = room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
+        if (hud == null) room.SceneContainer.AddChild(hud = new ArrowHud { Name = "JunnaArrows" });
         foreach (var (field, file) in new[] { ("_frame", "floating_arrow_c1.svg"), ("_groupFrame", "floating_arrow_group_a.svg") })
         {
             using var frameImage = new Image();

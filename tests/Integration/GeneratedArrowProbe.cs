@@ -66,7 +66,7 @@ public sealed class GeneratedArrowProbe : AbstractConsoleCmd
             Verify("Meteor: generation and deployment return within 0.35 seconds", watch.Elapsed.TotalSeconds < .35, watch.Elapsed.TotalSeconds);
             Events("Meteor", 1);
             var meteor = ArrowCombat.Deployed.Single();
-            int meteorVisuals = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows").GetChildren().OfType<ArrowDeploymentVfx>().Count();
+            int meteorVisuals = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows").GetChildren().OfType<ArrowDeploymentVfx>().Count();
             Verify("Meteor: actual deployment visual survives early return", meteorVisuals == 1, meteorVisuals);
             Verify("Meteor: countdown and target are intact", meteor.Remaining == 2 && meteor.Target == target, meteor.Remaining);
             await ArrowCombat.Accelerate(context, meteor, 99);
@@ -94,12 +94,12 @@ public sealed class GeneratedArrowProbe : AbstractConsoleCmd
             Verify("Stardust: two free children, one hit and parent exhaust", children.Length == 2 && children.All(a => a.Remaining == 3 && a.Target == target) &&
                 hp - target.CurrentHp == 25 && player.PlayerCombatState.Energy == 26 && star.Pile?.Type == PileType.Exhaust,
                 new { children = children.Length, damage = hp - target.CurrentHp, player.PlayerCombatState.Energy });
-            int childVisuals = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows").GetChildren().OfType<ArrowDeploymentVfx>().Count();
+            int childVisuals = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows").GetChildren().OfType<ArrowDeploymentVfx>().Count();
             Verify("Stardust: child visuals continue together after resolution", childVisuals == 2, childVisuals);
             foreach (var child in children) await ArrowCombat.Accelerate(context, child, 99);
             Verify("Stardust: early child completion preserves all descendants", ArrowCombat.Deployed.Count == 4, ArrowCombat.Deployed.Count);
             await Task.Delay(1200);
-            var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+            var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
             Verify("all finished generation and release nodes are reclaimed", !hud.GetChildren().Any(n => n is ArrowDeploymentVfx or ArrowReleaseVfx),
                 hud.GetChildren().Count(n => n is ArrowDeploymentVfx or ArrowReleaseVfx));
             var configuration = CoreApi.Configuration.Current;

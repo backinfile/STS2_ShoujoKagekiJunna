@@ -40,7 +40,7 @@ public sealed class KnowledgeLinksProbe : AbstractConsoleCmd
         var effect = NCombatRoom.Instance!.GetNode<KnowledgeHoverLinks>("JunnaKnowledgeLinks");
         if (args[0] is "arrow-hover" or "arrow-unhover")
         {
-            var hud = NCombatRoom.Instance.GetNode<ArrowHud>("JunnaArrows");
+            var hud = NCombatRoom.Instance.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
             var frame = hud.FindChildren("TiltedFrame", "", true, false).OfType<Control>().ElementAt(args.Length > 1 ? int.Parse(args[1]) : 0);
             var point = args[0] == "arrow-hover" ? frame.GetGlobalTransformWithCanvas() * frame.PivotOffset : new Vector2(900, 700);
             frame.GetViewport().PushInput(new InputEventMouseMotion { Position = point, GlobalPosition = point }, true);
@@ -120,7 +120,7 @@ public sealed class KnowledgeLinksProbe : AbstractConsoleCmd
         var frames = room.Ui.Hand.ActiveHolders
             .Where(holder => holder.CardNode is { Visibility: ModelVisibility.Visible })
             .Select(holder => (Frame: holder.CardNode!.GetNode<Control>("%Frame"), Arrow: false)).ToList();
-        if (room.GetNodeOrNull<ArrowHud>("JunnaArrows") is { } arrowHud)
+        if (room.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows") is { } arrowHud)
             frames.AddRange(arrowHud.FindChildren("TiltedFrame", "", true, false)
                 .OfType<Control>().Where(frame => frame.IsVisibleInTree()).Select(frame => (frame, true)));
         var pileIcons = new[] { room.Ui.DrawPile.GetNode<TextureRect>("Icon"),

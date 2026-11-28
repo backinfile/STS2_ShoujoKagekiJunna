@@ -55,7 +55,7 @@ public sealed class ArrowPivotProbe : AbstractConsoleCmd
         await CardActions.Fly(context, player, 1, targets[0]);
         var arrow = ArrowCombat.Deployed.Single();
         await Task.Delay(1200);
-        var hud = NCombatRoom.Instance!.GetNode<ArrowHud>("JunnaArrows");
+        var hud = NCombatRoom.Instance!.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         var views = (IDictionary)AccessTools.Field(typeof(ArrowHud), "_views").GetValue(hud)!;
         var view = views[arrow]!;
         var root = (Control)view.GetType().GetProperty("Root")!.GetValue(view)!;

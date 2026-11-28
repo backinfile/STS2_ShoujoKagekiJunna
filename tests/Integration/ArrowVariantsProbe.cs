@@ -28,7 +28,7 @@ public sealed class ArrowVariantsProbe : AbstractConsoleCmd
         string mode = args.FirstOrDefault() ?? "after";
         if (mode == "status")
         {
-            var hud = NCombatRoom.Instance!.GetNodeOrNull<ArrowHud>("JunnaArrows");
+            var hud = NCombatRoom.Instance!.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
             return new(true, JsonSerializer.Serialize(new {
                 deployed = ArrowCombat.Deployed.Count,
                 deployments = hud?.GetChildren().OfType<ArrowDeploymentVfx>().Count() ?? 0,
@@ -153,7 +153,7 @@ public sealed class ArrowVariantsProbe : AbstractConsoleCmd
             Write();
             continue;
 
-            ArrowHud? Hud() => NCombatRoom.Instance!.GetNodeOrNull<ArrowHud>("JunnaArrows");
+            ArrowHud? Hud() => NCombatRoom.Instance!.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
             async Task Play()
             {
                 if (scenario == "meteor") { await CardActions.Fly(context, player, 7, targets[0]); return; }

@@ -76,9 +76,13 @@ public partial class ArrowHud
     public override void _ExitTree()
     {
         CombatManager.Instance.StateTracker.CombatStateChanged -= InvalidateHoverPreviews;
-        ClearHoverPreview();
+        if (GodotObject.IsInstanceValid(_hoverPreview))
+        {
+            ClearHoverPreview();
+            foreach (var arrow in _previewCache.Keys.ToArray()) RemovePreviewCard(arrow);
+            _hoverPreview!.QueueFree();
+        }
         ClearDamageForecasts();
-        foreach (var arrow in _previewCache.Keys.ToArray()) RemovePreviewCard(arrow);
         foreach (var arrow in _deployments.Keys.ToArray()) FinishDeployment(arrow);
     }
 }

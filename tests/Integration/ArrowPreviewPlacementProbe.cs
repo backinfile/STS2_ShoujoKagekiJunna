@@ -30,7 +30,7 @@ public sealed class ArrowPreviewPlacementProbe : AbstractConsoleCmd
     private static async Task Run(Player player, bool demo)
     {
         var room = NCombatRoom.Instance!;
-        var hud = room.GetNode<ArrowHud>("JunnaArrows");
+        var hud = room.SceneContainer.GetNode<ArrowHud>("JunnaArrows");
         var viewport = room.GetViewport();
         var tree = room.GetTree();
         var enemy = room.GetCreatureNode(player.Creature.CombatState!.HittableEnemies.First())!.Hitbox;
