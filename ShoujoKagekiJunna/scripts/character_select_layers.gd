@@ -28,22 +28,26 @@ const CURTAIN_OUTLINE = [Vector2(1205, 0), Vector2(1240, 28), Vector2(1280, 55),
 	Vector2(1640, 283), Vector2(1672, 303), Vector2(1672, 0)]
 const ARM_PIVOT = Vector2(1060.0, 685.0)
 const BOW_GEM = Vector2(339.0, 907.0)
+const STAGE_RAIL_START = Vector2(950.0, ART_SIZE.y)
+const STAGE_RAIL_END = Vector2(ART_SIZE.x, 788.0)
+const STAGE_RAIL_SLOPE = (STAGE_RAIL_END.y - STAGE_RAIL_START.y) / (STAGE_RAIL_END.x - STAGE_RAIL_START.x)
 # Normalized downward edge displacement from the opening of the Anime Motion I2V take.
 const CAPE_FOLLOW_SAMPLES = [0.0, 0.11, 0.28, 0.52, 0.78, 1.0]
 const ARM_ATTACHMENT = [Vector2(980, 715), Vector2(1000, 686), Vector2(1030, 671),
 	Vector2(1060, 663), Vector2(1090, 661), Vector2(1100, 678), Vector2(1108, 710), Vector2(1106, 739)]
-const RIGHT_STRING_START = Vector2(1110.0, 722.2)
-const RIGHT_STRING_END = Vector2(1300.0, 674.36)
-const LEFT_STRING_START = Vector2(374.0, 878.4236)
-const LEFT_STRING_END = Vector2(1037.0, 681.3381)
+const BOW_STRING_START = Vector2(390.0, 870.0)
+const BOW_STRING_END = Vector2(1300.0, 674.36)
 const BOW_POINTS = [Vector2(337, 906), Vector2(416, 871), Vector2(600, 871),
 	Vector2(800, 870), Vector2(930, 844), Vector2(1120, 779), Vector2(1290, 736)]
 const PIECES = [
-	{"name": "Fringe", "kind": 1, "rect": Rect2(918, 355, 86, 82), "follow": Vector2.ZERO},
-	{"name": "Ponytail", "kind": 2, "rect": Rect2(1386, 355, 92, 84), "follow": Vector2.ZERO},
-	{"name": "CapeRim", "kind": 3, "rect": Rect2(1466, 346, 210, 103), "follow": Vector2(-0.5, 5.0)},
-	{"name": "LowerCape", "kind": 5, "rect": Rect2(1330, 530, 366, 250), "follow": Vector2(-0.5, 3.5)},
-	{"name": "FurHem", "kind": 4, "rect": Rect2(1461, 741, 179, 103), "follow": Vector2(-0.25, 2.0)}]
+	{"name": "Fringe", "kind": 1, "rect": Rect2(918, 355, 86, 82)},
+	{"name": "Ponytail", "kind": 2, "rect": Rect2(1386, 355, 92, 84)},
+	{"name": "CapeRim", "kind": 3, "rect": Rect2(1466, 346, 210, 103),
+		"follow": Vector2(-0.5, 5.0), "sway": Vector2(2.0, 11.0), "phase": 0.2},
+	{"name": "LowerCape", "kind": 5, "rect": Rect2(1330, 530, 366, 250),
+		"follow": Vector2(-0.5, 3.5), "sway": Vector2(3.0, 8.0), "phase": 1.4 + PI},
+	{"name": "FurHem", "kind": 4, "rect": Rect2(1461, 741, 179, 103),
+		"follow": Vector2(-0.25, 2.0), "sway": Vector2(2.0, 6.0), "phase": -0.7}]
 
 @export_range(0.0, 2.0, 0.1) var breathing_strength = 0.5
 
@@ -53,8 +57,7 @@ var _pieces: Array[Dictionary] = []
 var _body: Dictionary = {}
 var _arm_layer: Dictionary = {}
 var _arm_weights = PackedFloat32Array()
-var _right_string: Polygon2D
-var _left_string: Polygon2D
+var _bow_string: Polygon2D
 var _character: Node2D
 var _bow_glint: Sprite2D
 
@@ -79,6 +82,8 @@ func _ready():
 	_character.name = "Character"
 	add_child(_character)
 	_add_body()
+	# The arm cutout covers the middle of the same taut cord.
+	_add_bow_string()
 	_add_arm_layer()
 	for definition in PIECES:
 		_add_piece(definition)
@@ -87,7 +92,7 @@ func _ready():
 	var stage = Polygon2D.new()
 	stage.name = "StageForeground"
 	stage.texture = ORIGINAL
-	stage.polygon = PackedVector2Array([Vector2(950, 941), Vector2(1672, 788), Vector2(1672, 941)])
+	stage.polygon = PackedVector2Array([STAGE_RAIL_START, STAGE_RAIL_END, ART_SIZE])
 	stage.uv = stage.polygon
 	add_child(stage)
 
@@ -163,18 +168,14 @@ func _add_body():
 	y_cuts.append(ART_SIZE.y)
 	_body = _grid_patch("Actor", x_cuts, y_cuts)
 	_body.node.material = _layer_material(0)
-	_left_string = _add_bow_string("LeftBowString", true)
-	_right_string = _add_bow_string("RightBowString", false)
 
-func _add_bow_string(node_name: String, left: bool) -> Polygon2D:
-	var cord = Polygon2D.new()
-	cord.name = node_name
-	cord.color = Color(0.68, 0.50, 0.55, 1.0) if left else Color(0.48, 0.36, 0.39, 1.0)
-	cord.material = ShaderMaterial.new()
-	cord.material.shader = STRING_SHADER
-	cord.material.set_shader_parameter("left_string", left)
-	_character.add_child(cord)
-	return cord
+func _add_bow_string():
+	_bow_string = Polygon2D.new()
+	_bow_string.name = "BowString"
+	_bow_string.color = Color(0.68, 0.50, 0.55, 1.0)
+	_bow_string.material = ShaderMaterial.new()
+	_bow_string.material.shader = STRING_SHADER
+	_character.add_child(_bow_string)
 
 func _add_arm_layer():
 	# A cutout has no skirt pixels: shared vertices cannot pull the outfit.
@@ -229,7 +230,7 @@ func _arm_weight(point: Vector2) -> float:
 	for index in range(BOW_POINTS.size() - 1):
 		bow_weight = maxf(bow_weight, _segment_weight(point, BOW_POINTS[index], BOW_POINTS[index + 1], 70.0, 100.0))
 	weight = maxf(weight, bow_weight)
-	# Both visible string sections share the bow's rigid rotation.
+	# Keep the motion weights around the cuff and original cord footprint.
 	weight = maxf(weight, _segment_weight(point, Vector2(374, 864), Vector2(1037, 683), 36.0, 64.0))
 	weight = maxf(weight, _segment_weight(point, Vector2(1112, 722), Vector2(1250, 686), 36.0, 64.0))
 	# The bow disappears behind the fixed fur collar on the right.
@@ -291,17 +292,17 @@ func _head_transform(seconds: float) -> Transform2D:
 	var shift = Vector2(0.0, -0.8) * amount
 	return Transform2D(angle, HEAD_PIVOT - HEAD_PIVOT.rotated(angle) + shift)
 
-func _update_bow_string(cord: Polygon2D, start: Vector2, finish: Vector2, motion: Transform2D, breath: float):
-	var string_start = motion * start
-	var string_end = motion * finish
+func _update_bow_string(motion: Transform2D, breath: float):
+	var string_start = motion * BOW_STRING_START
+	var string_end = motion * BOW_STRING_END
 	var tangent = (string_end - string_start).normalized()
 	var normal = Vector2(-tangent.y, tangent.x) * 3.0
-	cord.polygon = PackedVector2Array([string_start - tangent * 2.0 - normal,
+	_bow_string.polygon = PackedVector2Array([string_start - tangent * 2.0 - normal,
 		string_end + tangent * 2.0 - normal, string_end + tangent * 2.0 + normal,
 		string_start - tangent * 2.0 + normal])
-	cord.material.set_shader_parameter("string_start", string_start)
-	cord.material.set_shader_parameter("string_end", string_end)
-	cord.material.set_shader_parameter("breath_amount", breath)
+	_bow_string.material.set_shader_parameter("string_start", string_start)
+	_bow_string.material.set_shader_parameter("string_end", string_end)
+	_bow_string.material.set_shader_parameter("breath_amount", breath)
 
 func _add_piece(definition: Dictionary):
 	var bounds: Rect2 = definition.rect
@@ -315,7 +316,7 @@ func _add_piece(definition: Dictionary):
 		y_cuts.append((bounds.position + bounds.size * Vector2(0.0, float(row) / rows)).y)
 	var piece = _grid_patch(definition.name, x_cuts, y_cuts)
 	if definition.kind == 1 or definition.kind == 2:
-		# Hair follows the head before its independent tip motion is added.
+		# Hair follows the head as a single layer.
 		piece.breath.fill(Vector2.ZERO)
 		piece.shoulders.fill(Vector2.ZERO)
 		piece.head_weights.fill(1.0)
@@ -375,8 +376,7 @@ func _piece_weight(kind: int, point: Vector2) -> float:
 		return smoothstep(1470.0, 1550.0, point.x) * (1.0 - smoothstep(370.0, 445.0, point.y))
 	if kind == 4:
 		return smoothstep(1465.0, 1605.0, point.x) * smoothstep(745.0, 795.0, point.y)
-	# A separate, slower wave on the lower red fold. Its attachment to the
-	# body and white fur stays still; the existing four motions are unchanged.
+	# Pin the lower red fold where it meets the body and white fur.
 	var hem = 702.0 + (point.x - 1400.0) * 0.21
 	return smoothstep(1360.0, 1580.0, point.x) * smoothstep(550.0, 650.0, point.y) \
 		* (1.0 - smoothstep(hem - 24.0, hem, point.y))
@@ -395,8 +395,7 @@ func _process(delta):
 	var arm_transform = _arm_breath_transform(_elapsed) * _arm_transform(_elapsed)
 	_bow_glint.position = arm_transform * BOW_GEM
 	_bow_glint.modulate.a = 0.52 * smoothstep(0.87, 1.10, _elapsed) * (1.0 - smoothstep(1.10, 1.40, _elapsed))
-	_update_bow_string(_left_string, LEFT_STRING_START, LEFT_STRING_END, arm_transform, breath_amount)
-	_update_bow_string(_right_string, RIGHT_STRING_START, RIGHT_STRING_END, arm_transform, breath_amount)
+	_update_bow_string(arm_transform, breath_amount)
 	(_body.node as Polygon2D).polygon = _breathing_points(_body, breath_amount, shoulder_amount, head_transform)
 	var arm_points = _breathing_points(_arm_layer, breath_amount, shoulder_amount, head_transform)
 	for index in range(arm_points.size()):
@@ -405,12 +404,28 @@ func _process(delta):
 		arm_points[index] = arm_points[index].lerp(arm_transform * _arm_layer.rest[index], _arm_weights[index])
 	(_arm_layer.node as Polygon2D).polygon = arm_points
 	var cape_follow = _cape_follow(_elapsed)
+	var cape_phase = fposmod(_elapsed, BREATH_PERIOD) * TAU / BREATH_PERIOD
+	# Keep the opening follow readable as the continuous sway fades in.
+	var cape_sway = smoothstep(0.8, 1.8, _elapsed)
 	for piece in _pieces:
 		var points = _breathing_points(piece, breath_amount, shoulder_amount, head_transform)
-		var follow: Vector2 = piece.definition.follow * cape_follow
-		if not follow.is_zero_approx():
+		var definition: Dictionary = piece.definition
+		if definition.has("sway"):
+			var rest: PackedVector2Array = piece.rest
+			var bounds: Rect2 = definition.rect
+			var amplitude: Vector2 = definition.sway * cape_sway
+			var phase: float = cape_phase + definition.phase
+			var follow: Vector2 = definition.follow * cape_follow
 			for index in range(points.size()):
-				points[index] += follow * piece.weights[index]
+				var point = rest[index]
+				var span = (point.x - bounds.position.x) / bounds.size.x
+				var wave = phase - span * 0.65
+				var sway = Vector2(sin(wave), sin(wave - 0.35)) * amplitude
+				if definition.kind == 4:
+					# Keep the fur edge pinned where the stage rail covers it.
+					var rail_y = STAGE_RAIL_START.y + (point.x - STAGE_RAIL_START.x) * STAGE_RAIL_SLOPE
+					sway *= smoothstep(12.0, 28.0, rail_y - point.y)
+				points[index] += (follow + sway) * piece.weights[index]
 		(piece.node as Polygon2D).polygon = points
 
 func _fit_to_viewport():

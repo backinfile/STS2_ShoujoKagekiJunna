@@ -43,7 +43,7 @@ for filename, source in {
 
 characters = {
     'JUNNA.title': '星见纯那', 'JUNNA.titleObject': '星见纯那',
-    'JUNNA.description': '圣翔音乐学园第99期生。',
+    'JUNNA.description': '此刻站在这里的我，才是耀眼的主角——星见纯那！',
     'JUNNA.pronounSubject': '她', 'JUNNA.pronounObject': '她',
     'JUNNA.pronounPossessive': '她的', 'JUNNA.possessiveAdjective': '她的',
     'JUNNA.cardsModifierTitle': '星见纯那卡牌',
