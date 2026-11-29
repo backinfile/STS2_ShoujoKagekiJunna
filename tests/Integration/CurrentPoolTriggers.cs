@@ -358,12 +358,20 @@ internal sealed partial class AuditScenario
             Check("牢笼动态接纳新飞矢目标", await Damage(), 5);
             var second = await Add("JA38"); await Play(second);
             await Play(await Add(Id, upgrade: upgraded));
+            var power = player.Creature.GetPower<JunnaCagedPower>()!;
+            Check("重复打出牢笼累加持续回合", power.Amount, 2);
             Check("同目标飞矢及重复牢笼不重复减伤", await Damage(), 5);
+
+            await power.AfterSideTurnEnd(_context, CombatSide.Player, [player.Creature]);
+            Check("玩家回合结束不扣牢笼层数", power.Amount, 2);
+            await power.AfterSideTurnEnd(_context, CombatSide.Enemy, _enemies);
+            Check("第一个敌方回合结束扣一层牢笼", player.Creature.GetPower<JunnaCagedPower>()?.Amount, 1);
+            Check("牢笼第二回合继续减伤", await Damage(), 5);
+
             ArrowCombat.Cancel(first); ArrowCombat.Cancel(second);
             Check("飞矢离场动态解除减伤", await Damage(), 10);
-            var power = player.Creature.GetPower<JunnaCagedPower>()!;
             await power.AfterSideTurnEnd(_context, CombatSide.Enemy, _enemies);
-            Check("敌方回合结束移除牢笼", player.Creature.GetPower<JunnaCagedPower>() == null, true);
+            Check("第二个敌方回合结束移除牢笼", player.Creature.GetPower<JunnaCagedPower>() == null, true);
         }
         if (Id == "JA205")
         {

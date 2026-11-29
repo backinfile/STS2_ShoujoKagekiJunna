@@ -766,6 +766,9 @@
       ]
     },
     "U_CARD_013": {
+      "fields": {
+        "Turns": "N1"
+      },
       "tips": [
         "Arrow"
       ],
