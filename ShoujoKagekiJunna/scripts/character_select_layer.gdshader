@@ -19,14 +19,21 @@ void vertex() {
 	layer_modulate = COLOR;
 }
 
-float left_cord_mask(vec2 uv, vec2 pixel_size) {
-	vec2 point = uv / pixel_size;
-	float distance = abs(point.y + point.x * 0.29726316 - 989.6) / 1.043249;
-	vec3 color = texture(original_art, uv).rgb;
-	// Preserve the warm wooden bow and gold cuff where the cord crosses them.
-	float cord_color = 1.0 - smoothstep(0.04, 0.08, color.g - color.b);
-	return (1.0 - smoothstep(5.0, 8.0, distance)) * cord_color
-		* (1.0 - smoothstep(982.0, 990.0, point.x));
+float left_cord_offset(vec2 point) {
+	return point.y + point.x * 0.29726316 - 989.6;
+}
+
+float left_cord_mask(vec2 point, vec3 color) {
+	float distance = abs(left_cord_offset(point)) / 1.043249;
+	// Follow the upper rim where the painted cord ran close to the bow tip.
+	float bow_edge = 868.0 - (point.x - 408.0) * 0.20;
+	bow_edge -= max(0.0, point.x - 453.0) * 0.10;
+	float clear_of_bow = 1.0 - smoothstep(-0.5, 1.0, point.y - bow_edge);
+	clear_of_bow = mix(clear_of_bow, 1.0, smoothstep(510.0, 530.0, point.x));
+	float gold_cuff = smoothstep(0.09, 0.16, color.g - color.b) * smoothstep(970.0, 980.0, point.x);
+	return (1.0 - smoothstep(5.0, 8.0, distance)) * clear_of_bow
+		* smoothstep(403.0, 410.0, point.x)
+		* (1.0 - smoothstep(982.0, 990.0, point.x)) * (1.0 - gold_cuff);
 }
 
 float arm_coverage(vec2 uv, vec2 pixel_size) {
@@ -50,23 +57,23 @@ float arm_coverage(vec2 uv, vec2 pixel_size) {
 	float distance = abs(point.y + point.x * 0.2517857 - 1002.3) / 1.03121;
 	float string_mask = (1.0 - smoothstep(3.0, 5.0, distance)) * (1.0 - lining)
 		* smoothstep(1105.0, 1111.0, point.x) * (1.0 - smoothstep(1253.0, 1260.0, point.x));
-	return coverage * (1.0 - string_mask) * (1.0 - left_cord_mask(uv, pixel_size));
+	return coverage * (1.0 - string_mask) * (1.0 - left_cord_mask(point, color));
 }
 
 void fragment() {
 	vec4 original = texture(TEXTURE, UV);
 	if (layer_kind == 0 && repair_bow_string) {
-		// Repair the thin original string on the dark uniform. A separate
-		// rigid line can then disappear behind the stationary fur without kinking.
+		// Clear the painted cord and its shadow without sampling the gold belt below.
 		vec2 point = UV / TEXTURE_PIXEL_SIZE;
-		float distance = abs(point.y + point.x * 0.2517857 - 1002.3) / 1.03121;
-		float repair = (1.0 - smoothstep(3.0, 5.0, distance))
+		float distance = (point.y + point.x * 0.2517857 - 1002.3) / 1.03121;
+		float repair = smoothstep(-6.0, -3.0, distance) * (1.0 - smoothstep(6.0, 9.0, distance))
 			* smoothstep(1105.0, 1111.0, point.x) * (1.0 - smoothstep(1253.0, 1260.0, point.x))
-			* (1.0 - smoothstep(0.48, 0.57, original.g));
+			* (1.0 - smoothstep(0.09, 0.16, original.g - original.b));
 		float fur_edge = point.y < 720.0 ? 1249.0 + (point.y - 680.0) * 0.6 : 1273.0 + (point.y - 720.0) * 0.65;
 		repair *= 1.0 - smoothstep(fur_edge - 1.0, fur_edge + 1.0, point.x);
-		vec2 normal = normalize(vec2(0.2517857, 1.0)) * 8.0 * TEXTURE_PIXEL_SIZE;
-		vec3 backing = texture(TEXTURE, UV + normal).rgb;
+		float follow_fur = smoothstep(1170.0, 1220.0, point.x);
+		vec2 along_fur = vec2(0.6 * follow_fur, 1.0) * 12.0 * TEXTURE_PIXEL_SIZE;
+		vec3 backing = texture(TEXTURE, UV - along_fur).rgb;
 		original.rgb = mix(original.rgb, backing, repair);
 	}
 	float silhouette = clamp(texture(subject_alpha, UV).a / 0.97, 0.0, 1.0);
@@ -124,19 +131,25 @@ void fragment() {
 			float moving = smoothstep(0.04, 0.96, arm_coverage(UV, TEXTURE_PIXEL_SIZE));
 			painted = mix(painted, vec4(original.rgb, silhouette), sleeve * (1.0 - moving));
 		}
-		if (separate_arm_layer && UV.x > 350.0 * TEXTURE_PIXEL_SIZE.x && UV.x < 990.0 * TEXTURE_PIXEL_SIZE.x
+		if (separate_arm_layer && UV.x > 403.0 * TEXTURE_PIXEL_SIZE.x && UV.x < 990.0 * TEXTURE_PIXEL_SIZE.x
 				&& UV.y > 600.0 * TEXTURE_PIXEL_SIZE.y) {
 			// Remove the resting cord from both the silhouette and the sleeve.
-			// Neighbour alpha distinguishes empty background from solid cloth.
-			float string_mask = left_cord_mask(UV, TEXTURE_PIXEL_SIZE);
-			vec2 normal = normalize(vec2(0.29726316, 1.0)) * 10.0 * TEXTURE_PIXEL_SIZE;
-			vec3 above = texture(TEXTURE, UV - normal).rgb;
-			vec3 below = texture(TEXTURE, UV + normal).rgb;
-			float above_alpha = texture(subject_alpha, UV - normal).a;
-			float below_alpha = texture(subject_alpha, UV + normal).a;
-			vec3 cloth = mix(below, above, above_alpha / max(0.001, above_alpha + below_alpha));
-			float cloth_alpha = min(silhouette, clamp((above_alpha + below_alpha) / 1.94, 0.0, 1.0));
-			painted = mix(painted, vec4(cloth, cloth_alpha), string_mask);
+			// Sample along the sleeve edge to keep its silhouette where the cord crossed it.
+			vec2 point = UV / TEXTURE_PIXEL_SIZE;
+			float string_mask = left_cord_mask(point, original.rgb);
+			float offset = left_cord_offset(point);
+			vec2 along_sleeve = vec2(-0.65, 1.0) * TEXTURE_PIXEL_SIZE / (1.0 - 0.65 * 0.29726316);
+			vec2 above_uv = UV + along_sleeve * (-8.5 - offset);
+			vec2 below_uv = UV + along_sleeve * (8.5 - offset);
+			float blend = smoothstep(-8.5, 8.5, offset);
+			float above_alpha = texture(subject_alpha, above_uv).a * (1.0 - blend);
+			float below_alpha = texture(subject_alpha, below_uv).a * blend;
+			float alpha = above_alpha + below_alpha;
+			vec3 cloth = (texture(TEXTURE, above_uv).rgb * above_alpha
+				+ texture(TEXTURE, below_uv).rgb * below_alpha) / max(0.001, alpha);
+			float cloth_alpha = min(silhouette, clamp(alpha / 0.97, 0.0, 1.0));
+			float sleeve = smoothstep(900.0, 925.0, point.x);
+			painted = mix(painted, vec4(cloth, cloth_alpha * sleeve), string_mask);
 		}
 	} else {
 		float coverage = 0.0;
