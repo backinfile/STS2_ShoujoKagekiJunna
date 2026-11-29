@@ -756,14 +756,11 @@ internal static partial class CardRules
         {
             Fields = new Dictionary<string, string>
             {
-                ["Amount"] = "N1",
+                ["DamagePercent"] = "N1",
                 ["Turns"] = "N0",
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.AmountAndTurns,
-            PowerAmount = PowerAmountKind.Amount,
-            SinglePower = false,
         },
     };
 }

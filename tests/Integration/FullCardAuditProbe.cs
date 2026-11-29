@@ -526,7 +526,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "U_CARD_047")
             Check("力量层数", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 10 : 8);
         else if (definition.Type == "能力")
-            Check("能力安装", player.Creature.Powers.OfType<CatalogPower>().Any(power => power.DesignId == Id), true);
+            CheckInstalledPower("能力安装");
         else if (Id is not ("JA67" or "U_CARD_031"))
             Check("结算后去向", _source.Pile?.Type ?? PileType.None,
                 (upgraded ? definition.UpgradedExhaust : definition.Exhaust) ? PileType.Exhaust : PileType.Discard);
@@ -746,7 +746,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     arrow.Card is CatalogCard card && card.IsUpgraded == upgraded && card.Value("Damage") == modifiedDamage) == 2, true);
             Check("复制自身完成后消耗", child.Pile?.Type, PileType.Exhaust);
         }
-        if (definition.Type == "能力" && Id != "U_CARD_047")
+        if (definition.Type == "能力" && Id is not ("U_CARD_047" or "U_CARD_188"))
         {
             var power = player.Creature.Powers.OfType<CatalogPower>().First(p => p.DesignId == Id);
             if (Id is "JK32" or "JA35" or "JA144" or "JH59" or "U_CARD_010")
@@ -1032,9 +1032,21 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "U_CARD_047")
             Check("改编完成后获得两人的心跳力量", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 10 : 8);
         else if (definition.Type == "能力")
-            Check("改编能力在完成时安装", player.Creature.Powers.OfType<CatalogPower>().Any(power => power.DesignId == Id), true);
+            CheckInstalledPower("改编能力在完成时安装");
         if (Regex.IsMatch(definition.Text, @"闪耀\d+"))
             Check("改编牌闪耀仅扣一次", Shine.GetState(card)?.Remaining, Shine.GetState(card)!.Maximum - 1);
+    }
+
+    private void CheckInstalledPower(string label)
+    {
+        if (Id == "U_CARD_188")
+        {
+            Check($"{label}时显示流星加速回合数", player.Creature.GetPower<JunnaPowerU_CARD_188>()?.DisplayAmount, 1);
+            Check($"{label}时显示流星增伤百分比", player.Creature.GetPower<JunnaMeteorDamagePower>()?.DisplayAmount, upgraded ? 50 : 25);
+            return;
+        }
+
+        Check(label, CatalogPower.Has(player, Id), true);
     }
 
     private async Task CheckArrowCombination()

@@ -10,5 +10,8 @@ public sealed partial class JunnaPowerJK400B
     protected override string IconId => "JZ05";
 
     protected override Task TurnEnding(Grant grant, PlayerChoiceContext context)
-        => CardActions.Fly(context, Owner.Player!, grant.V("Damage"));
+    {
+        Flash();
+        return CardActions.Fly(context, Owner.Player!, grant.V("Damage"));
+    }
 }

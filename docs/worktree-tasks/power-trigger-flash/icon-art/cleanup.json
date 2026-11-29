@@ -1,0 +1,73 @@
+{
+  "tool": "GPT Image 2 Artifact Cleaner",
+  "tool_url": "https://github.com/Larryvrh/gpt-image-2-artifact-cleaner",
+  "local_only": true,
+  "device": "cuda",
+  "precision": "bfloat16",
+  "originals_preserved": true,
+  "dimensionsPreservedDuringCleanup": true,
+  "vae": "Flux2 VAE",
+  "residual": "LatentR R_ema",
+  "assets": [
+    {
+      "key": "U_CARD_188_ACCELERATION",
+      "source": "docs/worktree-tasks/power-trigger-flash/icon-art/originals/U_CARD_188_ACCELERATION.png",
+      "file": "ShoujoKagekiJunna/images/powers/U_CARD_188_ACCELERATION.png",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "iconSize": [
+        256,
+        256
+      ],
+      "strength": 0.25,
+      "interior_blend": 0.25,
+      "alpha_identical": true,
+      "contours_identical": true,
+      "eligibleAlphaMinimum": 250,
+      "source_sha256": "e464f57eaaa65aa71e915842fea2e16ba1ea53b5a0b905af4279a32936005854",
+      "cleaned_sha256": "4d0fc69a0f900a51a3cb73cf1bba38c0ba57797b4c86fec84ffcf5d6a968ce6b",
+      "sha256": "3c752a4899b70de9d4a35946871f2299577b00d8317e002b261a94e6e4163d5b",
+      "visibleRgbMeanAbsoluteChange": 0.5483,
+      "seconds": 3.407,
+      "runtime_alpha_bounds": [
+        12,
+        32,
+        244,
+        223
+      ]
+    },
+    {
+      "key": "U_CARD_188_DAMAGE",
+      "source": "docs/worktree-tasks/power-trigger-flash/icon-art/originals/U_CARD_188_DAMAGE.png",
+      "file": "ShoujoKagekiJunna/images/powers/U_CARD_188_DAMAGE.png",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "iconSize": [
+        256,
+        256
+      ],
+      "strength": 0.25,
+      "interior_blend": 0.25,
+      "alpha_identical": true,
+      "contours_identical": true,
+      "eligibleAlphaMinimum": 250,
+      "source_sha256": "2daec2edf4754d63076ae52e7590e240447ef18c1a5083b2ad8649ea28880c0c",
+      "cleaned_sha256": "b9e745267551e049ed0675c0e7bf4dc9b26c35c5dff72e3a42d8b05033880ec1",
+      "sha256": "7f89edfa625781d444706bb99900b3e895be91f42032fd2e8bbde9d2cf46afba",
+      "visibleRgbMeanAbsoluteChange": 0.3494,
+      "seconds": 3.344,
+      "runtime_alpha_bounds": [
+        21,
+        12,
+        235,
+        244
+      ]
+    }
+  ],
+  "workflow": "docs/worktree-tasks/junna-potions-workbench-20261111/process_potion_art.py",
+  "generation": "built-in ImageGen"
+}

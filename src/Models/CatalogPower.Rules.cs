@@ -17,6 +17,7 @@ public sealed partial class JunnaPowerA
     protected override async Task TurnEnding(Grant grant, PlayerChoiceContext context)
     {
         if (Owner.IsDead) return;
+        Flash();
         using var single = KnowledgeCombat.SingleCard();
         var added = new List<CardPileAddResult>();
         for (int i = 0; i < grant.V("Cards"); i++)
@@ -35,9 +36,9 @@ public sealed partial class JunnaPowerJA105
 
     protected override async Task CardPlayed(Grant grant, PlayerChoiceContext context, CardPlay play)
     {
-        if (!(CardCatalog.IsArrow(play.Card))) return;
-        if (ArrowCombat.Find(play.Card) is { } accelerated)
-            await ArrowCombat.Accelerate(context, accelerated, grant.V("Turns"));
+        if (!CardCatalog.IsArrow(play.Card) || ArrowCombat.Find(play.Card) is not { } accelerated) return;
+        Flash();
+        await ArrowCombat.Accelerate(context, accelerated, grant.V("Turns"));
     }
 }
 
@@ -56,7 +57,10 @@ public sealed partial class JunnaPowerJA144
     {
         if (player != Owner.Player) return;
         foreach (var grant in _grants.ToArray())
+        {
+            Flash();
             await CardActions.Generate(player, "JA119", grant.V("Cards"), PileType.Hand, CardPilePosition.Bottom);
+        }
     }
 }
 
@@ -75,27 +79,6 @@ public sealed partial class JunnaPowerJA205
     }
 }
 
-public sealed partial class JunnaPowerU_CARD_188
-{
-    protected override string IconId => "JA105";
-
-    protected override async Task CardPlayed(Grant grant, PlayerChoiceContext context, CardPlay play)
-    {
-        if (play.Card is JunnaCardJA81B && ArrowCombat.Find(play.Card) is { } meteor)
-            await ArrowCombat.Accelerate(context, meteor, grant.V("Turns"));
-    }
-
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource
-#if STS2_MAIN || STS2_BETA
-        , CardPlay? cardPlay
-#endif
-        )
-        => dealer == Owner && cardSource is JunnaCardJA81B
-            ? 1m + _grants.Sum(grant => grant.V("Amount")) / 100m
-            : 1m;
-}
-
 public sealed partial class JunnaPowerJA87
 {
     protected override int AmountPerGrant(Grant grant) => grant.V("Cards");
@@ -108,9 +91,12 @@ public sealed partial class JunnaPowerJA87
 
 public sealed partial class JunnaPowerJA22
 {
-    internal ArrowDestination Redirect(ArrowDeployment arrow) => arrow.Destination.Pile == PileType.Discard
-        ? new(arrow.Card.Owner, PileType.Hand, CardPilePosition.Bottom)
-        : arrow.Destination;
+    internal ArrowDestination Redirect(ArrowDeployment arrow)
+    {
+        if (arrow.Destination.Pile != PileType.Discard) return arrow.Destination;
+        Flash();
+        return new(arrow.Card.Owner, PileType.Hand, CardPilePosition.Bottom);
+    }
 }
 
 public sealed partial class JunnaPowerJH19
@@ -152,6 +138,7 @@ public sealed partial class JunnaPowerJK139
 {
     protected override async Task TurnStarted(Grant grant, PlayerChoiceContext context)
     {
+        Flash();
         await PlayerCmd.GainEnergy(grant.V("Energy"), Owner.Player!);
     }
 }
@@ -171,6 +158,7 @@ public sealed partial class JunnaPowerJK235
         var targets = Owner.CombatState!.HittableEnemies.Where(c => c.IsAlive).ToArray();
         if (targets.Length == 0) return;
         var target = play.Card.Owner.RunState.Rng.CombatTargets.NextItem(targets)!;
+        Flash();
         await GameApi.Damage(context, [target], damage, ValueProp.Unpowered, Owner, source.Card, source.Play);
     }
 }
@@ -179,7 +167,8 @@ public sealed partial class JunnaPowerJK260
 {
     protected override async Task CardPlayed(Grant grant, PlayerChoiceContext context, CardPlay play)
     {
-        if (!(CardCatalog.IsKnowledge(play.Card) && grant.Take(1))) return;
+        if (!CardCatalog.IsKnowledge(play.Card) || !grant.Take(1)) return;
+        Flash();
         await PowerCmd.Apply<MegaCrit.Sts2.Core.Models.Powers.StrengthPower>(
                                 context, Owner, grant.V("Amount"), Owner, grant.Card);
     }
@@ -212,6 +201,7 @@ public sealed partial class JunnaPowerJK37C
         if (play.Card.EnergyCost.CostsX || play.Resources.EnergyValue != 0) return;
         int amount = _grants.Where(grant => !ReferenceEquals(play, grant.InstalledBy)).Sum(grant => grant.V("Amount"));
         if (amount <= 0) return;
+        Flash();
         await PowerCmd.Apply<JunnaDistantStarsStrengthPower>(context, Owner, amount, Owner, play.Card);
         await PowerCmd.Apply<JunnaDistantStarsDexterityPower>(context, Owner, amount, Owner, play.Card);
     }
@@ -238,6 +228,7 @@ public sealed partial class JunnaPowerU_CARD_010
 
             foreach (var grant in grants) grant.CycleIndex = (phase.Key + 1) % Categories.Length;
             Synchronize();
+            Flash();
 
             int room = CardPile.MaxCardsInHand - combat.Hand.Cards.Count;
             if (room <= 0) continue;

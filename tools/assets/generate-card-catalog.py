@@ -209,6 +209,7 @@ def main():
     wrappers = []
     localization = {}
     power_amounts = {}
+    meteor_turns = 0
     card_names = {c['name'] for c in cards}
     for card in cards:
         cid = card['id']
@@ -255,6 +256,8 @@ def main():
         improved = display_description(card, upgrade, card_names, values, upgraded=True)
         localization[model_id + '.description'] = upgrade_description(normal, improved)
         power_amounts[cid] = next((value['base'] for value in values if 'powerAmountField' not in rule or value['name'] == rule['powerAmountField']), 0)
+        if cid == 'U_CARD_188':
+            meteor_turns = next(value['base'] for value in values if value['name'] == 'N0')
         if args.text_only:
             continue
         if args.rules_only:
@@ -390,7 +393,6 @@ def main():
             'JA105': '每当你打出一张[gold]飞矢[/gold]，使其加速[blue]{Amount}[/blue]回合，并使其获得[gold]消耗[/gold]。',
             'JA118': '打出[gold]飞矢[/gold]时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。',
             'JA205': '[gold]飞矢[/gold]造成[blue]{Amount}[/blue]%额外伤害。',
-            'U_CARD_188': '打出[gold]流星[/gold]时使其加速[blue]{Turns}[/blue]回合，并且[gold]流星[/gold]会造成[blue]{Amount}[/blue]%额外伤害。',
             'JK235': '打出[gold]知识[/gold]牌后，对随机敌人造成[blue]{Damage}[/blue]点伤害。',
             'JK260': '每回合第一次打出[gold]知识[/gold]牌后，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。',
             'JK37C': '打出耗能为[blue]0[/blue]的牌后，在当回合获得[blue]{Amount}[/blue]点[gold]力量[/gold]和[gold]敏捷[/gold]。',
@@ -408,6 +410,14 @@ def main():
                 powers[f'JUNNA_{cid}_POWER.description'] = '打出[gold]知识[/gold]牌后，抽[blue]1[/blue]张牌。\n每次在[gold]知识[/gold]、[gold]飞矢[/gold]、[gold]闪耀[/gold]中轮换。'
             if cid == 'U_CARD_010':
                 powers[f'JUNNA_{cid}_POWER.smartDescription'] = '下回合开始时，从[gold]抽牌堆[/gold]选择[blue]{Amount}[/blue]张[gold]{Category}[/gold]牌放入[gold]手牌[/gold]。\n每回合依次切换为[gold]知识[/gold]牌、[gold]飞矢[/gold]牌、[gold]闪耀[/gold]牌。'
+        if 'U_CARD_188' in ids:
+            for power_id, suffix, amount, text in (
+                ('JUNNA_U_CARD_188_POWER', '加速', meteor_turns, '打出[gold]流星[/gold]时使其加速[blue]{Amount}[/blue]回合。'),
+                ('JUNNA_U_CARD_188_DAMAGE_POWER', '增伤', power_amounts['U_CARD_188'], '[gold]流星[/gold]会造成[blue]{Amount}[/blue]%额外伤害。'),
+            ):
+                powers[power_id + '.title'] = localization['JUNNA_U_CARD_188.title'] + '·' + suffix
+                powers[power_id + '.description'] = text.replace('{Amount}', str(amount))
+                powers[power_id + '.smartDescription'] = text
         powers.setdefault('JUNNA_CATALOG.smartDescription', '{Effects}')
         powers['JUNNA_CATALOG.remainingTriggers'] = '本回合还可触发[blue]{Amount}[/blue]次。'
         powers_path.write_text(json.dumps(powers, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -433,7 +443,7 @@ def main():
     if not args.text_only and not args.rules_only:
         (ROOT / 'src/Models/CatalogPowers.Generated.cs').write_text(header + '\n'.join(
             f'[CustomID("JUNNA_{cid}_POWER")]\npublic sealed partial class JunnaPower{cid}() : CatalogPower("{cid}");\n'
-            for cid in sorted(power_ids - {"JK80"})), encoding='utf-8')
+            for cid in sorted(power_ids - {"JK80", "U_CARD_188"})), encoding='utf-8')
     if args.text_only:
         print(f'Updated display text for {len(cards)} cards; runtime values, models and portraits unchanged.')
     elif args.rules_only:

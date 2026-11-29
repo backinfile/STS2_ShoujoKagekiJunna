@@ -158,13 +158,21 @@ internal sealed partial class AuditScenario
         if (Id == "U_CARD_188")
         {
             Check("已有流星倒计时不变", ArrowCombat.Find(prior)?.Remaining, 2);
+            var power = player.Creature.GetPower<JunnaPowerU_CARD_188>()!;
+            int flashes = 0;
+            power.Flashed += CountFlash;
             var next = (CatalogCard)await Add("JA81B");
             next.SetGeneratedDamage(20);
             await Play(next);
             Check("后续流星加速一回合", ArrowCombat.Find(next)?.Remaining, 1);
+            Check("新流星加速时闪光一次", flashes, 1);
+            int flashesBeforeOrdinaryArrow = flashes;
             var anotherArrow = await Add("JB03");
             await Play(anotherArrow);
             Check("普通飞矢倒计时不变", ArrowCombat.Find(anotherArrow)?.Remaining, 3);
+            Check("普通飞矢不触发闪光", flashes - flashesBeforeOrdinaryArrow, 0);
+
+            void CountFlash(PowerModel _) => flashes++;
             int beforeArrow = _enemies.Sum(enemy => enemy.CurrentHp);
             await Finish(anotherArrow);
             Check("普通飞矢伤害不变", beforeArrow - _enemies.Sum(enemy => enemy.CurrentHp), 25);
@@ -174,6 +182,22 @@ internal sealed partial class AuditScenario
                 await Finish(meteor);
                 Check("新旧流星均获得对应增伤", before - _enemies.Sum(enemy => enemy.CurrentHp), upgraded ? 30 : 25);
             }
+
+            await Play(await Add(Id, upgrade: !upgraded));
+            var damagePower = player.Creature.GetPower<JunnaMeteorDamagePower>();
+            Check("混叠后加速能力有2层", power.Amount, 2);
+            Check("混叠后增伤能力有75层", damagePower?.Amount, 75);
+            Check("混叠后加速图标显示2", power.DisplayAmount, 2);
+            Check("混叠后增伤图标显示75", damagePower?.DisplayAmount, 75);
+            var stackedMeteor = (CatalogCard)await Add("JA81B");
+            stackedMeteor.SetGeneratedDamage(20);
+            int beforeStacked = _enemies.Sum(enemy => enemy.CurrentHp);
+            int flashesBeforeStacked = flashes;
+            await Play(stackedMeteor);
+            power.Flashed -= CountFlash;
+            Check("叠加的2回合加速让新流星立即完成", ArrowCombat.Find(stackedMeteor) == null, true);
+            Check("75%增伤让20伤流星造成35伤", beforeStacked - _enemies.Sum(enemy => enemy.CurrentHp), 35);
+            Check("叠加回合数只闪光一次", flashes - flashesBeforeStacked, 1);
         }
         else
         {
