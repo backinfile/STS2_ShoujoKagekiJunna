@@ -202,6 +202,10 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 你根据历史来重新调整下，让披风摆动起来
 ````
 
+````text
+合并，清理，保留这个gif
+````
+
 ## 简要计划
 
 - 从 `main` 的 `c7cbac4` 创建独立工作树，核对现有弓弦绘制和手臂遮挡。
@@ -226,3 +230,5 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 上一版 GIF 的帧均有变化，但录制起点在选中动作之后，只保留了待机呼吸。从点选纯那的首帧重新录制，保留抬弓和宝石闪光。对照前一版，弓尖上下变化由 1 像素增至 4 像素，宝石在约一秒处亮起。新版 960×540、140 帧、5.6 秒，已验证无限循环。
 
 参考 3cc3827 的三层相位，恢复红披风与毛边的持续摆动。将周期调为 5.6 秒，使待机摆动和呼吸同步，选中后渐入。贴舞台栏杆的毛边固定在原位置。Godot 对比验证抬弓阶段像素一致、改动局限于披风、间隔一个周期的画面一致，栏杆边缘保持稳定。实机 GIF 中披风上缘上下相差 12 像素，文件为 960×540、140 帧、5.6 秒无限循环。
+
+用户确认合并至本地 main 并清理任务工作树和临时游戏实例，保留交付的 junna-character-select-cape-loop.gif。

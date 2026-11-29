@@ -16,7 +16,7 @@ namespace ShoujoKagekiJunna.Models;
 public sealed class JunnaCagedPower : CustomPowerModel
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
     public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/CAGED.png";
     public override string CustomBigIconPath => CustomPackedIconPath;
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
@@ -31,5 +31,5 @@ public sealed class JunnaCagedPower : CustomPowerModel
         return ArrowCombat.Deployed.Any(arrow => arrow.Card.Owner == Owner.Player && arrow.Targets.Contains(dealer)) ? 0.5m : 1m;
     }
     public override Task AfterSideTurnEnd(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
-        => side == CombatSide.Enemy ? PowerCmd.Remove(this) : Task.CompletedTask;
+        => side == CombatSide.Enemy ? PowerCmd.Decrement(this) : Task.CompletedTask;
 }
