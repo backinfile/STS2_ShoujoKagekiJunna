@@ -161,6 +161,8 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 
 > 录制效果我看看
 
+> 合并 清理分支
+
 ## 计划
 
 核对原生机械师事件的攻击节奏与纯那的动画播放入口，定位抖动后修正，并在隔离实例中检查结局演出。
