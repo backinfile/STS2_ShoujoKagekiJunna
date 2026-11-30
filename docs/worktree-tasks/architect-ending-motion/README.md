@@ -159,6 +159,8 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 </skill>
 ````
 
+> 录制效果我看看
+
 ## 计划
 
 核对原生机械师事件的攻击节奏与纯那的动画播放入口，定位抖动后修正，并在隔离实例中检查结局演出。
@@ -169,3 +171,4 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 - 在 `src/UI/Arrows/ArrowAttackAnimation.cs` 的现有动画触发入口，仅在纯那位于建筑师事件、且攻击动作正在播放时忽略重复的攻击动画请求。五段命中的特效、计分与建筑师的反击继续走原生流程。
 - 在 v0.114.0 隔离实例中，从同一份测试存档完成第三幕首领奖励、进入建筑师事件并点击继续。修复前，两轮各触发五次攻击动画。修复后，两轮仍各收到五次攻击请求，分别只启动一次攻击动画，历时 0.995 秒和 0.993 秒回到待机。两次对照均进入胜利结算。
 - Stable、Main、Beta 三个运行程序集均构建成功。对照录像与修复后录像已核验并清理。
+- 应要求另录并保留了一段 13 秒有声实机录像，开场和对话后的两轮连击均可见。[观看录像](junna-architect-ending.mp4)
