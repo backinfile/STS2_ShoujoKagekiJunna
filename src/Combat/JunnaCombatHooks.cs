@@ -63,6 +63,7 @@ public sealed class JunnaCombatHooks : SingletonModel
     public override Task AfterPlayerTurnStartLate(PlayerChoiceContext context, Player player)
     {
         JunnaIdleGesture.Attach(player);
+        ShoujoKagekiJunna.UI.JunnaKeywordTutorials.TryShowKnowledgeInHand(player);
         return ArrowCombat.Advance(context, player);
     }
     public override Task BeforeDeath(Creature creature)
