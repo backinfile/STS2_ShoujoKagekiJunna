@@ -374,9 +374,11 @@ def main():
         powers_path = ROOT / f'ShoujoKagekiJunna/localization/{lang}/powers.json'
         powers = json.loads(powers_path.read_text(encoding='utf-8'))
         power_ids = {c['id'] for c in cards if c['type'] == '能力' and c['id'] != 'U_CARD_047'} | ({'JH19', 'JG31'} & ids)
+        for card in cards:
+            if card['id'] in power_ids:
+                powers[f"JUNNA_{card['id']}_POWER.title"] = card['name']
+        # Keep archived powers registered with their existing localized titles.
         power_ids.update(card['id'] for card in legacy.values() if card['type'] == '能力')
-        for cid in sorted(power_ids):
-            powers[f'JUNNA_{cid}_POWER.title'] = next(c['name'] for c in cards + list(legacy.values()) if c['id'] == cid)
         legacy_power_ids = {f'JUNNA_{card["id"]}_POWER' for card in legacy.values() if card['type'] == '能力'}
         removed_power_ids = {f'JUNNA_{cid}_POWER' for cid in removed_models}
         powers = {key: value for key, value in powers.items() if key.split('.')[0] not in removed_power_ids}

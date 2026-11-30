@@ -93,7 +93,7 @@ internal sealed partial class AuditScenario
                 Check("零费牌加速一回合", ArrowCombat.Find(source)?.Remaining, 5);
                 int before = _enemies[0].CurrentHp;
                 await Finish(source);
-                Check("完成造成五十点伤害", before - _enemies[0].CurrentHp, 50);
+                Check("完成造成对应版本的伤害", before - _enemies[0].CurrentHp, upgraded ? 60 : 50);
                 break;
             }
             case "U_CARD_184":
@@ -114,8 +114,10 @@ internal sealed partial class AuditScenario
     private async Task CheckSparring()
     {
         var restricted = new[] { "U_CARD_179", "U_CARD_185", "U_CARD_008", "JK127" }.Select(CardCatalog.Model).ToArray();
-        var controls = new[] { "JA145", "U_CARD_186", "U_CARD_187", "U_CARD_188" }.Select(CardCatalog.Model).ToArray();
-        var generated = CardFactory.FilterForCombat(restricted.Concat(controls)).ToArray();
+        var reserved = new[] { "U_CARD_187", "U_CARD_188" }.Select(CardCatalog.Model).ToArray();
+        var controls = new[] { "JA145", "U_CARD_186" }.Select(CardCatalog.Model).ToArray();
+        var generated = CardFactory.FilterForCombat(restricted.Concat(reserved).Concat(controls)).ToArray();
+        Check("备用流星牌退出卡库及普通奖励池", reserved.All(card => !card.ShouldShowInCardLibrary && !CardCatalog.IsRewardCard(card)), true);
         Check("原生战斗生成只保留合法牌", generated.SequenceEqual(controls), true);
         var allowsKnowledgeGrant = AccessTools.Method(typeof(CardCatalog), "CanGenerateAsKnowledgeMember").CreateDelegate<Func<CardModel, bool>>();
         Check("战斗中的知识附带发放排除限制牌", restricted.All(card => !allowsKnowledgeGrant(card)), true);
