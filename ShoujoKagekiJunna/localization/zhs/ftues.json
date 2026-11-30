@@ -1,0 +1,6 @@
+{
+  "JUNNA_ARROW_FTUE_TITLE": "提示：飞矢",
+  "JUNNA_ARROW_FTUE_DESCRIPTION": "[gold]飞矢[/gold]打出后会先[b]布置[/b]在场上，并显示剩余准备回合数。\n\n每当你的回合开始时，已布置的飞矢回合数会[blue]-1[/blue]；归零时自动释放并触发效果。悬停可预览卡牌详情。",
+  "JUNNA_KNOWLEDGE_FTUE_TITLE": "提示：知识",
+  "JUNNA_KNOWLEDGE_FTUE_DESCRIPTION": "获得[gold]知识[/gold]牌时，会同时获得同组的[b]关联牌[/b]。\n\n悬停时滚动滚轮或右键检视，可查看整组关联牌；战斗中悬停还会标出关联牌所在位置。"
+}

@@ -1,0 +1,6 @@
+{
+  "JUNNA_ARROW_FTUE_TITLE": "Tip: Flying Arrows",
+  "JUNNA_ARROW_FTUE_DESCRIPTION": "[gold]Flying Arrows[/gold] [b]deploy[/b] above the arena when played, showing their remaining turns.\n\nAt the start of each turn, their countdown drops by [blue]1[/blue], firing automatically at [blue]0[/blue]. Hover an arrow to inspect it.",
+  "JUNNA_KNOWLEDGE_FTUE_TITLE": "Tip: Knowledge",
+  "JUNNA_KNOWLEDGE_FTUE_DESCRIPTION": "Obtaining a [gold]Knowledge[/gold] card also grants its [b]related cards[/b].\n\nScroll while hovering or right-click to inspect the full group. In combat, hovering also reveals where related cards are."
+}

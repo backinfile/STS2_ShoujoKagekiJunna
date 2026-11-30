@@ -40,7 +40,8 @@ public partial class ArrowHud
     private readonly List<Rect2> _previewObstacles = [];
 
     private bool HoverPreviewBlocked(NCombatRoom room) => !IsVisibleInTree()
-        || NHoverTipSet.shouldBlockHoverTips || room.Ui.Hand.InCardPlay || NTargetManager.Instance.IsInSelection;
+        || NHoverTipSet.shouldBlockHoverTips || room.Ui.Hand.InCardPlay || NTargetManager.Instance.IsInSelection
+        || MegaCrit.Sts2.Core.Nodes.CommonUi.NModalContainer.Instance?.OpenModal != null;
 
     private void WarmPreviewCache(NCombatRoom room)
     {

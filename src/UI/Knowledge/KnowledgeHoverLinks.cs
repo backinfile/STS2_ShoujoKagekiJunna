@@ -39,7 +39,8 @@ public partial class KnowledgeHoverLinks : Control
     {
         _targets.Clear();
         var room = NCombatRoom.Instance;
-        if (room == null || !room.IsVisibleInTree() || NHoverTipSet.shouldBlockHoverTips || room.Ui.Hand.InCardPlay)
+        if (room == null || !room.IsVisibleInTree() || NHoverTipSet.shouldBlockHoverTips || room.Ui.Hand.InCardPlay
+            || MegaCrit.Sts2.Core.Nodes.CommonUi.NModalContainer.Instance?.OpenModal != null)
         {
             _source = null;
             QueueRedraw();

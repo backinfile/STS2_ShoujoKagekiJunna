@@ -137,6 +137,21 @@ public partial class ArrowHud : Control
         UpdateAccelerationPreview(room);
         WarmPreviewCache(room);
         CoreEffects.Redraw(_guides);
+        TryShowArrowTutorial();
+    }
+
+    private void TryShowArrowTutorial()
+    {
+        if (!ShoujoKagekiJunna.UI.JunnaKeywordTutorials.NeedsArrowFtue) return;
+        foreach (var arrow in _displayOrder)
+        {
+            if (arrow.Remaining <= 0 || arrow.Resolving || arrow.Card.Pile?.Type != ArrowPile.PileId) continue;
+            if (!MegaCrit.Sts2.Core.Context.LocalContext.IsMe(arrow.Card.Owner)) continue;
+            if (_deployments.ContainsKey(arrow)) continue;
+            if (!_views.TryGetValue(arrow, out var view) || view.Releasing || !view.Root.Visible) continue;
+            ShoujoKagekiJunna.UI.JunnaKeywordTutorials.TryShowArrow(this, view.Frame);
+            return;
+        }
     }
 
     private float SecondRelicRowY()
