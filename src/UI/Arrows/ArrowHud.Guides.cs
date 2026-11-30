@@ -55,7 +55,18 @@ internal partial class ArrowGuides : Node2D
         _fans = new(this, "Fans", _fanMesh ??= CreateFan());
         _groups = new(this, "GroupLines", _groupMesh ??= CreateLine([6, 3, 1.5f], [.18f, .28f, .54f], true));
         _singles = new(this, "SingleLines", _singleMesh ??= CreateLine([6, 1.3f], [.08f, .42f], false));
+        UpdateCullBounds();
+        GetViewport().SizeChanged += UpdateCullBounds;
         CoreEffects.Register(this);
+    }
+
+    private void UpdateCullBounds()
+    {
+        // Guide instances move across the HUD after their initially empty batches enter the canvas.
+        var size = GetViewportRect().Size;
+        var bounds = new Aabb(Vector3.Zero, new Vector3(size.X, size.Y, 1));
+        foreach (var batch in GetChildren().OfType<MultiMeshInstance2D>())
+            batch.Multimesh.CustomAabb = bounds;
     }
 
     public override void _Draw()

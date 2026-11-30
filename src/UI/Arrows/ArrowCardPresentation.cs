@@ -101,10 +101,10 @@ public partial class ArrowCardPresentation : Control
             Polygon = Badge.Select(p => p * WindowSize / SpriteSize).ToArray(), UV = Badge, Texture = texture, Antialiased = true };
         AddChild(_ancientBadge);
         var nativeType = _card.GetNode<Label>("%TypeLabel");
-        _turns = MakeLabel("Turns", new(-33, -10.55f), new(66, 31.65f), 29,
-            _card.GetNode<Label>("%EnergyLabel").GetThemeFont("font"));
-        _turns.AddThemeColorOverride("font_outline_color", new Color("4D4B40"));
-        _turns.AddThemeConstantOverride("outline_size", 5);
+        var energy = _card.GetNode<Label>("%EnergyLabel");
+        _turns = MakeLabel("Turns", new(-33, -14), new(66, 45), 30, energy.GetThemeFont("font"));
+        _turns.AddThemeColorOverride("font_outline_color", new Color("18373E"));
+        _turns.AddThemeConstantOverride("outline_size", 12);
         _type = MakeLabel("ArrowType", new(-42, 23.21f), new(84, 24.48f), 16, nativeType.GetThemeFont("font"));
         _type.AddThemeColorOverride("font_color", new Color(0, 0, 0, .8f));
     }
@@ -167,6 +167,8 @@ public partial class ArrowCardPresentation : Control
         if (!_applied) return;
         _turnTween?.Kill();
         _turnTween = null;
+        _turns.Scale = Vector2.One;
+        _turns.Text = string.Empty;
         _nativePortrait.Visible = _nativeBorder.Visible = card?.Rarity != CardRarity.Ancient;
         _nativeType.Visible = true;
         if (card != null) _card.GetNode<Label>("%TypeLabel").Text = card.Type.ToLocString().GetFormattedText();
