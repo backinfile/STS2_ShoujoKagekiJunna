@@ -334,10 +334,10 @@ public static partial class ArrowCombat
             var state = player.Creature.CombatState;
             if (state == null || !Battles.TryGetValue(state, out var battle)) return;
             var cards = battle.Arrows.Where(arrow => arrow.Card.Owner == player).Select(arrow => arrow.Card).ToArray();
-            if (cards.Length > 0) __result = Cleanup(__result, player, state, cards);
+            if (cards.Length > 0) __result = RemoveDeadPlayerArrowsAsync(__result, player, state, cards);
         }
 
-        private static async Task Cleanup(Task result, Player player, ICombatState combat, CardModel[] cards)
+        private static async Task RemoveDeadPlayerArrowsAsync(Task result, Player player, ICombatState combat, CardModel[] cards)
         {
             await result;
             if (CombatManager.Instance.DebugOnlyGetState() != combat || !CombatManager.Instance.IsInProgress
