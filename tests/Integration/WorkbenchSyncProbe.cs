@@ -27,7 +27,7 @@ public sealed class WorkbenchSyncCommand : AbstractConsoleCmd
         ? new(false, "Combat required") : new(args.FirstOrDefault() switch { "r4444" => Workbench3650Probe.Run4444(player), "prepare4444" => Workbench3650Probe.Prepare4444(player), "keyword-update" => Workbench3650Probe.RunKeywordUpdate(player), "prepare-keywords" => Workbench3650Probe.PrepareKeywords(player), "formal-update" => Workbench3650Probe.RunFormalUpdate(player), "prepare-formal" => Workbench3650Probe.PrepareFormal(player), "energy-update" => Workbench3650Probe.RunEnergyUpdate(player), "prepare-energy" => Workbench3650Probe.PrepareEnergy(player), "r3650" => Workbench3650Probe.Run(player), "prepare3650" => Workbench3650Probe.Prepare(player), "r3366" => Workbench3366Probe.Run(player, string.Join(" ", args.Skip(1))), "prepare3366" => Workbench3366Probe.Prepare(player), "prepare" => WorkbenchSyncProbe.Prepare(player), _ => WorkbenchSyncProbe.Run(player) }, true, "Sync checks started");
 }
 
-public static class WorkbenchSyncProbe
+public static partial class WorkbenchSyncProbe
 {
     private sealed class Selector : ICardSelector
     {
@@ -185,7 +185,21 @@ public static class WorkbenchSyncProbe
             {
                 var first = await Card(player, "JG36"); int hp = enemy.CurrentHp; await Play(first); var next = await Card(player, "JB01"); await Play(next);
             });
-            await Case("双星 pays again and retains one deployment", async () =>
+            foreach (var (startEnergy, damage) in new[] { (5, 32), (6, 64) })
+            {
+                await Case($"烁星 and 星光迸发+ from {startEnergy} energy", async () =>
+                {
+                    player.PlayerCombatState!.Energy = startEnergy;
+                    await Play(await Card(player, "JH19"));
+                    var burst = await Card(player, "U_CARD_032", up: true);
+                    int hp = enemy.CurrentHp;
+                    await Play(burst);
+                    Expect(hp - enemy.CurrentHp == damage, "Paid replay uses the first hit's refund");
+                    Expect(player.PlayerCombatState.Energy == 3, "Final energy");
+                    Expect(!CatalogPower.Has(player, "JH19") && burst.Pile?.Type == PileType.Discard, "Consumed grant and final pile");
+                });
+            }
+            await Case("烁星 pays again and retains one deployment", async () =>
             {
                 await Play(await Card(player, "JH19")); var arrow = await Card(player, "JB03"); player.PlayerCombatState!.Energy = 2;
                 await Play(arrow); Expect(player.PlayerCombatState.Energy == 0 && ArrowCombat.Deployed.Count == 1 && ArrowCombat.Find(arrow)?.PlayCount == 2, "Additional payment");

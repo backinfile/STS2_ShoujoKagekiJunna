@@ -101,20 +101,11 @@ public sealed partial class JunnaPowerJA22
 
 public sealed partial class JunnaPowerJH19
 {
-    internal async Task<int[]> BuyReplays(CardModel card, int count)
+    internal async Task<int> TakeReplayGrants()
     {
         int grants = _grants.Count;
         await PowerCmd.Remove(this);
-        int originalX = card.EnergyCost.CostsX ? card.EnergyCost.CapturedXValue : 0;
-        var values = Enumerable.Repeat(originalX, count).ToList();
-        for (int i = 0; i < grants; i++)
-        {
-            if (!card.Owner.PlayerCombatState!.HasEnoughResourcesFor(card, out _)) break;
-            var (energy, _) = await card.SpendResources();
-            values.Add(card.EnergyCost.CostsX ? energy : originalX);
-        }
-        if (card.EnergyCost.CostsX) card.EnergyCost.CapturedXValue = originalX;
-        return values.ToArray();
+        return grants;
     }
 
     protected override bool EndsWithTurn => true;
