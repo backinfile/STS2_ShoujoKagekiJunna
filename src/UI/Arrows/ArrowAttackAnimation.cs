@@ -2,8 +2,10 @@ using ShoujoKageki.Core.V1.Presentation;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Rooms;
 using ShoujoKagekiJunna.Models;
 
 namespace ShoujoKagekiJunna.Combat;
@@ -59,6 +61,9 @@ internal static class ArrowAttackAnimation
         if (trigger == IdlePose && animator?.GetQueue().Contains(RelaxedPose) == true) return false;
         return animator?.CurrentAnimation switch
         {
+            // The Architect triggers Attack for each impact in a single flurry.
+            "Attack" when trigger == "Attack" && __instance.Entity.Player?.RunState.CurrentRoom
+                is EventRoom { CanonicalEvent: TheArchitect } => false,
             Pose or "Dead" => false,
             PreparePose => trigger == "Attack",
             RelaxedPose => trigger != IdlePose,
