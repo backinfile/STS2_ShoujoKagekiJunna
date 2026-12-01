@@ -317,6 +317,14 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Add("JK11");
         }
         if (recording && Id == "JK27") await Add("JK11B", PileType.Draw);
+        if (recording && Id == "U_CARD_207")
+        {
+            await Add("JB02");
+            await Add("JA53");
+            await Add("U_CARD_033");
+        }
+        if (recording && Id == "U_CARD_206")
+            for (int i = 0; i < 3; i++) CostChanges.SetFixed(await Add("JB02"), 0);
         if (recording && Id == "JA105") await Add("JB03");
         if (recording && Id == "U_CARD_187")
         {
@@ -785,18 +793,18 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                 int hp = _enemies.Sum(enemy => enemy.CurrentHp);
                 await Play(trigger);
                 if (Id == "JK235") Check("教科书知识触发", hp - _enemies.Sum(enemy => enemy.CurrentHp),
-                    upgraded ? 6 : 4);
+                    upgraded ? 4 : 3);
                 if (Id == "JK235" && variant == "normal")
                 {
                     hp = _enemies.Sum(enemy => enemy.CurrentHp);
                     await Play(await Add("JK235", upgrade: !upgraded));
-                    Check("叠加时由已有教科书触发", hp - _enemies.Sum(enemy => enemy.CurrentHp), upgraded ? 6 : 4);
-                    Check("教科书叠加伤害层数", power.Amount, 10);
-                    Check("教科书状态显示伤害", power.DisplayAmount, 10);
+                    Check("叠加时由已有教科书触发", hp - _enemies.Sum(enemy => enemy.CurrentHp), upgraded ? 4 : 3);
+                    Check("教科书叠加伤害层数", power.Amount, 7);
+                    Check("教科书状态显示伤害", power.DisplayAmount, 7);
                     var description = power.SmartDescription;
                     power.DynamicVars.AddTo(description);
                     var powerText = Regex.Replace(description.GetFormattedText(), @"\[[^\]]+\]", "");
-                    Check("教科书叠加描述", powerText, "打出知识牌后，对随机敌人造成10点伤害。");
+                    Check("教科书叠加描述", powerText, "打出知识牌后，对随机敌人造成7点伤害。");
 
                     var before = _enemies.Select(enemy => enemy.CurrentHp).ToArray();
                     var history = CombatManager.Instance.History;
@@ -805,7 +813,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     Check("教科书叠加只产生一次伤害事件",
                         history.Entries.Skip(start).OfType<DamageReceivedEntry>().Count(), 1);
                     Check("教科书叠加伤害集中在一名敌人",
-                        _enemies.Select((enemy, i) => before[i] - enemy.CurrentHp).Where(loss => loss != 0).SequenceEqual([10]), true);
+                        _enemies.Select((enemy, i) => before[i] - enemy.CurrentHp).Where(loss => loss != 0).SequenceEqual([7]), true);
                 }
                 if (Id == "JK260") Check("每回合首次知识力量", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 3 : 2);
                 if (Id == "JA118")

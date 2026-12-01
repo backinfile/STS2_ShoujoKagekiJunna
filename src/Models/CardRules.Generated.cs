@@ -766,5 +766,23 @@ internal static partial class CardRules
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
         },
+        ["U_CARD_206"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Energy"] = "N2",
+                ["Threshold"] = "N0",
+            },
+            Tips = [CardTip.Energy],
+            UpgradedTips = [CardTip.Energy],
+            PowerDescription = PowerDescriptionKind.ZeroCostProgress,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
+        },
+        ["U_CARD_207"] = new()
+        {
+            Tips = [CardTip.Energy],
+            UpgradedTips = [CardTip.Energy],
+        },
     };
 }

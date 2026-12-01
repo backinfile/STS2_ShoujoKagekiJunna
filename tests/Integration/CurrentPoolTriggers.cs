@@ -111,6 +111,81 @@ internal sealed partial class AuditScenario
         }
     }
 
+    private async Task CheckLightTheWay()
+    {
+        await ClearEffects();
+        var state = player.PlayerCombatState!;
+        var creature = player.Creature;
+        var source = await Add(Id, upgrade: upgraded);
+        var low = await Add("JB02");
+        var first = await Add("JA53");
+        var second = await Add("U_CARD_033");
+        var x = await Add("JA82");
+
+        state.Energy = 3;
+        int hp = _enemies[0].CurrentHp;
+        Check("以光开路成功打出", await Play(source), true);
+        Check("造成对应版本的伤害", hp - _enemies[0].CurrentHp, upgraded ? 14 : 10);
+        Check("以光开路支付2点能量", state.Energy, 1);
+        Check("1费牌保持原价", CardActions.Cost(low), 1);
+        Check("2费牌显示0费", CardActions.Cost(first), 0);
+        Check("3费牌显示0费", CardActions.Cost(second), 0);
+        Check("X费保持X费", x.EnergyCost.CostsX, true);
+        Check("1费牌正常打出", await Play(low), true);
+        Check("零能量时打出X费牌", await Play(x), true);
+        Check("低费和X费没有消耗效果", creature.GetPower<JunnaLightTheWayPower>()?.Amount, 1);
+
+        Check("零能量时可以免费打出备箭", await Play(first), true);
+        Check("备箭未消耗能量", state.Energy, 0);
+        Check("减费用完移除状态", creature.GetPower<JunnaLightTheWayPower>() == null, true);
+        Check("其余高费牌恢复原价", CardActions.Cost(second), 3);
+        Check("打过的备箭恢复原价", CardActions.Cost(first), 2);
+
+        state.Energy = 2;
+        await Play(await Add(Id));
+        var unused = creature.GetPower<JunnaLightTheWayPower>();
+        Check("重新获得一次减费", unused?.Amount, 1);
+        if (unused == null) return;
+        await unused.AfterSideTurnEnd(_context, CombatSide.Player, [creature]);
+        Check("回合结束移除未用的效果", creature.GetPower<JunnaLightTheWayPower>() == null, true);
+        Check("回合结束恢复高费牌原价", CardActions.Cost(second), 3);
+    }
+
+    private async Task CheckConnectedStars()
+    {
+        await ClearEffects();
+        var state = player.PlayerCombatState!;
+        state.Energy = 2;
+        await Play(await Add(Id, upgrade: upgraded));
+        Check("能力按基础或升级费用打出", state.Energy, upgraded ? 2 : 1);
+        await Play(await Add("JB02"));
+        state.Energy = 0;
+        Check("零能量也可打出X费对照", await Play(await Add("JA82")), true);
+
+        async Task PlayFreeDefend()
+        {
+            var card = await Add("JB02");
+            CostChanges.SetFixed(card, 0);
+            Check("降为零费的防御成功打出", await Play(card), true);
+        }
+
+        await PlayFreeDefend();
+        await PlayFreeDefend();
+        Check("前两张零费牌尚未返还能量", state.Energy, 0);
+        state.IncrementTurnNumber();
+        await PlayFreeDefend();
+        Check("跨回合第三张返还一点能量", state.Energy, 1);
+        await PlayFreeDefend();
+        await PlayFreeDefend();
+        await Play(await Add(Id, upgrade: true));
+        Check("原有能力计入新打出的零费能力", state.Energy, 2);
+        await PlayFreeDefend();
+        await PlayFreeDefend();
+        Check("新获得的能力未计入自身", state.Energy, 2);
+        await PlayFreeDefend();
+        Check("两次获得的能力各自返还能量", state.Energy, 4);
+    }
+
     private async Task CheckSparring()
     {
         var restricted = new[] { "U_CARD_179", "U_CARD_185", "U_CARD_008", "JK127" }.Select(CardCatalog.Model).ToArray();
@@ -241,6 +316,8 @@ internal sealed partial class AuditScenario
     {
         if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184")
             await CheckNewWorkbenchCards();
+        if (Id == "U_CARD_206") await CheckConnectedStars();
+        if (Id == "U_CARD_207") await CheckLightTheWay();
         if (Id == "U_CARD_185") await CheckSparring();
         if (Id is "U_CARD_187" or "U_CARD_188") await CheckMeteorSupport();
 
@@ -444,9 +521,18 @@ internal sealed partial class AuditScenario
         {
             int hp = _enemies[0].CurrentHp;
             await Play(await Add("JB01"));
-            Check("超常发挥使普通攻击翻倍", hp - _enemies[0].CurrentHp, 12);
+            Check("超常发挥使普通攻击造成三倍伤害", hp - _enemies[0].CurrentHp, 18);
             await Play(await Add(Id, upgrade: upgraded));
-            Check("同回合重复超常发挥不会延长持续时间", player.Creature.GetPower<DoubleDamagePower>()?.Amount, 1);
+            var arrow = await Add("JB03");
+            await Play(arrow);
+            hp = _enemies[0].CurrentHp;
+            await Finish(arrow);
+            Check("重复打出后飞矢完成仍造成三倍伤害", hp - _enemies[0].CurrentHp, 75);
+            var power = player.Creature.GetPower<JunnaTripleDamagePower>()!;
+            await power.AfterSideTurnEnd(_context, CombatSide.Player, [player.Creature]);
+            hp = _enemies[0].CurrentHp;
+            await Play(await Add("JB01"));
+            Check("回合结束后恢复普通伤害", hp - _enemies[0].CurrentHp, 6);
         }
         if (Id == "U_CARD_045")
         {

@@ -988,6 +988,31 @@
       "upgradedTips": [
         "Arrow"
       ]
+    },
+    "U_CARD_206": {
+      "fields": {
+        "Threshold": "N0",
+        "Energy": "N2"
+      },
+      "tips": [
+        "Energy"
+      ],
+      "upgradedTips": [
+        "Energy"
+      ],
+      "power": {
+        "description": "ZeroCostProgress",
+        "amount": "Applications",
+        "single": false
+      }
+    },
+    "U_CARD_207": {
+      "tips": [
+        "Energy"
+      ],
+      "upgradedTips": [
+        "Energy"
+      ]
     }
   }
 }

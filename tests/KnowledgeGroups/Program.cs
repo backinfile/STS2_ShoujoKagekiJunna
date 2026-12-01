@@ -38,6 +38,10 @@ foreach (var definition in catalog.RootElement.GetProperty("groups").EnumerateAr
     CheckMembers(group, expected.ToArray());
 }
 
+var insight = catalog.RootElement.GetProperty("groups").EnumerateArray()
+    .Single(group => group.GetProperty("mainCardId").GetString() == "B").Deserialize<KnowledgeGroup>(options)!;
+CheckMembers(insight, ("B", 1), ("A", 1));
+
 void Check(bool condition, string message)
 {
     if (!condition) throw new InvalidOperationException(message);

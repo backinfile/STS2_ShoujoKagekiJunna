@@ -415,6 +415,23 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
                 await action('claim_reward', { index: copyReward.index });
                 await settle(card.id);
             }
+        } else if (card.id === 'U_CARD_207') {
+            const initial = (await state()).player.energy;
+            await playModel('JUNNA_DEFEND', card.id);
+            if ((await state()).player.energy !== initial - 1) throw new Error('The one-cost card should cost one');
+            await playModel('JUNNA_JA53', card.id);
+            if ((await state()).player.energy !== initial - 1) throw new Error('The next qualifying card should cost zero');
+            await playModel('JUNNA_U_CARD_033', card.id);
+            if ((await state()).player.energy !== initial - 4) throw new Error('The discount should be used up');
+        } else if (card.id === 'U_CARD_206') {
+            const initial = (await state()).player.energy;
+            await playModel('JUNNA_DEFEND', card.id);
+            await playModel('JUNNA_DEFEND', card.id);
+            if ((await state()).player.energy !== initial) throw new Error('Energy changed before the third zero-cost play');
+            await endTurn(card.id);
+            const nextTurn = (await state()).player.energy;
+            await playModel('JUNNA_DEFEND', card.id);
+            if ((await state()).player.energy !== nextTurn + 1) throw new Error('Missing energy on third zero-cost play');
         } else if (['JK37C', 'U_CARD_181'].includes(card.id)) {
             await playModel('JUNNA_STRIKE', card.id);
             await playModel('JUNNA_STRIKE', card.id);

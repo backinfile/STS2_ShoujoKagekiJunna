@@ -41,7 +41,7 @@
   "JUNNA_JA144_POWER.title": "稳步前进",
   "JUNNA_JA144_POWER.description": "回合开始时，获得[blue]1[/blue]张[gold]更近一步[/gold]。",
   "JUNNA_JA144_POWER.smartDescription": "回合开始时，获得[blue]{Amount}[/blue]张[gold]更近一步[/gold]。",
-  "JUNNA_JK235_POWER.description": "打出[gold]知识[/gold]牌后，对随机敌人造成[blue]4[/blue]点伤害。",
+  "JUNNA_JK235_POWER.description": "打出[gold]知识[/gold]牌后，对随机敌人造成[blue]3[/blue]点伤害。",
   "JUNNA_JK235_POWER.smartDescription": "打出[gold]知识[/gold]牌后，对随机敌人造成[blue]{Damage}[/blue]点伤害。",
   "JUNNA_JK235_POWER.title": "理想的国语教科书",
   "JUNNA_JK127_POWER.description": "战斗结束后，可以单独复制牌组中的[blue]1[/blue]张[gold]知识[/gold]牌。",
@@ -75,5 +75,14 @@
   "JUNNA_U_CARD_188_POWER.smartDescription": "打出[gold]流星[/gold]时使其加速[blue]{Amount}[/blue]回合。",
   "JUNNA_U_CARD_188_DAMAGE_POWER.title": "疾驰光年·增伤",
   "JUNNA_U_CARD_188_DAMAGE_POWER.description": "[gold]流星[/gold]会造成[blue]25[/blue]%额外伤害。",
-  "JUNNA_U_CARD_188_DAMAGE_POWER.smartDescription": "[gold]流星[/gold]会造成[blue]{Amount}[/blue]%额外伤害。"
+  "JUNNA_U_CARD_188_DAMAGE_POWER.smartDescription": "[gold]流星[/gold]会造成[blue]{Amount}[/blue]%额外伤害。",
+  "JUNNA_TRIPLE_DAMAGE_POWER.title": "超常发挥",
+  "JUNNA_TRIPLE_DAMAGE_POWER.description": "本回合造成的攻击伤害翻三倍。",
+  "JUNNA_TRIPLE_DAMAGE_POWER.smartDescription": "本回合造成的攻击伤害翻三倍。",
+  "JUNNA_U_CARD_206_POWER.title": "相连的星",
+  "JUNNA_U_CARD_206_POWER.description": "每打出3张耗能为0的牌，获得1点能量。",
+  "JUNNA_U_CARD_206_POWER.smartDescription": "每打出[blue]{Threshold}[/blue]张耗能为0的牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）",
+  "JUNNA_LIGHT_THE_WAY_POWER.title": "以光开路",
+  "JUNNA_LIGHT_THE_WAY_POWER.description": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。",
+  "JUNNA_LIGHT_THE_WAY_POWER.smartDescription": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。"
 }

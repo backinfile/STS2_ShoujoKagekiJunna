@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y4rkpbw1b15i"
-path="res://.godot/imported/U_CARD_179.jpg-a72525e3d50e3830f95c71829edc18d7.ctex"
+uid="uid://cwi8rm1vyisgt"
+path="res://.godot/imported/JA145.webp-a45dcb531977e7790abf92672711fe92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ShoujoKagekiJunna/images/cards/U_CARD_179.jpg"
-dest_files=["res://.godot/imported/U_CARD_179.jpg-a72525e3d50e3830f95c71829edc18d7.ctex"]
+source_file="res://ShoujoKagekiJunna/images/cards/JA145.webp"
+dest_files=["res://.godot/imported/JA145.webp-a45dcb531977e7790abf92672711fe92.ctex"]
 
 [params]
 

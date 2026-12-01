@@ -235,3 +235,24 @@ public sealed partial class JunnaPowerU_CARD_010
         }
     }
 }
+
+public sealed partial class JunnaPowerU_CARD_206
+{
+    protected override string IconId => "ENERGY_RESERVE";
+
+    protected override async Task AfterPlay(PlayerChoiceContext context, CardPlay play)
+    {
+        if (play.Card.EnergyCost.CostsX || play.Resources.EnergyValue != 0) return;
+        int energy = 0;
+        foreach (var grant in _grants)
+        {
+            if (ReferenceEquals(play, grant.InstalledBy)) continue;
+            if (++grant.CycleIndex < grant.V("Threshold")) continue;
+            grant.CycleIndex = 0;
+            energy += grant.V("Energy");
+        }
+        if (energy == 0) return;
+        Flash();
+        await PlayerCmd.GainEnergy(energy, Owner.Player!);
+    }
+}

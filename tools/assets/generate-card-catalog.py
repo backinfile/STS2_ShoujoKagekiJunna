@@ -412,6 +412,10 @@ def main():
                 powers[f'JUNNA_{cid}_POWER.description'] = '打出[gold]知识[/gold]牌后，抽[blue]1[/blue]张牌。\n每次在[gold]知识[/gold]、[gold]飞矢[/gold]、[gold]闪耀[/gold]中轮换。'
             if cid == 'U_CARD_010':
                 powers[f'JUNNA_{cid}_POWER.smartDescription'] = '下回合开始时，从[gold]抽牌堆[/gold]选择[blue]{Amount}[/blue]张[gold]{Category}[/gold]牌放入[gold]手牌[/gold]。\n每回合依次切换为[gold]知识[/gold]牌、[gold]飞矢[/gold]牌、[gold]闪耀[/gold]牌。'
+        if 'U_CARD_206' in ids:
+            key = 'JUNNA_U_CARD_206_POWER'
+            powers[key + '.description'] = next(c['text'] for c in cards if c['id'] == 'U_CARD_206')
+            powers[key + '.smartDescription'] = '每打出[blue]{Threshold}[/blue]张耗能为0的牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）'
         if 'U_CARD_188' in ids:
             for power_id, suffix, amount, text in (
                 ('JUNNA_U_CARD_188_POWER', '加速', meteor_turns, '打出[gold]流星[/gold]时使其加速[blue]{Amount}[/blue]回合。'),
