@@ -1,5 +1,5 @@
 {
-  "revision": 6564,
+  "revision": 6591,
   "cards": [
     {
       "id": "JA15",
@@ -638,7 +638,7 @@
       "type": "飞矢",
       "target": "AllEnemies",
       "arrowSubtype": "技能",
-      "rarity": "罕见",
+      "rarity": "普通",
       "pool": true,
       "knowledge": false,
       "exhaust": false,
@@ -2238,7 +2238,7 @@
       "type": "技能",
       "target": "AllEnemies",
       "arrowSubtype": "技能",
-      "rarity": "普通",
+      "rarity": "罕见",
       "pool": true,
       "knowledge": true,
       "exhaust": true,
@@ -2270,7 +2270,7 @@
       "type": "技能",
       "target": "AllEnemies",
       "arrowSubtype": "技能",
-      "rarity": "普通",
+      "rarity": "罕见",
       "pool": false,
       "knowledge": true,
       "exhaust": true,
@@ -2674,8 +2674,8 @@
       "values": [
         {
           "name": "Damage",
-          "base": 8,
-          "upgraded": 8
+          "base": 9,
+          "upgraded": 10
         },
         {
           "name": "N1",
@@ -2683,8 +2683,8 @@
           "upgraded": 8
         }
       ],
-      "text": "造成8点伤害。手牌中知识、飞矢、闪耀每有一类，伤害增加6点。",
-      "upgradedText": "造成8点伤害。手牌中知识、飞矢、闪耀每有一类，伤害增加8点。"
+      "text": "造成9点伤害。手牌中知识、飞矢、闪耀每有一类，伤害增加6点。",
+      "upgradedText": "造成10点伤害。手牌中知识、飞矢、闪耀每有一类，伤害增加8点。"
     },
     {
       "id": "JK400B",
@@ -2890,43 +2890,6 @@
       ],
       "text": "抽8张牌。溢出的牌作为3回合的飞矢打出。",
       "upgradedText": "抽10张牌。溢出的牌作为3回合的飞矢打出。"
-    },
-    {
-      "id": "U_CARD_036",
-      "modelId": "JUNNA_U_CARD_036",
-      "className": "JunnaCardU_CARD_036",
-      "name": "拔去獠牙",
-      "cost": 3,
-      "upgradedCost": 2,
-      "costsX": false,
-      "type": "技能",
-      "target": "AnyEnemy",
-      "arrowSubtype": "技能",
-      "rarity": "罕见",
-      "pool": true,
-      "knowledge": false,
-      "exhaust": true,
-      "upgradedExhaust": true,
-      "retain": false,
-      "upgradedRetain": false,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": false,
-      "portrait": "U_CARD_036.jpg",
-      "values": [
-        {
-          "name": "N0",
-          "base": 9,
-          "upgraded": 9
-        },
-        {
-          "name": "N1",
-          "base": 9,
-          "upgraded": 9
-        }
-      ],
-      "text": "给予9层易伤。给予9层虚弱。消耗。",
-      "upgradedText": "给予9层易伤。给予9层虚弱。消耗。"
     },
     {
       "id": "U_CARD_044",
@@ -3435,8 +3398,45 @@
           "upgraded": 0
         }
       ],
-      "text": "造成10点伤害。\n本回合你的下一张耗能不低于2的牌耗能变为0。",
-      "upgradedText": "造成14点伤害。\n本回合你的下一张耗能不低于2的牌耗能变为0。"
+      "text": "造成10点伤害。\n本回合你下一张耗能不低于2的牌耗能变为0。",
+      "upgradedText": "造成14点伤害。\n本回合你下一张耗能不低于2的牌耗能变为0。"
+    },
+    {
+      "id": "U_CARD_208",
+      "modelId": "JUNNA_U_CARD_208",
+      "className": "JunnaCardU_CARD_208",
+      "name": "狩猎的Revue",
+      "cost": 1,
+      "upgradedCost": 1,
+      "costsX": false,
+      "type": "攻击",
+      "target": "AnyEnemy",
+      "arrowSubtype": "攻击",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": true,
+      "upgradedExhaust": true,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": true,
+      "portrait": "U_CARD_208.webp",
+      "values": [
+        {
+          "name": "Damage",
+          "base": 7,
+          "upgraded": 10
+        },
+        {
+          "name": "N1",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "造成7点伤害。\n每当目标被飞矢锁定时，给予其1层易伤和虚弱。\n消耗。",
+      "upgradedText": "造成10点伤害。\n每当目标被飞矢锁定时，给予其1层易伤和虚弱。\n消耗。"
     }
   ]
 }

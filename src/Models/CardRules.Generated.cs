@@ -784,5 +784,14 @@ internal static partial class CardRules
             Tips = [CardTip.Energy],
             UpgradedTips = [CardTip.Energy],
         },
+        ["U_CARD_208"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Debuff"] = "N1",
+            },
+            Tips = [CardTip.Arrow, CardTip.Vulnerable, CardTip.Weak],
+            UpgradedTips = [CardTip.Arrow, CardTip.Vulnerable, CardTip.Weak],
+        },
     };
 }

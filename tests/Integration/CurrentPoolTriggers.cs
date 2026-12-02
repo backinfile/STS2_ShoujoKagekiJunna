@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Combat;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
@@ -109,6 +110,54 @@ internal sealed partial class AuditScenario
                 break;
             }
         }
+    }
+
+    private async Task CheckHuntingRevue()
+    {
+        await ClearEffects();
+        var marked = _enemies[0];
+        var other = _enemies[1];
+        foreach (var power in marked.Powers.ToArray()) await PowerCmd.Remove(power);
+        var retired = CardCatalog.Model("U_CARD_036");
+        Check("拔去獠牙保留旧模型且退出图鉴与奖励", !retired.ShouldShowInCardLibrary &&
+            !CardCatalog.IsRewardCard(retired) && !retired.CanBeGeneratedInCombat, true);
+
+        Task<bool> PlayAt(CardModel card, Creature target)
+            => TestGameApi.PaidPlay(_context, card, target);
+        void CheckDebuffs(string step, int amount)
+        {
+            Check(step + "易伤", marked.GetPower<VulnerablePower>()?.Amount ?? 0, amount);
+            Check(step + "虚弱", marked.GetPower<WeakPower>()?.Amount ?? 0, amount);
+        }
+
+        var oldArrow = await Add("JB03");
+        await PlayAt(oldArrow, marked);
+        var source = await Add(Id, upgrade: upgraded);
+        int hp = marked.CurrentHp;
+        Check("狩猎的Revue打出", await PlayAt(source, marked), true);
+        Check("攻击伤害", hp - marked.CurrentHp, upgraded ? 10 : 7);
+        Check("狩猎的Revue消耗", source.Pile?.Type, PileType.Exhaust);
+        Check("目标保留一份标记", marked.Powers.OfType<JunnaHuntingRevuePower>().Sum(power => power.Amount), 1);
+        CheckDebuffs("已有飞矢不补触发", 0);
+
+        await ArrowCombat.Accelerate(_context, ArrowCombat.Find(oldArrow)!, 0);
+        await Play(await Add("JA58"));
+        var otherArrow = await Add("JB03");
+        await PlayAt(otherArrow, other);
+        CheckDebuffs("全体飞矢和其他目标跳过", 0);
+        await PlayAt(await Add("JB03"), marked);
+        CheckDebuffs("新锁定触发一次", 1);
+        Check("其他目标没有易伤和虚弱", !other.HasPower<VulnerablePower>() && !other.HasPower<WeakPower>(), true);
+
+        await PlayAt(await Add(Id), marked);
+        Check("同一玩家的第二份标记独立生效", marked.Powers.OfType<JunnaHuntingRevuePower>().Sum(power => power.Amount), 2);
+        await PlayAt(await Add("JK37B"), marked);
+        Check("囚禁让其他飞矢改锁目标", ArrowCombat.Find(otherArrow)?.Target == marked, true);
+        CheckDebuffs("只给刚改锁的飞矢叠加两份", 3);
+        await PlayAt(await Add("JK37B"), marked);
+        CheckDebuffs("囚禁连续指定同一目标", 3);
+        await ArrowCombat.CopyAll(_context, player);
+        CheckDebuffs("三个新增的单体飞矢复制各触发两份", 9);
     }
 
     private async Task CheckLightTheWay()
@@ -318,6 +367,7 @@ internal sealed partial class AuditScenario
             await CheckNewWorkbenchCards();
         if (Id == "U_CARD_206") await CheckConnectedStars();
         if (Id == "U_CARD_207") await CheckLightTheWay();
+        if (Id == "U_CARD_208") await CheckHuntingRevue();
         if (Id == "U_CARD_185") await CheckSparring();
         if (Id is "U_CARD_187" or "U_CARD_188") await CheckMeteorSupport();
 

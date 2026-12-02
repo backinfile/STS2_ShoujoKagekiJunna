@@ -11,7 +11,7 @@ public sealed partial class JunnaCardJK37B
         play = CardActions.ResolveTarget(play);
         var player = Owner;
         await Attack(context, play);
-        if (play.Target is { IsAlive: true } redirectedTarget) ArrowCombat.RetargetEnemies(player, redirectedTarget);
+        if (play.Target is { IsAlive: true } redirectedTarget) await ArrowCombat.RetargetEnemies(context, player, redirectedTarget);
     }
 
     protected override void OnUpgrade() => ApplyCatalogUpgrade();

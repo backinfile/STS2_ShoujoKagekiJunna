@@ -84,5 +84,8 @@
   "JUNNA_U_CARD_206_POWER.smartDescription": "每打出[blue]{Threshold}[/blue]张耗能为0的牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）",
   "JUNNA_LIGHT_THE_WAY_POWER.title": "以光开路",
   "JUNNA_LIGHT_THE_WAY_POWER.description": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。",
-  "JUNNA_LIGHT_THE_WAY_POWER.smartDescription": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。"
+  "JUNNA_LIGHT_THE_WAY_POWER.smartDescription": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。",
+  "JUNNA_HUNTING_REVUE_POWER.title": "狩猎的Revue",
+  "JUNNA_HUNTING_REVUE_POWER.description": "此敌人被施加者的单体飞矢锁定时，每层各受到1层易伤和虚弱。",
+  "JUNNA_HUNTING_REVUE_POWER.smartDescription": "此敌人被施加者的单体飞矢锁定时，每层各受到1层易伤和虚弱。"
 }

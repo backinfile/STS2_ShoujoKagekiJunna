@@ -415,6 +415,8 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
                 await action('claim_reward', { index: copyReward.index });
                 await settle(card.id);
             }
+        } else if (card.id === 'U_CARD_208') {
+            await playModel('JUNNA_FULL_DRAW', card.id);
         } else if (card.id === 'U_CARD_207') {
             const initial = (await state()).player.energy;
             await playModel('JUNNA_DEFEND', card.id);

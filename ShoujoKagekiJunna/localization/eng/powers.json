@@ -84,5 +84,8 @@
   "JUNNA_U_CARD_206_POWER.smartDescription": "每打出[blue]{Threshold}[/blue]张耗能为0的牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）",
   "JUNNA_LIGHT_THE_WAY_POWER.title": "Light the Way",
   "JUNNA_LIGHT_THE_WAY_POWER.description": "This turn, your next card that costs at least [blue]2[/blue] Energy costs [blue]0[/blue] instead.",
-  "JUNNA_LIGHT_THE_WAY_POWER.smartDescription": "This turn, your next card that costs at least [blue]2[/blue] Energy costs [blue]0[/blue] instead."
+  "JUNNA_LIGHT_THE_WAY_POWER.smartDescription": "This turn, your next card that costs at least [blue]2[/blue] Energy costs [blue]0[/blue] instead.",
+  "JUNNA_HUNTING_REVUE_POWER.title": "The Hunting Revue",
+  "JUNNA_HUNTING_REVUE_POWER.description": "Whenever the applier locks onto this enemy with an arrow, apply 1 Vulnerable and 1 Weak per stack.",
+  "JUNNA_HUNTING_REVUE_POWER.smartDescription": "Whenever the applier locks onto this enemy with an arrow, apply 1 Vulnerable and 1 Weak per stack."
 }

@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
@@ -17,11 +18,14 @@ public static partial class ArrowCombat
     private static bool IsSingleEnemyArrow(CardModel card)
         => card.TargetType == TargetType.AnyEnemy && CardCatalog.IsArrow(card);
 
-    public static void RetargetEnemies(MegaCrit.Sts2.Core.Entities.Players.Player player, Creature target)
+    public static async Task RetargetEnemies(PlayerChoiceContext context, Player player, Creature target)
     {
         foreach (var arrow in Deployed.Where(a => a.Card.Owner == player && !a.Resolving &&
             a.Card.TargetType == TargetType.AnyEnemy && a.Card.IsValidTarget(target)).ToArray())
+        {
             arrow.Retarget(target);
+            await arrow.NotifyEnemyLock(context);
+        }
     }
 
     internal static void RememberDeathOrder(Creature creature)
@@ -61,22 +65,24 @@ public static partial class ArrowCombat
             ?? state.Enemies.FirstOrDefault(Available);
     }
 
-    internal static Task AfterTargetDeath(Creature creature, ICombatState? state)
+    internal static async Task AfterTargetDeath(Creature creature, ICombatState? state)
     {
         // Keep the death-time order until combat ends: effects can create their arrow after
         // the damage command has already removed the original target.
         // These predicates also cover modded rebirth and transformation powers.
-        if (!creature.IsEnemy || creature.IsAlive || state == null) return Task.CompletedTask;
-        if (!Battles.TryGetValue(state, out var battle)) return Task.CompletedTask;
+        if (!creature.IsEnemy || creature.IsAlive || state == null) return;
+        if (!Battles.TryGetValue(state, out var battle)) return;
         battle.DeathOrders.TryGetValue(creature, out var order);
         order ??= state.Enemies.ToArray();
         int index = Array.IndexOf(order, creature);
-        if (index < 0) return Task.CompletedTask;
-        var replacement = NextTarget(state, order, index);
+        if (index < 0 || NextTarget(state, order, index) is not { } replacement) return;
+        var context = new ThrowingPlayerChoiceContext();
         foreach (var arrow in battle.Arrows.Where(a => !a.TargetsGroup && a.Target == creature).ToArray())
-            if (replacement != null) arrow.Retarget(replacement);
+        {
+            arrow.Retarget(replacement);
+            if (!arrow.Resolving) await arrow.NotifyEnemyLock(context);
+        }
         // A later death listener or wave transition may still create enemies. Combat end owns cleanup.
-        return Task.CompletedTask;
     }
 
     [HarmonyPatch]

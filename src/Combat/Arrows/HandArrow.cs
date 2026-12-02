@@ -176,7 +176,7 @@ public static class HandArrow
             return;
         }
         if (!play.IsFirstInSeries) return;
-        await ArrowCombat.DeployAsync(card, play, Turns(card), next);
+        await ArrowCombat.DeployAsync(context, card, play, Turns(card), next);
     }
 
     internal static async Task<bool> Finish(PlayerChoiceContext context, CardModel card, bool forceExhaust = false)

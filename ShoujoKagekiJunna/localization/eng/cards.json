@@ -201,7 +201,7 @@
   "JUNNA_U_CARD_206.title": "相连的星",
   "JUNNA_U_CARD_206.description": "每打出{N0:diff()}张耗能为{N1:diff()}的牌，获得{energyPrefix:energyIcons(1)}。",
   "JUNNA_U_CARD_207.title": "以光开路",
-  "JUNNA_U_CARD_207.description": "造成{Damage:diff()}点伤害。\n本回合你的下一张耗能不低于{N1:diff()}的牌耗能变为{N2:diff()}。",
+  "JUNNA_U_CARD_207.description": "造成{Damage:diff()}点伤害。\n本回合你下一张耗能不低于{N1:diff()}的牌耗能变为{N2:diff()}。",
   "JUNNA_ARROW_TARGET_SELF.title": "自己",
   "JUNNA_ARROW_TARGET_SELF.description": "目标为自己的[gold]飞矢[/gold]加速1回合。",
   "JUNNA_ARROW_TARGET_ENEMY.title": "敌人",
@@ -228,5 +228,7 @@
   "JUNNA_U_CARD_187.title": "愿望化作光芒",
   "JUNNA_U_CARD_187.description": "打出一张造成{Damage:diff()}点伤害的[gold]流星[/gold]。\n为所有[gold]流星[/gold]附魔[gold]伶俐[/gold]{N1:diff()}。",
   "JUNNA_U_CARD_188.title": "疾驰光年",
-  "JUNNA_U_CARD_188.description": "打出[gold]流星[/gold]时使其加速{N0:diff()}回合，并且会造成{N1:diff()}%额外伤害。"
+  "JUNNA_U_CARD_188.description": "打出[gold]流星[/gold]时使其加速{N0:diff()}回合，并且会造成{N1:diff()}%额外伤害。",
+  "JUNNA_U_CARD_208.title": "狩猎的Revue",
+  "JUNNA_U_CARD_208.description": "造成{Damage:diff()}点伤害。\n每当目标被[gold]飞矢[/gold]锁定时，给予其{N1:diff()}层[gold]易伤[/gold]和[gold]虚弱[/gold]。"
 }

@@ -77,7 +77,7 @@ public sealed partial class Workbench5000Command
                     int hp = player.Creature.CurrentHp;
                     await CreatureCmd.Damage(Context, [player.Creature], 20, ValueProp.Move, foes[0], null, null);
                     Expect(player.Creature.CurrentHp == hp - 10, "New arrow starts actual reduction");
-                    ArrowCombat.RetargetEnemies(player, foes[1]);
+                    await ArrowCombat.RetargetEnemies(Context, player, foes[1]);
                     Expect(power.ModifyDamageMultiplicative(player.Creature, 20, ValueProp.Move, foes[0], null, null) == 1
                         && power.ModifyDamageMultiplicative(player.Creature, 20, ValueProp.Move, foes[1], null, null) == 0.5m, "Reduction follows changed target");
                     Expect(power.ModifyDamageMultiplicative(player.Creature, 20, ValueProp.Unpowered, foes[1], null, null) == 1

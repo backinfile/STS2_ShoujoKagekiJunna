@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using ShoujoKageki.Core.V1;
+using ShoujoKagekiJunna.Models;
 
 namespace ShoujoKagekiJunna.Combat;
 
@@ -14,6 +15,7 @@ public sealed class ArrowDeployment(CardModel card, CardPlay play, int remaining
     internal ICombatState Combat { get; } = card.Owner.Creature.CombatState!;
     internal ArrowDestination Destination { get; init; } = ArrowDestination.Take(card, play.ResultPile);
     private ICardEffectPayload? _payload;
+    internal Creature? LockedEnemy { get; set; }
     private Dictionary<int, ModelId>? _deferredEnchantments;
     internal void DeferEnchantment(int index, EnchantmentModel enchantment)
         => (_deferredEnchantments ??= [])[index] = enchantment.Id;
@@ -38,6 +40,17 @@ public sealed class ArrowDeployment(CardModel card, CardPlay play, int remaining
         : TargetsAllEnemies ? Card.CombatState?.GetOpponentsOf(Card.Owner.Creature) ?? []
         : Target is { } target ? [target] : [];
     internal void Retarget(Creature target) => Play = GameApi.WithTarget(Play, target);
+
+    internal Task NotifyEnemyLock(PlayerChoiceContext context)
+    {
+        if (Card.TargetType != TargetType.AnyEnemy ||
+            Target is not { IsEnemy: true, IsAlive: true, IsHittable: true } enemy ||
+            enemy == LockedEnemy || !Combat.ContainsCreature(enemy))
+            return Task.CompletedTask;
+
+        LockedEnemy = enemy;
+        return JunnaHuntingRevuePower.OnEnemyLocked(context, enemy, Card);
+    }
     public int Remaining { get; internal set; } = remaining;
     public int DeployedRound { get; } = round;
     public int PlayCount { get; internal set; } = play.PlayCount;
@@ -46,6 +59,7 @@ public sealed class ArrowDeployment(CardModel card, CardPlay play, int remaining
     internal ArrowDeployment Renew(int turns, int round) => new(Card, Play, turns, round, resolve, _xValues)
     {
         Destination = Destination,
+        LockedEnemy = LockedEnemy,
         Payload = Payload,
         PlayCount = PlayCount
     };
@@ -61,6 +75,7 @@ public sealed class ArrowDeployment(CardModel card, CardPlay play, int remaining
             var target = ArrowCombat.ResolveEffectTarget(Play.Target, combat);
             if (target == null) return;
             Retarget(target);
+            await NotifyEnemyLock(context);
         }
         else if (TargetsAllEnemies && !combat.GetOpponentsOf(Card.Owner.Creature).Any(target => target.IsAlive && target.IsHittable)) return;
         if (Card.EnergyCost.CostsX && index < _xValues.Length) Card.EnergyCost.CapturedXValue = _xValues[index];

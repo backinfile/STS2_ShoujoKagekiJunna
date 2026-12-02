@@ -95,8 +95,8 @@ public static partial class ArrowCombat
         EnsureHud();
     }
 
-    internal static Task DeployAsync(CardModel card, CardPlay play, int turns, ICardEffectPayload payload)
-        => Place(CreateDeployment(card, play, turns, payload.Bind(card).Invoke, payload),
+    internal static Task DeployAsync(PlayerChoiceContext context, CardModel card, CardPlay play, int turns, ICardEffectPayload payload)
+        => Place(context, CreateDeployment(card, play, turns, payload.Bind(card).Invoke, payload),
             () => CardPileCmd.Add(card, ArrowPile.PileId));
 
     private static ArrowDeployment CreateDeployment(CardModel card, CardPlay play, int turns,
@@ -111,13 +111,15 @@ public static partial class ArrowCombat
         bool exhaust = card.Owner.Creature.GetPower<JunnaPowerJA105>()?.MakesArrowsExhaust == true;
         if (exhaust) card.AddKeyword(CardKeyword.Exhaust);
         int round = card.Owner.PlayerCombatState!.TurnNumber;
+        Creature? lockedEnemy = null;
         if (ReplayedDeployment.Value is { } replay && replay.Card == card && replay.Combat == card.CombatState)
         {
             turns = replay.Remaining;
             round = replay.DeployedRound;
+            lockedEnemy = replay.LockedEnemy;
         }
         return new(card, play, turns, round, resolve)
-            { ExhaustAfterResolve = exhaust, Payload = payload };
+            { ExhaustAfterResolve = exhaust, Payload = payload, LockedEnemy = lockedEnemy };
     }
 
     private static ArrowDeployment Register(ArrowDeployment arrow)
@@ -141,13 +143,15 @@ public static partial class ArrowCombat
             room.SceneContainer.AddChild(new ArrowHud { Name = "JunnaArrows" });
     }
 
-    private static async Task Place(ArrowDeployment arrow, Func<Task> move, bool generated = false)
+    private static async Task Place(PlayerChoiceContext context, ArrowDeployment arrow, Func<Task> move, bool generated = false)
     {
         arrow = Register(arrow);
         try
         {
             EnsureHud();
             await move();
+            if (arrow.Card.Pile?.Type == ArrowPile.PileId && ReferenceEquals(Find(arrow.Card), arrow))
+                await arrow.NotifyEnemyLock(context);
         }
         finally
         {
@@ -213,7 +217,7 @@ public static partial class ArrowCombat
                 ExhaustAfterResolve = original.ExhaustAfterResolve || exhaustCopies
             };
             original.CopyDeferredEnchantmentsTo(deployment);
-            await Place(deployment, () => CardPileCmd.AddGeneratedCardToCombat(copy, ArrowPile.PileId, player), generated: true);
+            await Place(context, deployment, () => CardPileCmd.AddGeneratedCardToCombat(copy, ArrowPile.PileId, player), generated: true);
         }
     }
 
@@ -240,6 +244,7 @@ public static partial class ArrowCombat
             var target = arrow.Target;
             var replacement = ResolveEffectTarget(target, state);
             if (replacement != null && replacement != target) arrow.Retarget(replacement);
+            await arrow.NotifyEnemyLock(context);
         }
         bool isStardust = arrow.Card is JunnaCardU_CARD_005;
         var chain = isStardust ? ActiveStardustChain.Value : null;

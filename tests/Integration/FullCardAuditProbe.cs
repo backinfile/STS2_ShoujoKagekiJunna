@@ -317,6 +317,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Add("JK11");
         }
         if (recording && Id == "JK27") await Add("JK11B", PileType.Draw);
+        if (recording && Id == "U_CARD_208") await Add("JB03");
         if (recording && Id == "U_CARD_207")
         {
             await Add("JB02");
@@ -427,7 +428,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         string description = _source.GetDescriptionForPile(PileType.Hand);
         if (Id == "U_CARD_017")
         {
-            int damage = 8 + _categoryCount * (upgraded ? 8 : 6);
+            int damage = (upgraded ? 10 : 9) + _categoryCount * (upgraded ? 8 : 6);
             string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
             Check("卡面显示当前单次伤害", rendered.Contains($"造成{damage}点伤害"), true);
         }

@@ -1013,6 +1013,21 @@
       "upgradedTips": [
         "Energy"
       ]
+    },
+    "U_CARD_208": {
+      "fields": {
+        "Debuff": "N1"
+      },
+      "tips": [
+        "Arrow",
+        "Vulnerable",
+        "Weak"
+      ],
+      "upgradedTips": [
+        "Arrow",
+        "Vulnerable",
+        "Weak"
+      ]
     }
   }
 }

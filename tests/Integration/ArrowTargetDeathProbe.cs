@@ -1,4 +1,5 @@
 using System.Text.Json;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
@@ -56,7 +57,7 @@ public sealed class ArrowTargetDeathProbe : AbstractConsoleCmd
     {
         var state = player.Creature.CombatState!;
         var target = state.Enemies.Single(c => c.Monster?.Id.Entry == "PHROG_PARASITE");
-        var cards = new[] { CardCatalog.Create("JB03", player), CardCatalog.Create("JA77", player) };
+        var cards = new[] { CardCatalog.Create("JB03", player), CardCatalog.Create("JA58", player) };
         foreach (var card in cards)
         {
             var play = new CardPlay { Card = card, Target = target,
@@ -89,7 +90,7 @@ public sealed class ArrowTargetDeathProbe : AbstractConsoleCmd
             rows.Add(new { name = "ordinary death retargets without changing countdown", pass = ArrowCombat.Find(cards[0]) is { } retargeted && retargeted.Target != next && retargeted.Target?.IsAlive == true && retargeted.Remaining == 3 });
         }
         await CreatureCmd.Kill(state.Enemies.Where(creature => creature.IsAlive).ToArray());
-        await Task.Delay(700);
+        await CombatManager.Instance.CheckWinCondition();
         rows.Add(new { name = "combat end clears all deployments", pass = ArrowCombat.Deployed.Count == 0 });
         string report = Path.GetFullPath(Path.Combine(Environment.CurrentDirectory, "../../../out/tmp/knowledge-transform-20261107/arrow-death-results.json"));
         File.WriteAllText(report, JsonSerializer.Serialize(rows, new JsonSerializerOptions { WriteIndented = true }));
