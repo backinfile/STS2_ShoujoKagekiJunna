@@ -31,14 +31,14 @@ CARD_EXPORT_RULES = {
     'JH30': {'damageCapable': True},
     'JA108': {'descriptionSuffix': '{InCombat:\n（共{ArrowCount}张）|}'},
     'U_CARD_030': {'damageCapable': False, 'descriptionSuffix': '{InCombat:\n（共{MeteorCount}张）|}'},
-    'U_CARD_013': {'fixedValues': [('N0', 50, 50), ('N1', 1, 1)]},
+    'U_CARD_013': {'unprintedValues': [('N1', 1, 1)]},
     'U_CARD_017': {'descriptionDamageVar': 'CalculatedDamage'},
     'U_CARD_184': {'energyDiscount': True},
     'U_CARD_186': {'damageCapable': False},
     'U_CARD_187': {'damageCapable': False},
     'U_CARD_188': {'powerAmountField': 'N1'},
     'U_CARD_210': {'dimInBattlePrefix': '获得此牌时'},
-    'U_CARD_228': {'fixedValues': [('Damage', 0, 0), ('N0', 1, 1)], 'damageCapable': True,
+    'U_CARD_228': {'countedDamageBonus': r'\+(\d+)的伤害', 'damageCapable': True,
                    'descriptionSuffix': '{InCombat:\n（造成{CalculatedDamage:diff()}点伤害）|}'},
     'U_CARD_229': {'descriptionEnergyVar': 'N0'},
     'JK314': {'descriptionSuffix': '{InCombat:\n（共{CalculatedHits:diff()}段）|}'},
@@ -239,6 +239,13 @@ def main():
         upgrade = re.sub(r'闪耀\d+[。.]', '', upgrade)
         rule = CARD_EXPORT_RULES.get(cid, {})
         fixed = rule.get('fixedValues')
+        if bonus_pattern := rule.get('countedDamageBonus'):
+            base_bonus = re.search(bonus_pattern, base)
+            upgraded_bonus = re.search(bonus_pattern, upgrade)
+            fixed = [
+                ('Damage', int(base_bonus[1]) if base_bonus else 0, int(upgraded_bonus[1]) if upgraded_bonus else 0),
+                ('N0', 1, 1),
+            ]
         if 'unprintedDamage' in rule and '造成' not in base and '造成' not in upgrade:
             fixed = [('Damage', *rule['unprintedDamage'])]
         if fixed is not None:
@@ -252,6 +259,8 @@ def main():
                 raise ValueError('Upgrade introduces unmatched numbers: ' + cid)
             for index, value in enumerate(values):
                 value['upgraded'] = upgraded_values[index]['base'] if index < len(upgraded_values) else value['base']
+        for name, normal, improved in rule.get('unprintedValues', ()):
+            values.append({'name': name, 'base': normal, 'upgraded': improved})
         if rule.get('generatedDamage'):
             values.append({'name': 'Damage', 'base': 0, 'upgraded': 0})
             base = base.replace('X', '{Damage:diff()}')
