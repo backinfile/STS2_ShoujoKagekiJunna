@@ -1,6 +1,8 @@
 using ShoujoKageki.Core.V1.Presentation;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
@@ -56,6 +58,8 @@ public partial class ArrowHud : Control
         internal int PlayCount = int.MinValue;
         internal bool? SatellitesVisible;
     }
+    private readonly Dictionary<Player, Node2D> _teammateLayers = [];
+    private Player? _hoveredTeammate;
     private readonly Dictionary<ArrowDeployment, ArrowView> _views = [];
     private readonly List<(ArrowDeployment Arrow, ArrowView View)> _bodyOrder = [];
     private Texture2D _frame = null!;
@@ -94,6 +98,7 @@ public partial class ArrowHud : Control
         _elapsed += delta;
         var room = NCombatRoom.Instance;
         if (room == null) return;
+        UpdateHoveredTeammate(room);
         RefreshArrowSnapshots(room);
         RefreshDamageForecasts(room);
         var canvas = GetViewportRect().Size;
@@ -221,6 +226,18 @@ public partial class ArrowHud : Control
         satellite.Node.ShowBehindParent = depth < 0;
     }
 
+    private CanvasItem ArrowLayer(Player owner)
+    {
+        if (LocalContext.IsMe(owner)) return this;
+        if (!_teammateLayers.TryGetValue(owner, out var layer))
+        {
+            layer = new Node2D { Visible = owner == _hoveredTeammate };
+            AddChild(layer);
+            _teammateLayers.Add(owner, layer);
+        }
+        return layer;
+    }
+
     private ArrowView CreateArrow(ArrowDeployment arrow)
     {
         var root = new Control { Name = "FloatingArrow", Size = IconSize, MouseFilter = MouseFilterEnum.Ignore };
@@ -241,7 +258,7 @@ public partial class ArrowHud : Control
         root.AddChild(repeats);
         var appearance = new ArrowAppearance(portrait, arrow.TargetsGroup ? _groupFrame : _frame, new(cropOffset, cropSize));
         var view = new ArrowView(root, frame, count, repeats, arrow.TargetsGroup ? CreateSatellites(frame) : [], appearance);
-        AddChild(root);
+        ArrowLayer(arrow.Card.Owner).AddChild(root);
         if (ArrowCombat.Deployed.Count < BatchBodyThreshold) SetNativeBody(view, visible: true);
         _bodyOrder.Add((arrow, view));
         return view;
@@ -253,7 +270,7 @@ public partial class ArrowHud : Control
         bool dense = _displayOrder.Count >= BatchBodyThreshold;
         foreach (var (arrow, view) in _bodyOrder)
         {
-            if (view.Releasing) continue;
+            if (view.Releasing || !view.Root.IsVisibleInTree()) continue;
             bool batched = dense && !_deployments.ContainsKey(arrow) && view.Root.Visible
                 && _bodies.Add(view.Appearance, new(view.Frame.Rotation, view.Root.Position + BodyCenter));
             SetNativeBody(view, visible: !batched);

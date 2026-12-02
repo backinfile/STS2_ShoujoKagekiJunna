@@ -23,7 +23,7 @@ public partial class ArrowHud
             ArrowAttackAnimation.PlayPreparation(card.Owner);
         FinishDeployment(arrow);
         var effect = new ArrowDeploymentVfx { Name = "ArrowPaperFold", ZIndex = 0 };
-        AddChild(effect);
+        ArrowLayer(card.Owner).AddChild(effect);
         effect.Initialize(cardNode, generated);
         _deployments.Add(arrow, effect);
         if (!_views.TryGetValue(arrow, out var view))

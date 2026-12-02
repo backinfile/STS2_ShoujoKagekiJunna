@@ -90,7 +90,7 @@ public partial class ArrowHud
             return Task.CompletedTask;
         }
         var effect = new ArrowReleaseVfx { Name = "ArrowRelease", Position = origin, ZIndex = 0 };
-        AddChild(effect);
+        ArrowLayer(arrow.Card.Owner).AddChild(effect);
         view.Root.Reparent(effect);
         view.Root.Position = -BodyCenter;
         effect.Initialize(view.Root, targets.Select(point => point - origin).ToArray(), (direction, delta) =>

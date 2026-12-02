@@ -1,5 +1,6 @@
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Helpers;
@@ -48,7 +49,7 @@ public partial class ArrowHud
         if (HoverPreviewBlocked(room) || _hoverPreview?.Visible == true || _previewCache.Count >= PreviewCapacity * 2) return;
         foreach (var arrow in _displayOrder)
         {
-            if (_previewCache.ContainsKey(arrow)) continue;
+            if (!_views[arrow].Root.IsVisibleInTree() || _previewCache.ContainsKey(arrow)) continue;
             EnsureHoverPreview();
             CreatePreviewCard(arrow);
             return; // Spread card construction across idle frames before the player opens a preview.
@@ -74,6 +75,21 @@ public partial class ArrowHud
 
     private void InvalidateHoverPreviews(CombatState _) => _renderedPreviewStates.Clear();
 
+    private static NCreature? HoveredCreature(NCombatRoom room, Control? hovered)
+        => hovered == null ? null : room.CreatureNodes.FirstOrDefault(node => node.Entity.IsAlive
+            && (node.Hitbox == hovered || node.Hitbox.IsAncestorOf(hovered)));
+
+    private void UpdateHoveredTeammate(NCombatRoom room)
+    {
+        if (_teammateLayers.Count == 0) return;
+        var player = HoveredCreature(room, GetViewport().GuiGetHoveredControl())?.Entity.Player;
+        var teammate = player != null && !LocalContext.IsMe(player) ? player : null;
+        if (teammate == _hoveredTeammate) return;
+        ClearHoverPreview();
+        _hoveredTeammate = teammate;
+        foreach (var (owner, layer) in _teammateLayers) layer.Visible = owner == teammate;
+    }
+
     private void UpdateHoverPreview(NCombatRoom room)
     {
         if (HoverPreviewBlocked(room))
@@ -95,10 +111,9 @@ public partial class ArrowHud
                 pointed = _previewCards.FirstOrDefault(pair => pair.Card.IsAncestorOf(hovered!)).Arrow;
             hovered = _hoverAnchor;
         }
-        var direct = _views.FirstOrDefault(pair => !pair.Value.Releasing && pair.Value.Root.Visible
+        var direct = _views.FirstOrDefault(pair => !pair.Value.Releasing && pair.Value.Root.IsVisibleInTree()
             && (pair.Value.Frame == hovered || hovered != null && pair.Value.Frame.IsAncestorOf(hovered)));
-        var creature = room.CreatureNodes.FirstOrDefault(node => node.Entity.IsAlive
-            && (node.Hitbox == hovered || hovered != null && node.Hitbox.IsAncestorOf(hovered)));
+        var creature = HoveredCreature(room, hovered);
         _hoverCandidates.Clear();
         Control? anchor = null;
         if (direct.Key != null)
@@ -110,7 +125,9 @@ public partial class ArrowHud
         {
             anchor = creature.Hitbox;
             foreach (var arrow in _displayOrder)
-                if (arrow.Targets.Contains(creature.Entity)) _hoverCandidates.Add(arrow);
+                if (_views[arrow].Root.IsVisibleInTree()
+                    && (arrow.Card.Owner == _hoveredTeammate || arrow.Targets.Contains(creature.Entity)))
+                    _hoverCandidates.Add(arrow);
         }
         if (_hoverCandidates.Count == 0)
         {

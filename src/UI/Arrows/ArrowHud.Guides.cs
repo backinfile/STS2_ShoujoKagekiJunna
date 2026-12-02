@@ -10,7 +10,7 @@ public partial class ArrowHud
         // Draw behind the portrait children. Dead or removed targets have no guide.
         foreach (var (arrow, view) in _views)
         {
-            if (view.Releasing) continue;
+            if (view.Releasing || !view.Root.IsVisibleInTree()) continue;
             var targets = view.Targets;
             if (targets.Count == 0) continue;
             var tip = LocalPoint(view.Frame.GetGlobalTransform() * Tip);
