@@ -33,10 +33,14 @@ public static partial class KnowledgeProgress
         await card.OnPermanentShineDepleted(context);
     }
 
-    public static void Acquired(CardModel card)
+    public static async Task Acquired(CardModel card)
     {
-        if (card is JunnaCard && card.Pile?.Type == PileType.Deck && Shine.GetState(card) is { Temporary: true } state)
+        if (card is not JunnaCard || card.Pile?.Type != PileType.Deck) return;
+
+        if (Shine.GetState(card) is { Temporary: true } state)
             Shine.SetState(card, state.Remaining, state.Maximum);
+        if (card is JunnaCardU_CARD_210 creation)
+            await creation.RemoveDefend();
     }
     public static void RegisterStory(Player player) => StoryRewards[player] = checked(StoryRewards.GetValueOrDefault(player) + 1);
     internal static async Task UpgradeRandomKnowledge(Player player, int count)

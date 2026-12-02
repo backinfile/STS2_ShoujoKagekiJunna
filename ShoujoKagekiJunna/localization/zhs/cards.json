@@ -198,8 +198,8 @@
   "JUNNA_U_CARD_185.description": "造成{Damage:diff()}点伤害。\n[gold]闪耀[/gold]耗尽时，向牌组中添加{N1:diff()}张[gold]朋友！[/gold]",
   "JUNNA_U_CARD_186.title": "无数星辰",
   "JUNNA_U_CARD_186.description": "打出{N0:diff()}张造成{Damage:diff()}点伤害的[gold]流星[/gold]。",
-  "JUNNA_U_CARD_206.title": "相连的星",
-  "JUNNA_U_CARD_206.description": "每打出{N0:diff()}张耗能为{N1:diff()}的牌，获得{energyPrefix:energyIcons(1)}。",
+  "JUNNA_U_CARD_206.title": "唯有星辰知晓",
+  "JUNNA_U_CARD_206.description": "每打出{N0:diff()}张[gold]知识[/gold]牌，获得{energyPrefix:energyIcons(1)}。",
   "JUNNA_U_CARD_207.title": "以光开路",
   "JUNNA_U_CARD_207.description": "造成{Damage:diff()}点伤害。\n本回合你下一张耗能不低于{N1:diff()}的牌耗能变为{N2:diff()}。",
   "JUNNA_ARROW_TARGET_SELF.title": "自己",
@@ -230,5 +230,9 @@
   "JUNNA_U_CARD_188.title": "疾驰光年",
   "JUNNA_U_CARD_188.description": "打出[gold]流星[/gold]时使其加速{N0:diff()}回合，并且会造成{N1:diff()}%额外伤害。",
   "JUNNA_U_CARD_208.title": "狩猎的Revue",
-  "JUNNA_U_CARD_208.description": "造成{Damage:diff()}点伤害。\n每当目标被[gold]飞矢[/gold]锁定时，给予其{N1:diff()}层[gold]易伤[/gold]和[gold]虚弱[/gold]。"
+  "JUNNA_U_CARD_208.description": "造成{Damage:diff()}点伤害。\n每当目标被[gold]飞矢[/gold]锁定时，给予其{N1:diff()}层[gold]易伤[/gold]和[gold]虚弱[/gold]。",
+  "JUNNA_U_CARD_210.title": "创造自我",
+  "JUNNA_U_CARD_210.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n{InBattle:[color=#9e9e9e]获得此牌时，随机移除牌组中的一张防御。[/color]|获得此牌时，随机移除牌组中的一张[gold]防御[/gold]。}",
+  "JUNNA_U_CARD_214.title": "一起出发吧",
+  "JUNNA_U_CARD_214.description": "向牌组中添加{N0:diff()}张[gold]朋友！[/gold]"
 }

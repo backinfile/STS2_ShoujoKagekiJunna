@@ -42,7 +42,7 @@ public static class KnowledgeCombat
         foreach (var result in results)
         {
             var card = result.cardAdded;
-            if (result.success && result.oldPile == null) KnowledgeProgress.Acquired(card);
+            if (result.success && result.oldPile == null) await KnowledgeProgress.Acquired(card);
             if (!allowed.Contains(card) || !result.success || result.oldPile != null || !CardCatalog.IsKnowledge(card) || !expanded.Add(card)) continue;
             CardPileAddResult? sourceResult = combineDeckPreview && card.Pile!.Type == PileType.Deck ? result : null;
             if (!await DynamicKnowledge.Acquire(card, card.Pile!.Type, expanded, sourceResult))

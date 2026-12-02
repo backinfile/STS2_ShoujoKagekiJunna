@@ -1,5 +1,5 @@
 {
-  "revision": 6591,
+  "revision": 6622,
   "cards": [
     {
       "id": "JA15",
@@ -3321,7 +3321,7 @@
       "id": "U_CARD_206",
       "modelId": "JUNNA_U_CARD_206",
       "className": "JunnaCardU_CARD_206",
-      "name": "相连的星",
+      "name": "唯有星辰知晓",
       "cost": 1,
       "upgradedCost": 0,
       "costsX": false,
@@ -3347,17 +3347,12 @@
         },
         {
           "name": "N1",
-          "base": 0,
-          "upgraded": 0
-        },
-        {
-          "name": "N2",
           "base": 1,
           "upgraded": 1
         }
       ],
-      "text": "每打出3张耗能为0的牌，获得1点能量。",
-      "upgradedText": "每打出3张耗能为0的牌，获得1点能量。"
+      "text": "每打出3张知识牌，获得1点能量。",
+      "upgradedText": "每打出3张知识牌，获得1点能量。"
     },
     {
       "id": "U_CARD_207",
@@ -3437,6 +3432,70 @@
       ],
       "text": "造成7点伤害。\n每当目标被飞矢锁定时，给予其1层易伤和虚弱。\n消耗。",
       "upgradedText": "造成10点伤害。\n每当目标被飞矢锁定时，给予其1层易伤和虚弱。\n消耗。"
+    },
+    {
+      "id": "U_CARD_210",
+      "modelId": "JUNNA_U_CARD_210",
+      "className": "JunnaCardU_CARD_210",
+      "name": "创造自我",
+      "cost": 1,
+      "upgradedCost": 1,
+      "costsX": false,
+      "type": "技能",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_210.webp",
+      "values": [
+        {
+          "name": "Block",
+          "base": 6,
+          "upgraded": 9
+        }
+      ],
+      "text": "获得6点格挡。\n获得此牌时，随机移除牌组中的一张防御。\n闪耀9。",
+      "upgradedText": "获得9点格挡。\n获得此牌时，随机移除牌组中的一张防御。\n闪耀9。"
+    },
+    {
+      "id": "U_CARD_214",
+      "modelId": "JUNNA_U_CARD_214",
+      "className": "JunnaCardU_CARD_214",
+      "name": "一起出发吧",
+      "cost": 1,
+      "upgradedCost": 1,
+      "costsX": false,
+      "type": "技能",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "普通",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_214.webp",
+      "values": [
+        {
+          "name": "N0",
+          "base": 2,
+          "upgraded": 4
+        }
+      ],
+      "text": "向牌组中添加2张朋友！\n闪耀1。",
+      "upgradedText": "向牌组中添加4张朋友！\n闪耀1。"
     }
   ],
   "groups": [

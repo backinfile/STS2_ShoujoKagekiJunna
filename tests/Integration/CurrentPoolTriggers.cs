@@ -200,39 +200,72 @@ internal sealed partial class AuditScenario
         Check("回合结束恢复高费牌原价", CardActions.Cost(second), 3);
     }
 
-    private async Task CheckConnectedStars()
+    private async Task CheckTheStarKnows()
     {
         await ClearEffects();
         var state = player.PlayerCombatState!;
-        state.Energy = 2;
+        state.Energy = 4;
         await Play(await Add(Id, upgrade: upgraded));
-        Check("能力按基础或升级费用打出", state.Energy, upgraded ? 2 : 1);
-        await Play(await Add("JB02"));
-        state.Energy = 0;
-        Check("零能量也可打出X费对照", await Play(await Add("JA82")), true);
+        Check("能力按基础或升级费用打出", state.Energy, upgraded ? 4 : 3);
 
-        async Task PlayFreeDefend()
+        var nonKnowledge = await Add("JB02");
+        CostChanges.SetFixed(nonKnowledge, 0);
+        await Play(nonKnowledge);
+        var knowledge = await Add("JK49B");
+        CostChanges.SetFixed(knowledge, 1);
+        await Play(knowledge);
+        Check("有费知识也计数", state.Energy, upgraded ? 3 : 2);
+
+        async Task PlayFreeKnowledge()
         {
-            var card = await Add("JB02");
+            var card = await Add("JK49B");
             CostChanges.SetFixed(card, 0);
-            Check("降为零费的防御成功打出", await Play(card), true);
+            Check("零费知识成功打出", await Play(card), true);
         }
 
-        await PlayFreeDefend();
-        await PlayFreeDefend();
-        Check("前两张零费牌尚未返还能量", state.Energy, 0);
+        await PlayFreeKnowledge();
+        Check("两张知识尚未返能", state.Energy, upgraded ? 3 : 2);
         state.IncrementTurnNumber();
-        await PlayFreeDefend();
-        Check("跨回合第三张返还一点能量", state.Energy, 1);
-        await PlayFreeDefend();
-        await PlayFreeDefend();
+        await PlayFreeKnowledge();
+        Check("跨回合第三张知识返能", state.Energy, upgraded ? 4 : 3);
+        await PlayFreeKnowledge();
         await Play(await Add(Id, upgrade: true));
-        Check("原有能力计入新打出的零费能力", state.Energy, 2);
-        await PlayFreeDefend();
-        await PlayFreeDefend();
-        Check("新获得的能力未计入自身", state.Energy, 2);
-        await PlayFreeDefend();
-        Check("两次获得的能力各自返还能量", state.Energy, 4);
+        await PlayFreeKnowledge();
+        Check("零费能力牌不计为知识", state.Energy, upgraded ? 4 : 3);
+        await PlayFreeKnowledge();
+        Check("原有效果先达到三张", state.Energy, upgraded ? 5 : 4);
+        await PlayFreeKnowledge();
+        Check("第二份效果独立达到三张", state.Energy, upgraded ? 6 : 5);
+    }
+
+    private async Task CheckCreateOneself()
+    {
+        await ClearEffects();
+        var before = player.Deck.Cards.ToArray();
+        var defenses = before.OfType<JunnaDefend>().ToDictionary(card => card, card => card.ToSerializable());
+        var added = player.RunState.CreateCard(CardCatalog.Model(Id), player);
+        if (upgraded) { added.UpgradeInternal(); added.FinalizeUpgradeInternal(); }
+        try
+        {
+            await CardPileCmd.Add(added, PileType.Deck, skipVisuals: true);
+            Check("永久牌组取得创造自我", player.Deck.Cards.Contains(added), true);
+            var removed = before.Except(player.Deck.Cards).ToArray();
+            Check("永久取得只移除一张防御", removed.Length, defenses.Count == 0 ? 0 : 1);
+            Check("其余牌保持原顺序", player.Deck.Cards.Where(card => card != added)
+                .SequenceEqual(before.Except(removed)), true);
+            Check("移除的对象是基础或升级防御", removed.All(card => card is JunnaDefend), true);
+
+            await Play(await Add(Id, upgrade: upgraded));
+            Check("打出创造自我获得对应版本格挡", player.Creature.Block, upgraded ? 9 : 6);
+            Check("战斗临时生成和打出不移除防御", before.Except(player.Deck.Cards).Count(), removed.Length);
+        }
+        finally
+        {
+            if (player.Deck.Cards.Contains(added)) await CardPileCmd.RemoveFromDeck(added, showPreview: false);
+            foreach (var (removed, saved) in defenses)
+                if (!player.Deck.Cards.Contains(removed))
+                    await CardPileCmd.Add(player.RunState.LoadCard(saved, player), PileType.Deck, skipVisuals: true);
+        }
     }
 
     private async Task CheckSparring()
@@ -247,6 +280,11 @@ internal sealed partial class AuditScenario
         Check("战斗中的知识附带发放排除限制牌", restricted.All(card => !allowsKnowledgeGrant(card)), true);
         Check("永久闪耀收益牌仍可进入普通奖励池", restricted.Take(3).All(CardCatalog.IsRewardCard), true);
 
+        await CheckFriendsOnShineDepletion(9, upgraded ? 2 : 1);
+    }
+
+    private async Task CheckFriendsOnShineDepletion(int maximum, int expected)
+    {
         await ClearEffects();
         using var single = KnowledgeCombat.SingleCard();
         var source = await Add(Id, upgrade: upgraded);
@@ -256,11 +294,11 @@ internal sealed partial class AuditScenario
         try
         {
             source.DeckVersion = permanent;
-            Shine.SetState(permanent, 1, 9);
-            Shine.SetState(source, 1, 9);
+            Shine.SetState(permanent, 1, maximum);
+            Shine.SetState(source, 1, maximum);
             await Play(source);
             var rewards = player.Deck.Cards.Except(before).ToArray();
-            Check("耗尽获得一张或两张永久朋友", rewards.Length, upgraded ? 2 : 1);
+            Check("耗尽获得对应数量的永久朋友", rewards.Length, expected);
             Check("朋友保留基础版", rewards.All(card => CardCatalog.DesignId(card) == "U_CARD_008B" && !card.IsUpgraded), true);
             Check("耗尽后移除原牌", player.Deck.Cards.Contains(permanent), false);
         }
@@ -365,7 +403,9 @@ internal sealed partial class AuditScenario
     {
         if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184")
             await CheckNewWorkbenchCards();
-        if (Id == "U_CARD_206") await CheckConnectedStars();
+        if (Id == "U_CARD_206") await CheckTheStarKnows();
+        if (Id == "U_CARD_210") await CheckCreateOneself();
+        if (Id == "U_CARD_214") await CheckFriendsOnShineDepletion(1, upgraded ? 4 : 2);
         if (Id == "U_CARD_207") await CheckLightTheWay();
         if (Id == "U_CARD_208") await CheckHuntingRevue();
         if (Id == "U_CARD_185") await CheckSparring();

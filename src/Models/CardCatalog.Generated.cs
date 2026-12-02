@@ -293,6 +293,14 @@ public sealed partial class JunnaCardU_CARD_207() : CatalogCard("U_CARD_207");
 [CustomID("JUNNA_U_CARD_208")]
 public sealed partial class JunnaCardU_CARD_208() : CatalogCard("U_CARD_208");
 
+[ShoujoKageki.Core.V1.ShineCard(9)]
+[CustomID("JUNNA_U_CARD_210")]
+public sealed partial class JunnaCardU_CARD_210() : CatalogCard("U_CARD_210");
+
+[ShoujoKageki.Core.V1.ShineCard(1)]
+[CustomID("JUNNA_U_CARD_214")]
+public sealed partial class JunnaCardU_CARD_214() : CatalogCard("U_CARD_214");
+
 [CustomID("JUNNA_U_CARD_188")]
 public sealed partial class JunnaCardU_CARD_188() : CatalogCard("U_CARD_188");
 

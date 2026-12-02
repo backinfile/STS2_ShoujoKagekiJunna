@@ -992,16 +992,18 @@
     "U_CARD_206": {
       "fields": {
         "Threshold": "N0",
-        "Energy": "N2"
+        "Energy": "N1"
       },
       "tips": [
+        "Knowledge",
         "Energy"
       ],
       "upgradedTips": [
+        "Knowledge",
         "Energy"
       ],
       "power": {
-        "description": "ZeroCostProgress",
+        "description": "KnowledgePlayProgress",
         "amount": "Applications",
         "single": false
       }
@@ -1027,6 +1029,19 @@
         "Arrow",
         "Vulnerable",
         "Weak"
+      ]
+    },
+    "U_CARD_210": {
+      "relatedCards": [
+        "JB02"
+      ]
+    },
+    "U_CARD_214": {
+      "fields": {
+        "Cards": "N0"
+      },
+      "relatedCards": [
+        "U_CARD_008B"
       ]
     }
   }

@@ -6,7 +6,7 @@ internal enum PowerDescriptionKind
 {
     None, RemainingUses, Passive, Applications, ThresholdSum, RepeatedApplications, Native,
     BlockSum, AmountWithThreshold, MinimumThreshold, EnergyThresholdGroups, ArrowLimitGroups,
-    BlockLimitGroups, TurnGroups, LimitGroups, DamageGroups, DamageSum, CategoryGroups, ZeroCostProgress
+    BlockLimitGroups, TurnGroups, LimitGroups, DamageGroups, DamageSum, CategoryGroups, KnowledgePlayProgress
 }
 internal sealed class CardRuleDefinition
 {

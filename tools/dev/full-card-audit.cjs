@@ -427,13 +427,13 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
             if ((await state()).player.energy !== initial - 4) throw new Error('The discount should be used up');
         } else if (card.id === 'U_CARD_206') {
             const initial = (await state()).player.energy;
-            await playModel('JUNNA_DEFEND', card.id);
-            await playModel('JUNNA_DEFEND', card.id);
-            if ((await state()).player.energy !== initial) throw new Error('Energy changed before the third zero-cost play');
+            await playModel('JUNNA_JK49B', card.id);
+            await playModel('JUNNA_JK49B', card.id);
+            if ((await state()).player.energy !== initial) throw new Error('Energy changed before the third knowledge play');
             await endTurn(card.id);
             const nextTurn = (await state()).player.energy;
-            await playModel('JUNNA_DEFEND', card.id);
-            if ((await state()).player.energy !== nextTurn + 1) throw new Error('Missing energy on third zero-cost play');
+            await playModel('JUNNA_JK49B', card.id);
+            if ((await state()).player.energy !== nextTurn + 1) throw new Error('Missing energy on third knowledge play');
         } else if (['JK37C', 'U_CARD_181'].includes(card.id)) {
             await playModel('JUNNA_STRIKE', card.id);
             await playModel('JUNNA_STRIKE', card.id);

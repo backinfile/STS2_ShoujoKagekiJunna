@@ -770,12 +770,12 @@ internal static partial class CardRules
         {
             Fields = new Dictionary<string, string>
             {
-                ["Energy"] = "N2",
+                ["Energy"] = "N1",
                 ["Threshold"] = "N0",
             },
-            Tips = [CardTip.Energy],
-            UpgradedTips = [CardTip.Energy],
-            PowerDescription = PowerDescriptionKind.ZeroCostProgress,
+            Tips = [CardTip.Knowledge, CardTip.Energy],
+            UpgradedTips = [CardTip.Knowledge, CardTip.Energy],
+            PowerDescription = PowerDescriptionKind.KnowledgePlayProgress,
             PowerAmount = PowerAmountKind.Applications,
             SinglePower = false,
         },
@@ -792,6 +792,18 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow, CardTip.Vulnerable, CardTip.Weak],
             UpgradedTips = [CardTip.Arrow, CardTip.Vulnerable, CardTip.Weak],
+        },
+        ["U_CARD_210"] = new()
+        {
+            RelatedCards = ["JB02"],
+        },
+        ["U_CARD_214"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Cards"] = "N0",
+            },
+            RelatedCards = ["U_CARD_008B"],
         },
     };
 }

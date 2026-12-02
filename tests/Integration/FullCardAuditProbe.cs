@@ -325,7 +325,16 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Add("U_CARD_033");
         }
         if (recording && Id == "U_CARD_206")
-            for (int i = 0; i < 3; i++) CostChanges.SetFixed(await Add("JB02"), 0);
+            for (int i = 0; i < 3; i++) CostChanges.SetFixed(await Add("JK49B"), 0);
+        if (recording && Id == "U_CARD_214")
+        {
+            var permanent = player.RunState.CreateCard(CardCatalog.Model(Id), player);
+            if (upgraded) { permanent.UpgradeInternal(); permanent.FinalizeUpgradeInternal(); }
+            await CardPileCmd.Add(permanent, PileType.Deck, skipVisuals: true);
+            _source.DeckVersion = permanent;
+            Shine.SetState(permanent, 1, 1);
+            Shine.SetState(_source, 1, 1);
+        }
         if (recording && Id == "JA105") await Add("JB03");
         if (recording && Id == "U_CARD_187")
         {
@@ -426,6 +435,21 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id is "U_CARD_017" or "JK314")
             _source.UpdateDynamicVarPreview(CardPreviewMode.Normal, _enemies[0], _source.DynamicVars);
         string description = _source.GetDescriptionForPile(PileType.Hand);
+        if (Id == "U_CARD_210")
+        {
+            const string dimmed = "[color=#9e9e9e]获得此牌时，随机移除牌组中的一张防御。[/color]";
+            Check("战斗手牌取得效果整句置灰", description.Contains(dimmed), true);
+            Check("战斗内牌组预览同样置灰",
+                CardCatalog.Model(Id).GetDescriptionForPile(PileType.Deck).Contains(dimmed), true);
+            Check("格挡文字保持其高亮", description.Contains("[gold]格挡[/gold]"), true);
+
+            var outOfBattle = CardCatalog.Model(Id).Description;
+            outOfBattle.Add("InBattle", false);
+            CardCatalog.Model(Id).DynamicVars.AddTo(outOfBattle);
+            var outsideText = outOfBattle.GetFormattedText();
+            Check("战斗外的取得效果保留防御高亮",
+                outsideText.Contains("获得此牌时，随机移除牌组中的一张[gold]防御[/gold]。"), true);
+        }
         if (Id == "U_CARD_017")
         {
             int damage = (upgraded ? 10 : 9) + _categoryCount * (upgraded ? 8 : 6);
@@ -536,6 +560,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             Check("力量层数", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 10 : 8);
         else if (definition.Type == "能力")
             CheckInstalledPower("能力安装");
+        else if (Id == "U_CARD_214")
+            Check("闪耀1结算后离开战斗", _source.Pile == null, true);
         else if (Id is not ("JA67" or "U_CARD_031"))
             Check("结算后去向", _source.Pile?.Type ?? PileType.None,
                 (upgraded ? definition.UpgradedExhaust : definition.Exhaust) ? PileType.Exhaust : PileType.Discard);

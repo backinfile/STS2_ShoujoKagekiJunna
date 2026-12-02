@@ -242,7 +242,7 @@ public sealed partial class JunnaPowerU_CARD_206
 
     protected override async Task AfterPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (play.Card.EnergyCost.CostsX || play.Resources.EnergyValue != 0) return;
+        if (!CardCatalog.IsKnowledge(play.Card)) return;
         int energy = 0;
         foreach (var grant in _grants)
         {

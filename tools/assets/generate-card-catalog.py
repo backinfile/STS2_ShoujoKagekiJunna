@@ -36,6 +36,7 @@ CARD_EXPORT_RULES = {
     'U_CARD_186': {'damageCapable': False},
     'U_CARD_187': {'damageCapable': False},
     'U_CARD_188': {'powerAmountField': 'N1'},
+    'U_CARD_210': {'dimInBattlePrefix': '获得此牌时'},
     'JK314': {'descriptionSuffix': '{InCombat:\n（共{CalculatedHits:diff()}段）|}'},
 }
 
@@ -95,6 +96,13 @@ def display_description(card, text, card_names, values, upgraded=False):
     text = re.sub(pattern, lambda m: '[gold]' + m[0] + '[/gold]', text)
     if damage_var := rule.get('descriptionDamageVar'):
         text = text.replace('{Damage:diff()}', '{' + damage_var + ':diff()}', 1)
+    if prefix := rule.get('dimInBattlePrefix'):
+        def dim_in_battle(match):
+            line = match[0]
+            plain = line.replace('[gold]', '').replace('[/gold]', '')
+            return '{InBattle:[color=#9e9e9e]' + plain + '[/color]|' + line + '}'
+
+        text = re.sub(r'^' + re.escape(prefix) + r'[^\n]*', dim_in_battle, text, flags=re.M)
     return text + rule.get('descriptionSuffix', '')
 
 
