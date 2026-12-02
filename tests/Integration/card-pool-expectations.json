@@ -1,5 +1,5 @@
 {
-  "revision": 6622,
+  "revision": 6745,
   "cards": [
     {
       "id": "JA15",
@@ -2614,8 +2614,8 @@
           "upgraded": 1
         }
       ],
-      "text": "作为飞矢目标的敌人对你造成的攻击伤害降低50%，持续1回合。",
-      "upgradedText": "作为飞矢目标的敌人对你造成的攻击伤害降低50%，持续1回合。"
+      "text": "本回合，作为飞矢目标的敌人对你造成的攻击伤害降低50%。",
+      "upgradedText": "本回合，作为飞矢目标的敌人对你造成的攻击伤害降低50%。"
     },
     {
       "id": "U_CARD_016",
@@ -2653,7 +2653,7 @@
       "id": "U_CARD_017",
       "modelId": "JUNNA_U_CARD_017",
       "className": "JunnaCardU_CARD_017",
-      "name": "超越极限",
+      "name": "超越",
       "cost": 1,
       "upgradedCost": 1,
       "costsX": false,
@@ -2827,32 +2827,6 @@
       ],
       "text": "造成24点伤害。获得3点能量。",
       "upgradedText": "造成32点伤害。获得3点能量。"
-    },
-    {
-      "id": "U_CARD_033",
-      "modelId": "JUNNA_U_CARD_033",
-      "className": "JunnaCardU_CARD_033",
-      "name": "超常发挥",
-      "cost": 3,
-      "upgradedCost": 3,
-      "costsX": false,
-      "type": "技能",
-      "target": "Self",
-      "arrowSubtype": "技能",
-      "rarity": "稀有",
-      "pool": true,
-      "knowledge": false,
-      "exhaust": false,
-      "upgradedExhaust": false,
-      "retain": false,
-      "upgradedRetain": true,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": false,
-      "portrait": "U_CARD_033.png",
-      "values": [],
-      "text": "本回合造成的攻击伤害翻三倍。",
-      "upgradedText": "保留。本回合造成的攻击伤害翻三倍。"
     },
     {
       "id": "U_CARD_034",
@@ -3400,7 +3374,7 @@
       "id": "U_CARD_208",
       "modelId": "JUNNA_U_CARD_208",
       "className": "JunnaCardU_CARD_208",
-      "name": "狩猎的Revue",
+      "name": "狩猎",
       "cost": 1,
       "upgradedCost": 1,
       "costsX": false,
@@ -3490,12 +3464,339 @@
       "values": [
         {
           "name": "N0",
+          "base": 3,
+          "upgraded": 5
+        }
+      ],
+      "text": "向牌组中添加3张朋友！\n闪耀1。",
+      "upgradedText": "向牌组中添加5张朋友！\n闪耀1。"
+    },
+    {
+      "id": "U_CARD_225",
+      "modelId": "JUNNA_U_CARD_225",
+      "className": "JunnaCardU_CARD_225",
+      "name": "等候出场",
+      "cost": 1,
+      "upgradedCost": 1,
+      "costsX": false,
+      "type": "技能",
+      "target": "AnyAlly",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_225.webp",
+      "values": [
+        {
+          "name": "N0",
           "base": 2,
+          "upgraded": 3
+        },
+        {
+          "name": "N1",
+          "base": 3,
+          "upgraded": 3
+        }
+      ],
+      "text": "选择一个其他玩家，将其抽牌堆的2张牌作为3回合飞矢打出。",
+      "upgradedText": "选择一个其他玩家，将其抽牌堆的3张牌作为3回合飞矢打出。",
+      "multiplayerOnly": true
+    },
+    {
+      "id": "U_CARD_226",
+      "modelId": "JUNNA_U_CARD_226",
+      "className": "JunnaCardU_CARD_226",
+      "name": "珍贵的回忆",
+      "cost": 2,
+      "upgradedCost": 1,
+      "costsX": false,
+      "type": "能力",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_226.webp",
+      "values": [
+        {
+          "name": "N0",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "战斗结束时，向所有玩家的牌组中各添加1张朋友！",
+      "upgradedText": "战斗结束时，向所有玩家的牌组中各添加1张朋友！",
+      "multiplayerOnly": true
+    },
+    {
+      "id": "U_CARD_227",
+      "modelId": "JUNNA_U_CARD_227",
+      "className": "JunnaCardU_CARD_227",
+      "name": "协防",
+      "cost": 2,
+      "upgradedCost": 2,
+      "costsX": false,
+      "type": "飞矢",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_227.webp",
+      "values": [
+        {
+          "name": "Block",
+          "base": 12,
+          "upgraded": 16
+        },
+        {
+          "name": "Turns",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "获得12点格挡。以随机玩家为目标重新打出此牌。",
+      "upgradedText": "获得16点格挡。以随机玩家为目标重新打出此牌。",
+      "multiplayerOnly": true,
+      "arrowFocus": {
+        "x": 0.52,
+        "y": 0.49
+      }
+    },
+    {
+      "id": "U_CARD_228",
+      "modelId": "JUNNA_U_CARD_228",
+      "className": "JunnaCardU_CARD_228",
+      "name": "汇聚众人之力",
+      "cost": 2,
+      "upgradedCost": 2,
+      "costsX": false,
+      "type": "攻击",
+      "target": "AnyEnemy",
+      "arrowSubtype": "技能",
+      "rarity": "稀有",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": true,
+      "portrait": "U_CARD_228.webp",
+      "values": [
+        {
+          "name": "Damage",
+          "base": 0,
+          "upgraded": 0
+        },
+        {
+          "name": "N0",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "造成等同于所有玩家牌组中卡牌数量总和的伤害。",
+      "upgradedText": "造成等同于所有玩家牌组中卡牌数量总和的伤害。",
+      "multiplayerOnly": true
+    },
+    {
+      "id": "U_CARD_229",
+      "modelId": "JUNNA_U_CARD_229",
+      "className": "JunnaCardU_CARD_229",
+      "name": "一起分享吧",
+      "cost": 3,
+      "upgradedCost": 2,
+      "costsX": false,
+      "type": "能力",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "稀有",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_229.webp",
+      "values": [
+        {
+          "name": "N0",
+          "base": 2,
+          "upgraded": 2
+        },
+        {
+          "name": "N1",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "每当你打出一张耗能大于等于2的牌后，所有玩家抽1张牌。",
+      "upgradedText": "每当你打出一张耗能大于等于2的牌后，所有玩家抽1张牌。",
+      "multiplayerOnly": true
+    },
+    {
+      "id": "U_CARD_230",
+      "modelId": "JUNNA_U_CARD_230",
+      "className": "JunnaCardU_CARD_230",
+      "name": "斩断形态",
+      "cost": 3,
+      "upgradedCost": 3,
+      "costsX": false,
+      "type": "能力",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "稀有",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_230.webp",
+      "values": [
+        {
+          "name": "N0",
+          "base": 3,
           "upgraded": 4
         }
       ],
-      "text": "向牌组中添加2张朋友！\n闪耀1。",
-      "upgradedText": "向牌组中添加4张朋友！\n闪耀1。"
+      "text": "3回合内造成的攻击伤害翻倍。",
+      "upgradedText": "4回合内造成的攻击伤害翻倍。"
+    },
+    {
+      "id": "U_CARD_237",
+      "modelId": "JUNNA_U_CARD_237",
+      "className": "JunnaCardU_CARD_237",
+      "name": "日复一日",
+      "cost": -1,
+      "upgradedCost": -1,
+      "costsX": false,
+      "type": "任务",
+      "target": "None",
+      "arrowSubtype": "技能",
+      "rarity": "任务",
+      "pool": false,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_237.png",
+      "values": [
+        {
+          "name": "N0",
+          "base": 40,
+          "upgraded": 40
+        },
+        {
+          "name": "N1",
+          "base": 10,
+          "upgraded": 10
+        }
+      ],
+      "text": "牌组中的卡牌数量达到40张时，获得10点最大生命值。",
+      "upgradedText": "牌组中的卡牌数量达到40张时，获得10点最大生命值。"
+    },
+    {
+      "id": "U_CARD_238",
+      "modelId": "JUNNA_U_CARD_238",
+      "className": "JunnaCardU_CARD_238",
+      "name": "一起创造吧",
+      "cost": -1,
+      "upgradedCost": -1,
+      "costsX": false,
+      "type": "任务",
+      "target": "None",
+      "arrowSubtype": "技能",
+      "rarity": "任务",
+      "pool": false,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_238.png",
+      "values": [
+        {
+          "name": "N0",
+          "base": 3,
+          "upgraded": 5
+        },
+        {
+          "name": "N1",
+          "base": 5,
+          "upgraded": 5
+        }
+      ],
+      "text": "从牌组中移除3张牌后，向牌组中加入5张朋友！",
+      "upgradedText": "从牌组中移除5张牌后，向牌组中加入5张朋友！"
+    },
+    {
+      "id": "U_CARD_239",
+      "modelId": "JUNNA_U_CARD_239",
+      "className": "JunnaCardU_CARD_239",
+      "name": "驶向下一站",
+      "cost": -1,
+      "upgradedCost": -1,
+      "costsX": false,
+      "type": "任务",
+      "target": "None",
+      "arrowSubtype": "技能",
+      "rarity": "任务",
+      "pool": false,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_239.webp",
+      "values": [
+        {
+          "name": "N0",
+          "base": 9,
+          "upgraded": 9
+        }
+      ],
+      "text": "进入9个房间后，变化为随机金卡。",
+      "upgradedText": "进入9个房间后，变化为随机金卡。"
     }
   ]
 }

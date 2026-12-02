@@ -19,6 +19,8 @@ public abstract class CatalogCard(string id) : JunnaCard(CardCatalog.Get(id).Cos
     public bool Converted { get; private set; }
     public override CardType Type => Converted ? Definition.InternalType : Definition.CardType;
     public override TargetType TargetType => Definition.TargetType;
+    public override CardMultiplayerConstraint MultiplayerConstraint => Definition.MultiplayerOnly
+        ? CardMultiplayerConstraint.MultiplayerOnly : base.MultiplayerConstraint;
     public override bool GainsBlock => Definition.CardType != CardType.Power && Definition.Values.Any(n => n.Name == "Block");
     protected override bool HasEnergyCostX => Definition.CostsX;
     public override HashSet<CardKeyword> CanonicalKeywords =>

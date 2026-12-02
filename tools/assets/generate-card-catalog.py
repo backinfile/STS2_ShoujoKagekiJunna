@@ -31,12 +31,16 @@ CARD_EXPORT_RULES = {
     'JH30': {'damageCapable': True},
     'JA108': {'descriptionSuffix': '{InCombat:\n（共{ArrowCount}张）|}'},
     'U_CARD_030': {'damageCapable': False, 'descriptionSuffix': '{InCombat:\n（共{MeteorCount}张）|}'},
+    'U_CARD_013': {'fixedValues': [('N0', 50, 50), ('N1', 1, 1)]},
     'U_CARD_017': {'descriptionDamageVar': 'CalculatedDamage'},
     'U_CARD_184': {'energyDiscount': True},
     'U_CARD_186': {'damageCapable': False},
     'U_CARD_187': {'damageCapable': False},
     'U_CARD_188': {'powerAmountField': 'N1'},
     'U_CARD_210': {'dimInBattlePrefix': '获得此牌时'},
+    'U_CARD_228': {'fixedValues': [('Damage', 0, 0), ('N0', 1, 1)], 'damageCapable': True,
+                   'descriptionSuffix': '{InCombat:\n（造成{CalculatedDamage:diff()}点伤害）|}'},
+    'U_CARD_229': {'descriptionEnergyVar': 'N0'},
     'JK314': {'descriptionSuffix': '{InCombat:\n（共{CalculatedHits:diff()}段）|}'},
 }
 
@@ -83,6 +87,8 @@ def display_description(card, text, card_names, values, upgraded=False):
         text = re.sub(r'(减少\{\w+:diff\(\)\})点(?:能量)?', r'\1{energyPrefix:energyIcons(1)}', text)
     text = re.sub(r'\{(\w+):diff\(\)\}点能量', energy, text)
     text = re.sub(r'(\d+)点能量', lambda m: '{energyPrefix:energyIcons(' + m[1] + ')}', text)
+    if energy_var := rule.get('descriptionEnergyVar'):
+        text = text.replace('{' + energy_var + ':diff()}', '{energyPrefix:energyIcons(' + str(numbers[energy_var]) + ')}')
     # Arrow countdowns are rendered on their existing plaque.
     text = re.sub(r'^\[blue\][^\n]*\n', '', text)
     text = re.sub(r'。\s*', '。\n', text).strip()
@@ -285,6 +291,12 @@ def main():
         target = {'自己': 'Self', '敌人': 'AnyEnemy', '任意敌人': 'AnyEnemy', '所有敌人': 'AllEnemies',
                   '无': 'None', '无需目标': 'None', '所有玩家': 'AllAllies',
                   '玩家': 'AnyPlayer', '队友': 'AnyAlly', '敌人或自己': 'AnyEnemy'}.get(card.get('target'))
+        if card['type'] == '任务':
+            target = 'None'
+        elif cid == 'U_CARD_225':
+            target = 'AnyAlly'
+        elif cid == 'U_CARD_227':
+            target = 'Self'
         if target is None:
             raise ValueError('Unknown target: ' + cid + '/' + str(card.get('target')))
         pool = bool(card.get('pool'))
@@ -292,8 +304,8 @@ def main():
             pool = card['cardPool'] == '角色'
         entry = {
             'id': cid, 'modelId': model_id, 'className': cls, 'name': card['name'],
-            'cost': 0 if card['cost'] == 'X' else card['cost'],
-            'upgradedCost': 0 if card['upgradedCost'] == 'X' else card['upgradedCost'],
+            'cost': -1 if card['type'] == '任务' else 0 if card['cost'] == 'X' else card['cost'],
+            'upgradedCost': -1 if card['type'] == '任务' else 0 if card['upgradedCost'] == 'X' else card['upgradedCost'],
             'costsX': card['cost'] == 'X', 'type': card['type'], 'target': target,
             'arrowSubtype': card.get('arrowSubtype', '攻击' if damage else '技能'),
             'rarity': card['rarity'], 'pool': pool,
@@ -309,6 +321,8 @@ def main():
             entry['upgradedEthereal'] = native_keyword(card['upgradedText'], '虚无')
         if card.get('choiceOnly'):
             entry['choiceOnly'] = True
+        if card.get('multiplayerOnly'):
+            entry['multiplayerOnly'] = True
         if 'arrowFocus' in card:
             entry['arrowFocus'] = card['arrowFocus']
         elif args.rules_only and 'arrowFocus' in existing_cards[cid]:
@@ -317,13 +331,15 @@ def main():
         if cid not in EXISTING:
             shine = re.search(r'闪耀(\d+)[。.]', card['text'])
             declaration = f'[ShoujoKageki.Core.V1.ShineCard({int(shine[1])})]\n' if shine else ''
-            wrappers.append(declaration + f'[CustomID("{model_id}")]\npublic sealed partial class {cls}() : CatalogCard("{cid}");\n')
+            base_type = 'JunnaQuest' if card['type'] == '任务' else 'CatalogCard'
+            wrappers.append(declaration + f'[CustomID("{model_id}")]\npublic sealed partial class {cls}() : {base_type}("{cid}");\n')
     for card in legacy.values():
         if card['id'] in EXISTING:
             continue
         shine = re.search(r'闪耀(\d+)[。.]', card.get('text', ''))
         declaration = f'[ShoujoKageki.Core.V1.ShineCard({int(shine[1])})]\n' if shine else ''
-        wrappers.append(declaration + f'[CustomID("{card["modelId"]}")]\npublic sealed partial class {card["className"]}() : CatalogCard("{card["id"]}");\n')
+        base_type = 'JunnaQuest' if card['type'] == '任务' else 'CatalogCard'
+        wrappers.append(declaration + f'[CustomID("{card["modelId"]}")]\npublic sealed partial class {card["className"]}() : {base_type}("{card["id"]}");\n')
     ids = {c['id'] for c in cards}
     source_ids = {card['id'] for card in bundle['data']['cards']}
     groups = [g for g in bundle['data']['partnerGroups'] if g['mainCardId'] in ids and not g.get('trashedAt') and not g.get('reservedAt')]

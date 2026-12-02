@@ -168,6 +168,7 @@ public static class KnowledgeCombat
         {
             var results = await task;
             await CompleteAcquisition(results, allowed);
+            await JunnaQuests.AfterPermanentAddition(results);
             return results;
         }
     }

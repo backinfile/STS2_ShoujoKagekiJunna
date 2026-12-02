@@ -1043,6 +1043,59 @@
       "relatedCards": [
         "U_CARD_008B"
       ]
-    }
+    },
+    "U_CARD_225": {
+      "fields": {
+        "Cards": "N0",
+        "HandArrowTurns": "N1"
+      },
+      "tips": [
+        "Arrow"
+      ],
+      "upgradedTips": [
+        "Arrow"
+      ]
+    },
+    "U_CARD_226": {
+      "fields": {
+        "Friends": "N0"
+      },
+      "relatedCards": [
+        "U_CARD_008B"
+      ]
+    },
+    "U_CARD_227": {},
+    "U_CARD_228": {},
+    "U_CARD_229": {
+      "fields": {
+        "DrawCount": "N1"
+      },
+      "tips": [
+        "Energy"
+      ],
+      "upgradedTips": [
+        "Energy"
+      ]
+    },
+    "U_CARD_230": {
+      "fields": {
+        "Duration": "N0"
+      }
+    },
+    "U_CARD_237": {
+      "fields": {
+        "DeckSize": "N0",
+        "MaxHp": "N1"
+      }
+    },
+    "U_CARD_238": {
+      "fields": {
+        "Friends": "N1"
+      },
+      "relatedCards": [
+        "U_CARD_008B"
+      ]
+    },
+    "U_CARD_239": {}
   }
 }

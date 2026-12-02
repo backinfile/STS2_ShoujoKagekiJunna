@@ -9,5 +9,14 @@
   "JUNNA_STAGE_GIRL_NOTES.pages.INITIAL.options.LEAVE.description": "离开。",
   "JUNNA_STAGE_GIRL_NOTES.pages.STUDY.description": "你把九页心得仔细读完，将那些熟悉的动作重新记在心里。",
   "JUNNA_STAGE_GIRL_NOTES.pages.PRACTICE.description": "你对照手册反复思索，终于理清了先前的疑问。",
-  "JUNNA_STAGE_GIRL_NOTES.pages.LEAVE.description": "你合上手册，走回石阶。"
+  "JUNNA_STAGE_GIRL_NOTES.pages.LEAVE.description": "你合上手册，走回石阶。",
+  "JUNNA_AUDITION_NOTICE.title": "试镜通知",
+  "JUNNA_AUDITION_NOTICE.selectionPrompt": "选择至少1张任务牌。",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.description": "侧台的告示板上贴着几张试镜通知。催场铃响了，几块布景还堵在侧门口。",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.SIGN_UP.title": "报名",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.SIGN_UP.description": "选择至少1张任务牌加入你的牌组。",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.LEAVE.title": "离开",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.LEAVE.description": "失去{HpLoss}点生命。",
+  "JUNNA_AUDITION_NOTICE.pages.SIGN_UP.description": "你揭下选中的委托单。",
+  "JUNNA_AUDITION_NOTICE.pages.LEAVE.description": "你从布景旁挤了出去。"
 }

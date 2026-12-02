@@ -17,7 +17,7 @@ namespace ShoujoKagekiJunna.Models;
 
 [Pool(typeof(JunnaCardPool))]
 public abstract class JunnaCard(int cost, CardType type, CardRarity rarity, TargetType target, string designId)
-    : CustomCardModel(cost, type, rarity, target, showInCardLibrary: CardCatalog.Cards.Any(c => c.Id == designId && !c.ChoiceOnly))
+    : CustomCardModel(cost, type, rarity, target, showInCardLibrary: CardCatalog.Cards.Any(c => c.Id == designId && !c.ChoiceOnly && c.CardType != CardType.Quest))
 {
     public virtual string DesignId => designId;
     internal virtual ArrowAcceleration Acceleration => default;

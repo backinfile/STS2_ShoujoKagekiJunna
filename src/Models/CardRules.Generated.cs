@@ -805,5 +805,64 @@ internal static partial class CardRules
             },
             RelatedCards = ["U_CARD_008B"],
         },
+        ["U_CARD_225"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Cards"] = "N0",
+                ["HandArrowTurns"] = "N1",
+            },
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+        },
+        ["U_CARD_226"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Friends"] = "N0",
+            },
+            RelatedCards = ["U_CARD_008B"],
+        },
+        ["U_CARD_227"] = new()
+        {
+        },
+        ["U_CARD_228"] = new()
+        {
+        },
+        ["U_CARD_229"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["DrawCount"] = "N1",
+            },
+            Tips = [CardTip.Energy],
+            UpgradedTips = [CardTip.Energy],
+        },
+        ["U_CARD_230"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Duration"] = "N0",
+            },
+        },
+        ["U_CARD_237"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["DeckSize"] = "N0",
+                ["MaxHp"] = "N1",
+            },
+        },
+        ["U_CARD_238"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Friends"] = "N1",
+            },
+            RelatedCards = ["U_CARD_008B"],
+        },
+        ["U_CARD_239"] = new()
+        {
+        },
     };
 }

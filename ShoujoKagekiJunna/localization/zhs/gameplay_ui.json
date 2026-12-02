@@ -15,5 +15,8 @@
   "JUNNA.KNOWLEDGE_BACKGROUND.JK49B": "莎士比亚《哈姆雷特》第三幕第一场：承受命运的投石与飞箭。",
   "JUNNA.KNOWLEDGE_BACKGROUND.JK206": "《哈姆雷特》第二幕第二场，波洛涅斯问哈姆雷特读些什么，得到“文字，文字，文字”的回答。",
   "JUNNA.KNOWLEDGE_BACKGROUND.JK206B": "《哈姆雷特》第二幕第二场，波洛涅斯问哈姆雷特读些什么，得到“文字，文字，文字”的回答。",
-  "JUNNA.KNOWLEDGE_BACKGROUND.JK235": "《理想の国語教科書》是齐藤孝编著的名文选读集，收录莎士比亚、歌德等作家的作品。纯那从小学阅读此书，开始感受到语言的力量。"
+  "JUNNA.KNOWLEDGE_BACKGROUND.JK235": "《理想の国語教科書》是齐藤孝编著的名文选读集，收录莎士比亚、歌德等作家的作品。纯那从小学阅读此书，开始感受到语言的力量。",
+  "JUNNA.QUEST.title": "任务",
+  "JUNNA.QUEST.description": "完成任务条件以获得对应奖励。\n这些牌可在商店或「试镜通知」事件中获得。",
+  "JUNNA.QUEST.next_station": "如果变化为知识牌，会同时获得关联牌。"
 }

@@ -321,3 +321,30 @@ public sealed partial class JunnaCardJA105() : CatalogCard("JA105");
 
 [CustomID("JUNNA_JA205")]
 public sealed partial class JunnaCardJA205() : CatalogCard("JA205");
+
+[CustomID("JUNNA_U_CARD_225")]
+public sealed partial class JunnaCardU_CARD_225() : CatalogCard("U_CARD_225");
+
+[CustomID("JUNNA_U_CARD_226")]
+public sealed partial class JunnaCardU_CARD_226() : CatalogCard("U_CARD_226");
+
+[CustomID("JUNNA_U_CARD_227")]
+public sealed partial class JunnaCardU_CARD_227() : CatalogCard("U_CARD_227");
+
+[CustomID("JUNNA_U_CARD_228")]
+public sealed partial class JunnaCardU_CARD_228() : CatalogCard("U_CARD_228");
+
+[CustomID("JUNNA_U_CARD_229")]
+public sealed partial class JunnaCardU_CARD_229() : CatalogCard("U_CARD_229");
+
+[CustomID("JUNNA_U_CARD_230")]
+public sealed partial class JunnaCardU_CARD_230() : CatalogCard("U_CARD_230");
+
+[CustomID("JUNNA_U_CARD_237")]
+public sealed partial class JunnaCardU_CARD_237() : JunnaQuest("U_CARD_237");
+
+[CustomID("JUNNA_U_CARD_238")]
+public sealed partial class JunnaCardU_CARD_238() : JunnaQuest("U_CARD_238");
+
+[CustomID("JUNNA_U_CARD_239")]
+public sealed partial class JunnaCardU_CARD_239() : JunnaQuest("U_CARD_239");
