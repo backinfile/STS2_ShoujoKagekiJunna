@@ -159,7 +159,7 @@ public partial class ArrowHud : Control
         }
     }
 
-    private float SecondRelicRowY()
+    private static float SecondRelicRowY()
     {
         var inventory = NRun.Instance?.GlobalUi.RelicInventory;
         var first = inventory?.RelicNodes.FirstOrDefault();
@@ -168,7 +168,7 @@ public partial class ArrowHud : Control
         var reference = inventory.GetTransform();
         reference.Origin = inventory.GetDefaultPosition();
         var stableTransform = inventory.GetParent<CanvasItem>().GetGlobalTransform() * reference;
-        var room = GetParent().GetParent<NCombatRoom>();
+        var room = NCombatRoom.Instance!;
         return (room.GetGlobalTransform().AffineInverse() * stableTransform
             * (first.Position + first.Size * .5f + Vector2.Down * rowStep)).Y;
     }
