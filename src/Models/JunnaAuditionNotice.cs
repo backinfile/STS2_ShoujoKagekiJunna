@@ -13,7 +13,6 @@ using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
-using MegaCrit.Sts2.Core.ValueProps;
 using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
@@ -25,13 +24,13 @@ public sealed class JunnaAuditionNotice : CustomEventModel
     private Task? _choice;
 
     public override string CustomInitialPortraitPath => JunnaMod.ResourceRoot + "images/events/audition_notice.png";
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(0)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HealVar(0)];
 
     public override bool IsAllowed(IRunState runState) => runState is RunState run
         && run.CurrentActIndex == 0 && !run.VisitedEventIds.Contains(Id)
         && run.Players.All(player => player.Character is Junna) && JunnaQuests.Available().Length > 0;
 
-    public override void CalculateVars() => DynamicVars.HpLoss.BaseValue = Math.Max(1, Owner!.Creature.MaxHp / 10);
+    public override void CalculateVars() => DynamicVars.Heal.BaseValue = Owner!.Creature.MaxHp / 10;
 
     protected override void SetInitialEventState(bool isPreFinished)
     {
@@ -47,11 +46,11 @@ public sealed class JunnaAuditionNotice : CustomEventModel
     [
         new EventOption(this, SignUp, $"{Id.Entry}.pages.INITIAL.options.SIGN_UP",
             JunnaQuests.Available().Select(card => new CardHoverTip(card))),
-        new EventOption(this, Leave, $"{Id.Entry}.pages.INITIAL.options.LEAVE").ThatDoesDamage(DynamicVars.HpLoss.BaseValue)
+        new EventOption(this, Rest, $"{Id.Entry}.pages.INITIAL.options.REST")
     ];
 
     private Task SignUp() => _choice ??= AddSelectedTasks();
-    private Task Leave() => _choice ??= PayHp();
+    private Task Rest() => _choice ??= RecoverHp();
 
     private async Task AddSelectedTasks()
     {
@@ -64,11 +63,10 @@ public sealed class JunnaAuditionNotice : CustomEventModel
         await Finish("SIGN_UP");
     }
 
-    private async Task PayHp()
+    private async Task RecoverHp()
     {
-        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner!.Creature, DynamicVars.HpLoss.BaseValue,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null);
-        await Finish("LEAVE");
+        await CreatureCmd.Heal(Owner!.Creature, DynamicVars.Heal.IntValue);
+        await Finish("REST");
     }
 
     private async Task Finish(string page)

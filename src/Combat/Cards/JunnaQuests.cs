@@ -14,15 +14,21 @@ internal static class JunnaQuests
 
     internal static async Task AfterPermanentAddition(IEnumerable<CardPileAddResult> results)
     {
-        var players = results.Where(result => result.success && result.cardAdded.Pile?.Type == PileType.Deck)
-            .Select(result => result.cardAdded.Owner).Distinct();
-        foreach (var player in players)
+        var additions = results.Where(result => result.success && result.cardAdded.Pile?.Type == PileType.Deck)
+            .Select(result => result.cardAdded).GroupBy(card => card.Owner);
+        foreach (var added in additions)
         {
+            var player = added.Key;
             int count = player.Deck.Cards.Count;
             var completed = player.Deck.Cards.OfType<JunnaCardU_CARD_237>()
                 .Where(quest => count >= quest.RequiredDeckSize).ToArray();
             foreach (var quest in completed)
                 await quest.CompleteDeckGoal();
+
+            int addedCount = added.Count();
+            foreach (var quest in player.Deck.Cards.OfType<JunnaCardU_CARD_238>()
+                         .Where(quest => !added.Contains(quest)).ToArray())
+                await quest.CountDeckChanges(addedCount);
         }
     }
 
@@ -47,7 +53,7 @@ internal static class JunnaQuests
             {
                 int count = removed.Count();
                 foreach (var quest in removed.Key.Deck.Cards.OfType<JunnaCardU_CARD_238>().ToArray())
-                    await quest.CountRemovedCards(count);
+                    await quest.CountDeckChanges(count);
             }
         }
     }

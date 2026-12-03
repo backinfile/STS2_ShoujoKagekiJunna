@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using ShoujoKagekiJunna.Combat;
+using ShoujoKagekiJunna.UI;
 
 namespace ShoujoKagekiJunna.Models;
 
@@ -11,6 +12,12 @@ namespace ShoujoKagekiJunna.Models;
 public abstract class JunnaQuest(string id) : CatalogCard(id)
 {
     private bool _completing;
+    protected bool IsCompleting => _completing;
+
+    // Only the canonical candidates count as common skills during the merchant draw.
+    private bool IsShopCandidate => !IsMutable && JunnaQuestShop.IsRollingSkill;
+    public sealed override CardType Type => IsShopCandidate ? CardType.Skill : base.Type;
+    public sealed override CardRarity Rarity => IsShopCandidate ? CardRarity.Common : base.Rarity;
 
     public sealed override int MaxUpgradeLevel => 0;
     public sealed override HashSet<CardKeyword> CanonicalKeywords => [CardKeyword.Unplayable];

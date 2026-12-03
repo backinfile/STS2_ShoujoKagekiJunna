@@ -12,11 +12,12 @@
   "JUNNA_STAGE_GIRL_NOTES.pages.LEAVE.description": "你合上手册，走回石阶。",
   "JUNNA_AUDITION_NOTICE.title": "试镜通知",
   "JUNNA_AUDITION_NOTICE.selectionPrompt": "选择至少1张任务牌。",
-  "JUNNA_AUDITION_NOTICE.pages.INITIAL.description": "侧台的告示板上贴着几张试镜通知。催场铃响了，几块布景还堵在侧门口。",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.description": "侧台贴出了第100届圣翔祭的试镜通知。你刚结束加练，腿还有些发软。",
   "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.SIGN_UP.title": "报名",
   "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.SIGN_UP.description": "选择至少1张任务牌加入你的牌组。",
-  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.LEAVE.title": "离开",
-  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.LEAVE.description": "失去{HpLoss}点生命。",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.REST.title": "先准备一下",
+  "JUNNA_AUDITION_NOTICE.pages.INITIAL.options.REST.description": "恢复{Heal}点生命。",
   "JUNNA_AUDITION_NOTICE.pages.SIGN_UP.description": "你揭下选中的委托单。",
-  "JUNNA_AUDITION_NOTICE.pages.LEAVE.description": "你从布景旁挤了出去。"
+  "JUNNA_AUDITION_NOTICE.pages.LEAVE.description": "你从布景旁挤了出去。",
+  "JUNNA_AUDITION_NOTICE.pages.REST.description": "你记下试镜时间。奈奈陪你歇了一会儿，发软的腿渐渐缓了过来。"
 }

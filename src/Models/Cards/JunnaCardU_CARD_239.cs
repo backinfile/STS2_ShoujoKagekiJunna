@@ -1,5 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using ShoujoKagekiJunna.Combat;
@@ -20,8 +22,17 @@ public sealed partial class JunnaCardU_CARD_239
         {
             AssertMutable();
             _roomsRemaining = value;
-            DynamicVars["N0"].BaseValue = value < 0 ? Definition.Values[0].Base : Math.Max(1, value);
         }
+    }
+
+    private int RoomsRemaining(int currentFloor, int acquiredFloor)
+        => Definition.Values[0].Base - Math.Max(0, currentFloor - acquiredFloor);
+
+    protected override void AddExtraArgsToDescription(LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+        if (IsMutable && Owner is { } player && FloorAddedToDeck is int acquiredFloor)
+            description.Add(new DynamicVar("N0", Math.Max(1, RoomsRemaining(player.RunState.TotalFloor, acquiredFloor))));
     }
 
     public override Task BeforeRoomEntered(AbstractRoom room)
@@ -31,7 +42,7 @@ public sealed partial class JunnaCardU_CARD_239
         if (run.CurrentRoomCount != 1 || run.CurrentMapPoint is null || run.TotalFloor <= acquiredFloor)
             return Task.CompletedTask;
 
-        JunnaQuestRoomsRemaining = Definition.Values[0].Base - (run.TotalFloor - acquiredFloor);
+        JunnaQuestRoomsRemaining = RoomsRemaining(run.TotalFloor, acquiredFloor);
         return JunnaQuestRoomsRemaining <= 0 ? Complete(TransformIntoRare) : Task.CompletedTask;
     }
 
