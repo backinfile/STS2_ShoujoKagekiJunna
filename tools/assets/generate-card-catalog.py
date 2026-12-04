@@ -378,9 +378,9 @@ def main():
         (ROOT / 'src/Models/CardCatalog.Generated.cs').write_text(header + '\n'.join(wrappers), encoding='utf-8')
     localization.update({
         'JUNNA_ARROW_TARGET_SELF.title': '自己',
-        'JUNNA_ARROW_TARGET_SELF.description': '目标为自己的[gold]飞矢[/gold]加速1回合。',
+        'JUNNA_ARROW_TARGET_SELF.description': '目标为自己的[gold]飞矢[/gold]加速{Turns}回合。',
         'JUNNA_ARROW_TARGET_ENEMY.title': '敌人',
-        'JUNNA_ARROW_TARGET_ENEMY.description': '目标为敌人的[gold]飞矢[/gold]加速1回合。',
+        'JUNNA_ARROW_TARGET_ENEMY.description': '目标为敌人的[gold]飞矢[/gold]加速{Turns}回合。',
         'JUNNA_PREPARE_ARROWS.title': '飞矢',
         'JUNNA_PREPARE_KNOWLEDGE.title': '知识',
         'JUNNA_PREPARE_SHINE.title': '闪耀',

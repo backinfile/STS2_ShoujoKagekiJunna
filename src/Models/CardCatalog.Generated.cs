@@ -366,3 +366,6 @@ public sealed partial class JunnaCardU_CARD_260() : CatalogCard("U_CARD_260");
 
 [CustomID("JUNNA_U_CARD_278")]
 public sealed partial class JunnaCardU_CARD_278() : CatalogCard("U_CARD_278");
+
+[CustomID("JUNNA_U_CARD_279")]
+public sealed partial class JunnaCardU_CARD_279() : CatalogCard("U_CARD_279");

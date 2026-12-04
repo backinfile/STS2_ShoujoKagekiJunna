@@ -1139,6 +1139,17 @@
       "upgradedTips": [
         "Arrow"
       ]
+    },
+    "U_CARD_279": {
+      "fields": {
+        "Turns": "N0"
+      },
+      "tips": [
+        "Arrow"
+      ],
+      "upgradedTips": [
+        "Arrow"
+      ]
     }
   }
 }

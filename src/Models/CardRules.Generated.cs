@@ -902,5 +902,14 @@ internal static partial class CardRules
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
         },
+        ["U_CARD_279"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Turns"] = "N0",
+            },
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+        },
     };
 }

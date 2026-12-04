@@ -23,8 +23,8 @@ public static class CardChoices
         var own = (JunnaArrowTargetSelf)ShoujoKageki.Core.V1.CardOptions.Create(ModelDb.GetById<JunnaArrowTargetSelf>(ModelDb.GetId<JunnaArrowTargetSelf>()), source.Owner);
         var enemies = (JunnaArrowTargetEnemy)ShoujoKageki.Core.V1.CardOptions.Create(ModelDb.GetById<JunnaArrowTargetEnemy>(ModelDb.GetId<JunnaArrowTargetEnemy>()), source.Owner);
         int turns = source.Value("Turns");
-        own.Acceleration = new(ArrowAccelerationTargets.Self, turns);
-        enemies.Acceleration = new(ArrowAccelerationTargets.Enemies, turns);
+        own.DynamicVars["Turns"].BaseValue = turns;
+        enemies.DynamicVars["Turns"].BaseValue = turns;
         var selected = await ShoujoKageki.Core.V1.CardOptions.Choose(context, [own, enemies], source.Owner);
         if (selected is JunnaArrowTargetChoice choice)
             await ArrowCombat.ApplyAcceleration(context, source.Owner, choice.Acceleration, snapshotTargets: true);

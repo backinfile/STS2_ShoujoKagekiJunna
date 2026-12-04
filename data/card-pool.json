@@ -1773,40 +1773,6 @@
       "upgradedText": "打出飞矢时，获得3点格挡。"
     },
     {
-      "id": "JA119",
-      "modelId": "JUNNA_JA119",
-      "className": "JunnaCardJA119",
-      "name": "更近一步",
-      "cost": 0,
-      "upgradedCost": 0,
-      "costsX": false,
-      "type": "技能",
-      "target": "AnyEnemy",
-      "arrowSubtype": "技能",
-      "rarity": "衍生",
-      "pool": false,
-      "knowledge": false,
-      "exhaust": true,
-      "upgradedExhaust": true,
-      "retain": false,
-      "upgradedRetain": true,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": false,
-      "portrait": "JA119.jpg",
-      "values": [
-        {
-          "name": "N0",
-          "base": 1,
-          "upgraded": 1
-        }
-      ],
-      "text": "虚无。选择：所有目标为自己或者敌人的飞矢加速1回合。消耗。",
-      "upgradedText": "保留。选择：所有目标为自己或者敌人的飞矢加速1回合。消耗。",
-      "ethereal": true,
-      "upgradedEthereal": false
-    },
-    {
       "id": "JF13",
       "modelId": "JUNNA_JF13",
       "className": "JunnaCardJF13",
@@ -3782,6 +3748,38 @@
       ],
       "text": "选择抽牌堆X张牌作为3回合飞矢打出。",
       "upgradedText": "选择抽牌堆X+1张牌作为3回合飞矢打出。"
+    },
+    {
+      "id": "U_CARD_279",
+      "modelId": "JUNNA_U_CARD_279",
+      "className": "JunnaCardU_CARD_279",
+      "name": "把握时机",
+      "cost": 0,
+      "upgradedCost": 0,
+      "costsX": false,
+      "type": "技能",
+      "target": "None",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": true,
+      "upgradedRetain": true,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "JA119.jpg",
+      "values": [
+        {
+          "name": "N0",
+          "base": 1,
+          "upgraded": 2
+        }
+      ],
+      "text": "保留。选择：所有目标为自己或者敌人的飞矢加速1回合。",
+      "upgradedText": "保留。选择：所有目标为自己或者敌人的飞矢加速2回合。"
     }
   ],
   "groups": [
@@ -4746,6 +4744,40 @@
       ],
       "text": "造成16点伤害。",
       "upgradedText": "造成16点伤害。"
+    },
+    {
+      "id": "JA119",
+      "modelId": "JUNNA_JA119",
+      "className": "JunnaCardJA119",
+      "name": "更近一步",
+      "cost": 0,
+      "upgradedCost": 0,
+      "costsX": false,
+      "type": "技能",
+      "target": "AnyEnemy",
+      "arrowSubtype": "技能",
+      "rarity": "衍生",
+      "pool": false,
+      "knowledge": false,
+      "exhaust": true,
+      "upgradedExhaust": true,
+      "retain": false,
+      "upgradedRetain": true,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "JA119.jpg",
+      "values": [
+        {
+          "name": "N0",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "虚无。选择：所有目标为自己或者敌人的飞矢加速1回合。消耗。",
+      "upgradedText": "保留。选择：所有目标为自己或者敌人的飞矢加速1回合。消耗。",
+      "ethereal": true,
+      "upgradedEthereal": false
     }
   ],
   "startingHp": 70,
