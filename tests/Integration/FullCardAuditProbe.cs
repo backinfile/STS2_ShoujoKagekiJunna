@@ -128,6 +128,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
     private int _beforeEnergy;
     private int _beforeHand;
     private int _beforeDraw;
+    private CardModel[] _drawOrder = [];
     private int _beforeDeck;
     private int _beforeDepletedDesires;
     private int _categoryCount;
@@ -303,6 +304,12 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "JA81B") ((CatalogCard)_source).SetGeneratedDamage(13);
         if (Enhanced && definition.DamageCapable && definition.Type != "能力" && Id != "JA82")
             await CreatureCmd.GainBlock(_enemies[0], 7, ValueProp.Unpowered, null);
+        if (Id == "U_CARD_278")
+        {
+            if (Empty) await Add("JB02", PileType.Draw, upgrade: true);
+            _drawOrder = player.PlayerCombatState.DrawPile.Cards.ToArray();
+            if (recording) await Add("JA71");
+        }
         if (definition.CostsX) player.PlayerCombatState.Energy = Empty ? 0 : 3;
         if (Id == "JA67") player.PlayerCombatState.Energy = upgraded ? definition.UpgradedCost : definition.Cost;
         if (recording && (CardCatalog.IsArrow(_source) || _arrow != null || definition.Type == "能力"
@@ -452,7 +459,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         }
         if (Id == "U_CARD_017")
         {
-            int damage = (upgraded ? 10 : 9) + _categoryCount * (upgraded ? 8 : 6);
+            int damage = (upgraded ? 10 : 8) + _categoryCount * (upgraded ? 6 : 4);
             string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
             Check("卡面显示当前单次伤害", rendered.Contains($"造成{damage}点伤害"), true);
         }
@@ -460,6 +467,12 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         {
             string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
             Check("卡面显示当前攻击段数", rendered.Contains($"共{1 + _beforeDepletedDesires}段"), true);
+        }
+        if (Id == "U_CARD_278")
+        {
+            string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
+            int count = Math.Min(_beforeEnergy + (upgraded ? 1 : 0), _beforeDraw);
+            Check("手牌实时预览可布置张数", rendered.Contains($"抽牌堆{count}张牌"), true);
         }
         Check("本地化完整", !description.Contains("ERROR") && !description.Contains('{') && !description.Contains('}'), true);
         Check("卡图资源", ResourceLoader.Exists(((JunnaCard)_source).CustomPortraitPath), true);
@@ -526,7 +539,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         int damage = match.Success ? int.Parse(match.Groups[1].Value) : 0;
         int hits = match.Groups[2].Success ? int.Parse(match.Groups[2].Value) : 1;
         if (Id == "JK314") hits += _beforeDepletedDesires;
-        if (Id == "U_CARD_017") damage += _categoryCount * (upgraded ? 8 : 6);
+        if (Id == "U_CARD_017") damage += _categoryCount * (upgraded ? 6 : 4);
         if (Id == "JA81B") damage = 13;
         if (Id == "JK37") damage = upgraded ? 60 : 50;
         if (Id == "JK48") damage += player.Deck.Cards.Count(CardCatalog.IsKnowledge);
@@ -562,9 +575,27 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             CheckInstalledPower("能力安装");
         else if (Id == "U_CARD_214")
             Check("闪耀1结算后离开战斗", _source.Pile == null, true);
+        else if (Id == "U_CARD_241B")
+        {
+            var replacement = CardActions.Named(player, "U_CARD_241").SingleOrDefault();
+            Check("完成后转换为翠色之光", _source.Pile == null && replacement != null, true);
+            Check("转换保留版本", replacement?.IsUpgraded, upgraded);
+            Check("翠色之光回到手牌", replacement?.Pile?.Type, PileType.Hand);
+        }
         else if (Id is not ("JA67" or "U_CARD_031"))
             Check("结算后去向", _source.Pile?.Type ?? PileType.None,
                 (upgraded ? definition.UpgradedExhaust : definition.Exhaust) ? PileType.Exhaust : PileType.Discard);
+        if (Id == "U_CARD_260") Check("重铸结算后耗能为2", CardActions.Cost(_source), 2);
+        if (Id == "U_CARD_278")
+        {
+            var deployed = ArrowCombat.Deployed.Where(arrow => _drawOrder.Contains(arrow.Card)).ToArray();
+            int expectedSelections = Math.Min(_beforeEnergy + (upgraded ? 1 : 0), _drawOrder.Length);
+            Check("按X和版本布置实选原牌", deployed.Length, expectedSelections);
+            Check("所有实选牌按3回合布置", deployed.All(arrow => arrow.Remaining == 3), true);
+            Check("未选牌原序不变", player.PlayerCombatState!.DrawPile.Cards.SequenceEqual(
+                _drawOrder.Except(deployed.Select(arrow => arrow.Card))), true);
+            Check("仅支付源牌X费", player.PlayerCombatState.Energy, 0);
+        }
         Check("结算不永久增牌", player.Deck.Cards.Count, _beforeDeck);
         if (Id is "JA81" or "JA76" or "JA82" or "U_CARD_030" or "U_CARD_186" or "U_CARD_187")
         {
@@ -588,7 +619,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             if (Id == "JA76")
                 Check("横扫对每个受击敌人各布置一支", generated.Select(arrow => arrow.Target).Distinct().Count(), _enemies.Length);
             if (Id == "JA82")
-                Check("流星之矢按版本设定流星伤害", generated.All(arrow => arrow.Card.DynamicVars.Damage.BaseValue == (upgraded ? 24 : 20)), true);
+                Check("流星之矢按版本设定流星伤害", generated.All(arrow => arrow.Card.DynamicVars.Damage.BaseValue == (upgraded ? 26 : 20)), true);
             if (Id == "U_CARD_186")
                 Check("无数星辰逐张布置八点伤害的基础流星", generated.All(arrow => arrow.Card.DynamicVars.Damage.BaseValue == 8), true);
             if (Id == "U_CARD_187")
@@ -781,7 +812,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     arrow.Card is CatalogCard card && card.IsUpgraded == upgraded && card.Value("Damage") == modifiedDamage) == 2, true);
             Check("复制自身完成后消耗", child.Pile?.Type, PileType.Exhaust);
         }
-        if (definition.Type == "能力" && Id is not ("U_CARD_047" or "U_CARD_188"))
+        if (definition.Type == "能力" && Id is not ("U_CARD_047" or "U_CARD_188" or "U_CARD_230"))
         {
             var power = player.Creature.Powers.OfType<CatalogPower>().First(p => p.DesignId == Id);
             if (Id is "JK32" or "JA35" or "JA144" or "JH59" or "U_CARD_010")
@@ -1078,6 +1109,12 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         {
             Check($"{label}时显示流星加速回合数", player.Creature.GetPower<JunnaPowerU_CARD_188>()?.DisplayAmount, 1);
             Check($"{label}时显示流星增伤百分比", player.Creature.GetPower<JunnaMeteorDamagePower>()?.DisplayAmount, upgraded ? 50 : 25);
+            return;
+        }
+
+        if (Id == "U_CARD_230")
+        {
+            Check(label, player.Creature.GetPower<JunnaSeverAttackDamagePower>()?.Amount, upgraded ? 4 : 3);
             return;
         }
 

@@ -1096,6 +1096,49 @@
         "U_CARD_008B"
       ]
     },
-    "U_CARD_239": {}
+    "U_CARD_239": {},
+    "U_CARD_240": {
+      "fields": {
+        "EnergyThreshold": "N0",
+        "Turns": "N1"
+      },
+      "tips": [
+        "Arrow"
+      ],
+      "upgradedTips": [
+        "Arrow"
+      ],
+      "power": {
+        "description": "Passive",
+        "amount": "Applications",
+        "single": false
+      }
+    },
+    "U_CARD_241": {},
+    "U_CARD_241B": {
+      "relatedCards": [
+        "U_CARD_241"
+      ]
+    },
+    "U_CARD_243": {
+      "power": {
+        "description": "Passive",
+        "amount": "Applications",
+        "single": false
+      }
+    },
+    "U_CARD_260": {
+      "fields": {
+        "NewCost": "N1"
+      }
+    },
+    "U_CARD_278": {
+      "tips": [
+        "Arrow"
+      ],
+      "upgradedTips": [
+        "Arrow"
+      ]
+    }
   }
 }

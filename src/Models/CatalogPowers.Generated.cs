@@ -62,3 +62,9 @@ public sealed partial class JunnaPowerU_CARD_016() : CatalogPower("U_CARD_016");
 
 [CustomID("JUNNA_U_CARD_206_POWER")]
 public sealed partial class JunnaPowerU_CARD_206() : CatalogPower("U_CARD_206");
+
+[CustomID("JUNNA_U_CARD_240_POWER")]
+public sealed partial class JunnaPowerU_CARD_240() : CatalogPower("U_CARD_240");
+
+[CustomID("JUNNA_U_CARD_243_POWER")]
+public sealed partial class JunnaPowerU_CARD_243() : CatalogPower("U_CARD_243");

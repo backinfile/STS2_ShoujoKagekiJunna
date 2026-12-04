@@ -864,5 +864,43 @@ internal static partial class CardRules
         ["U_CARD_239"] = new()
         {
         },
+        ["U_CARD_240"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["EnergyThreshold"] = "N0",
+                ["Turns"] = "N1",
+            },
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+            PowerDescription = PowerDescriptionKind.Passive,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
+        },
+        ["U_CARD_241"] = new()
+        {
+        },
+        ["U_CARD_241B"] = new()
+        {
+            RelatedCards = ["U_CARD_241"],
+        },
+        ["U_CARD_243"] = new()
+        {
+            PowerDescription = PowerDescriptionKind.Passive,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
+        },
+        ["U_CARD_260"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["NewCost"] = "N1",
+            },
+        },
+        ["U_CARD_278"] = new()
+        {
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+        },
     };
 }

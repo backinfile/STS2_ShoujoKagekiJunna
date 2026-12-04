@@ -222,7 +222,7 @@ public sealed class LatestCardEffectsCommand : AbstractConsoleCmd
                         int hp = player.Creature.CombatState!.HittableEnemies.First().CurrentHp;
                         await Play(await Add(player, "U_CARD_017", upgraded));
                         Equal(hp - player.Creature.CombatState.HittableEnemies.First().CurrentHp,
-                            (upgraded ? 10 : 9) + (upgraded ? 8 : 6) * System.Numerics.BitOperations.PopCount((uint)mask),
+                            (upgraded ? 10 : 8) + (upgraded ? 6 : 4) * System.Numerics.BitOperations.PopCount((uint)mask),
                             "Each present category adds damage once, even with duplicate cards");
                     });
                 await Case("U_CARD_017 single multi-label card " + upgraded, async () =>
@@ -232,7 +232,7 @@ public sealed class LatestCardEffectsCommand : AbstractConsoleCmd
                     int hp = player.Creature.CombatState!.HittableEnemies.First().CurrentHp;
                     await Play(source);
                     Equal(hp - player.Creature.CombatState.HittableEnemies.First().CurrentHp,
-                        upgraded ? 34 : 27, "One card can satisfy all three category bonuses");
+                        upgraded ? 28 : 20, "One card can satisfy all three category bonuses");
                 });
             }
         }

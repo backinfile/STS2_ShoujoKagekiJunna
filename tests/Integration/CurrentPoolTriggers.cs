@@ -97,6 +97,54 @@ internal sealed partial class AuditScenario
                 Check("完成造成对应版本的伤害", before - _enemies[0].CurrentHp, upgraded ? 60 : 50);
                 break;
             }
+            case "U_CARD_240":
+            {
+                await Play(source);
+                var arrow = await Add("JA15");
+                await Play(arrow);
+                Check("0费能力与1费飞矢不消耗触发", ArrowCombat.Find(arrow)?.Remaining, 1);
+                var twoCost = await Add("JB02");
+                CostChanges.SetFixed(twoCost, 2);
+                await Play(twoCost);
+                Check("首张2费牌使飞矢完成", ArrowCombat.Find(arrow) == null, true);
+                arrow = await Add("JA15");
+                await Play(arrow);
+                twoCost = await Add("JB02");
+                CostChanges.SetFixed(twoCost, 2);
+                await Play(twoCost);
+                Check("同回合第二张2费牌不推进", ArrowCombat.Find(arrow)?.Remaining, 1);
+                player.PlayerCombatState!.IncrementTurnNumber();
+                twoCost = await Add("JB02");
+                CostChanges.SetFixed(twoCost, 2);
+                await Play(twoCost);
+                Check("次回合恢复触发", ArrowCombat.Find(arrow) == null, true);
+                break;
+            }
+            case "U_CARD_243":
+            {
+                await Play(source);
+                var zeroCost = await Add("JB02");
+                CostChanges.SetFixed(zeroCost, 0);
+                await Play(zeroCost);
+                foreach (var (cost, expected, nextTurn) in new[] { (2, 2, false), (2, 0, false), (1, 1, true) })
+                {
+                    if (nextTurn) player.PlayerCombatState!.IncrementTurnNumber();
+                    var before = _enemies.Select(enemy => enemy.CurrentHp).ToArray();
+                    var card = await Add("JB02");
+                    CostChanges.SetFixed(card, cost);
+                    await Play(card);
+                    for (int index = 0; index < _enemies.Length; index++)
+                        Check($"本次耗能{cost}时敌人{index}受到耗能差伤害", before[index] - _enemies[index].CurrentHp, expected);
+                }
+                break;
+            }
+            case "U_CARD_260":
+            {
+                CostChanges.SetFixed(source, 4);
+                await Play(source);
+                Check("重铸耗能高于2时重设为2", CardActions.Cost(source), 2);
+                break;
+            }
             case "U_CARD_184":
             {
                 Check("战斗初始四费", CardActions.Cost(source), 4);
@@ -401,7 +449,7 @@ internal sealed partial class AuditScenario
 
     private async Task CheckCurrentPoolEffects()
     {
-        if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184")
+        if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184" or "U_CARD_240" or "U_CARD_243" or "U_CARD_260")
             await CheckNewWorkbenchCards();
         if (Id == "U_CARD_206") await CheckTheStarKnows();
         if (Id == "U_CARD_210") await CheckCreateOneself();
@@ -590,8 +638,8 @@ internal sealed partial class AuditScenario
                 Check("结束阶段各打出一张流星 " + turn, ArrowCombat.Deployed.Count, turn);
                 player.PlayerCombatState!.IncrementTurnNumber();
             }
-            Check("翱翔在天际的流星均为八点伤害", ArrowCombat.Deployed.All(arrow =>
-                CardCatalog.DesignId(arrow.Card) == "JA81B" && arrow.Card.DynamicVars.Damage.BaseValue == 8), true);
+            Check("翱翔在天际的流星按版本造成伤害", ArrowCombat.Deployed.All(arrow =>
+                CardCatalog.DesignId(arrow.Card) == "JA81B" && arrow.Card.DynamicVars.Damage.BaseValue == (upgraded ? 10 : 8)), true);
         }
         if (Id == "U_CARD_016")
         {

@@ -94,7 +94,13 @@
   "JUNNA_SHARE_TOGETHER_POWER.title": "一起分享吧",
   "JUNNA_SHARE_TOGETHER_POWER.description": "每当你打出一张至少2费的牌后，所有玩家各抽{Amount}张牌。",
   "JUNNA_SHARE_TOGETHER_POWER.smartDescription": "每当你打出一张至少2费的牌后，所有玩家各抽{Amount}张牌。",
-  "JUNNA_SEVER_ATTACK_POWER.title": "斩断形态",
+  "JUNNA_SEVER_ATTACK_POWER.title": "狩猎形态",
   "JUNNA_SEVER_ATTACK_POWER.description": "{Amount}回合内，造成攻击伤害翻倍。",
-  "JUNNA_SEVER_ATTACK_POWER.smartDescription": "{Amount}回合内，造成攻击伤害翻倍。"
+  "JUNNA_SEVER_ATTACK_POWER.smartDescription": "{Amount}回合内，造成攻击伤害翻倍。",
+  "JUNNA_U_CARD_240_POWER.title": "不断加速",
+  "JUNNA_U_CARD_240_POWER.description": "每回合第一次打出耗能大于等于2的卡牌时，所有[gold]飞矢[/gold]加速1回合。",
+  "JUNNA_U_CARD_240_POWER.smartDescription": "每回合第一次打出耗能大于等于2的卡牌时，所有[gold]飞矢[/gold]加速1回合。",
+  "JUNNA_U_CARD_243_POWER.title": "光晕",
+  "JUNNA_U_CARD_243_POWER.description": "打出卡牌时，对所有敌人造成该牌与上一张牌耗能之差的伤害。",
+  "JUNNA_U_CARD_243_POWER.smartDescription": "打出卡牌时，对所有敌人造成该牌与上一张牌耗能之差的伤害。"
 }

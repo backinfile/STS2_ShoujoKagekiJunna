@@ -41,6 +41,7 @@ CARD_EXPORT_RULES = {
     'U_CARD_228': {'countedDamageBonus': r'\+(\d+)的伤害', 'damageCapable': True,
                    'descriptionSuffix': '{InCombat:\n（造成{CalculatedDamage:diff()}点伤害）|}'},
     'U_CARD_229': {'descriptionEnergyVar': 'N0'},
+    'U_CARD_278': {'fixedValues': [('ExtraCards', 0, 1), ('Turns', 3, 3)], 'drawPileXSelection': True},
     'JK314': {'descriptionSuffix': '{InCombat:\n（共{CalculatedHits:diff()}段）|}'},
 }
 
@@ -60,6 +61,7 @@ SELECTION_PROMPTS = {
     "JK73B": "选择1张反证。",
     "JK126": "选择2张关联牌。",
     "JK127": "选择至多1张牌。",
+    "U_CARD_278": "选择抽牌堆{Cards}张牌作为{Turns}回合飞矢打出。",
 }
 
 def native_keyword(text, keyword):
@@ -79,6 +81,9 @@ def display_description(card, text, card_names, values, upgraded=False):
         icons = '{energyPrefix:energyIcons(' + str(value if 1 <= value <= 3 else 1) + ')}'
         return icons if 1 <= value <= 3 else match[0].removesuffix('点能量') + icons
 
+    if rule.get('drawPileXSelection'):
+        text = re.sub(r'X(?:\+\d+)?张', '{InCombat:{SelectionCount}|X{IfUpgraded:show:+1|}}张', text)
+        text = re.sub(r'\d+回合', '{Turns:diff()}回合', text)
     text = re.sub(r'((?:可)?保留)(\{\w+:diff\(\)\}|\d+)点能量',
                   lambda m: m[1] + m[2] + '{energyPrefix:energyIcons(1)}', text)
     text = re.sub(r'(\{\w+:diff\(\)\}|\d+)点能量(?=(?:并|且)(?:可)?保留(?:到|至)下(?:个)?回合)',
