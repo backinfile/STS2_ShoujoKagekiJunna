@@ -36,6 +36,10 @@ public sealed class Junna : PlaceholderCharacterModel
     public override string CustomIconTexturePath => JunnaMod.ResourceRoot + "images/portrait_icon.tres";
     public override string CustomIconOutlineTexturePath => JunnaMod.ResourceRoot + "images/portrait_icon_outline.png";
     public override string CustomMapMarkerPath => JunnaMod.ResourceRoot + "images/map_marker.png";
+    public override string CustomArmPointingTexturePath => JunnaMod.ResourceRoot + "images/multiplayer/hand_point.png";
+    public override string CustomArmRockTexturePath => JunnaMod.ResourceRoot + "images/multiplayer/hand_rock.png";
+    public override string CustomArmPaperTexturePath => JunnaMod.ResourceRoot + "images/multiplayer/hand_paper.png";
+    public override string CustomArmScissorsTexturePath => JunnaMod.ResourceRoot + "images/multiplayer/hand_scissors.png";
     public override string CustomIconPath => JunnaMod.ResourceRoot + "scenes/junna_icon.tscn";
     public override string CustomRestSiteAnimPath => JunnaMod.ResourceRoot + "scenes/junna_rest.tscn";
     public override string CustomMerchantAnimPath => JunnaMod.ResourceRoot + "scenes/junna_merchant.tscn";

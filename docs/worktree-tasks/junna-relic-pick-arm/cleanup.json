@@ -1,0 +1,82 @@
+{
+  "tool": "GPT Image 2 Artifact Cleaner",
+  "model": "LatentR + FLUX.2-VAE",
+  "weights_sha256": "d28ef8792fc1ab5ba68f0d2ef9968378d98faa4c71e127c4124c68bb5c61d309",
+  "device": "CUDA",
+  "precision": "bfloat16",
+  "strength": 0.25,
+  "interior_blend": 0.35,
+  "tiling": true,
+  "compile": false,
+  "source_size": [
+    887,
+    1774
+  ],
+  "texture_size": [
+    422,
+    1200
+  ],
+  "source_alpha_preserved_during_cleanup": true,
+  "export_alpha_range": [
+    32,
+    246
+  ],
+  "shared_sleeve_blend_source_rows": [
+    700,
+    735
+  ],
+  "point_tip_canvas": [
+    179,
+    11
+  ],
+  "assets": {
+    "point": {
+      "original": "docs/worktree-tasks/junna-relic-pick-arm/originals/point.png",
+      "original_sha256": "803cebf067ab993738ae55f823a6363ec899b9bf13b537ca00f8b2cb04352d63",
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_point.png",
+      "sha256": "2c1a04e704359a00ba3b1f421cd72c0c5199a4b98ffe69381a22292920cd4615",
+      "opaque_bounds": [
+        83,
+        11,
+        339,
+        1200
+      ]
+    },
+    "rock": {
+      "original": "docs/worktree-tasks/junna-relic-pick-arm/originals/rock.png",
+      "original_sha256": "c566c7666bb8e8779da1f0a9128f6ccafa7d8589b656239f2c60a902aa42f62a",
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_rock.png",
+      "sha256": "4f55bf21f6ce29fab2bf0a8507177a1bbddecdcfa37d81e387d36b0e661aab7d",
+      "opaque_bounds": [
+        83,
+        220,
+        320,
+        1200
+      ]
+    },
+    "paper": {
+      "original": "docs/worktree-tasks/junna-relic-pick-arm/originals/paper.png",
+      "original_sha256": "dad532380c9eac78f847bc36f1dd7cbca22a7574eb0400d3ed15224c8f69d891",
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_paper.png",
+      "sha256": "68d4572b242e9e9f066a5a0c10cc4d9bf66edf129eef2957bf2444d10554e656",
+      "opaque_bounds": [
+        83,
+        23,
+        325,
+        1200
+      ]
+    },
+    "scissors": {
+      "original": "docs/worktree-tasks/junna-relic-pick-arm/originals/scissors.png",
+      "original_sha256": "dc2cd99608351d75bbeeeaf89568214ca6b1f231d9aa2f2e2dd093803983effe",
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_scissors.png",
+      "sha256": "6ed77ef82fa67f7b511b8cf6a2b7e7909028f836602a7a2e43a199f472bfeff4",
+      "opaque_bounds": [
+        83,
+        11,
+        313,
+        1200
+      ]
+    }
+  }
+}
