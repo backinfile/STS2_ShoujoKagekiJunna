@@ -1,0 +1,99 @@
+{
+  "tool": "GPT Image 2 Artifact Cleaner",
+  "model": "LatentR + FLUX.2-VAE",
+  "weights_sha256": "d28ef8792fc1ab5ba68f0d2ef9968378d98faa4c71e127c4124c68bb5c61d309",
+  "device": "CUDA",
+  "precision": "bfloat16",
+  "tiling": true,
+  "compile": false,
+  "strength": 0.25,
+  "interior_blend": 0.3,
+  "alpha_preserved_during_cleanup": true,
+  "export_alpha_range": [
+    32,
+    246
+  ],
+  "garment_blend_texture_rows": [
+    345,
+    375
+  ],
+  "garment_source": "previous validated pointing sprite",
+  "sleeve_fade_texture_rows": [
+    930,
+    1130
+  ],
+  "texture_size": [
+    422,
+    1200
+  ],
+  "point_tip_canvas": [
+    179,
+    11
+  ],
+  "assets": {
+    "point": {
+      "original": "docs/worktree-tasks/junna-relic-pick-art-refinement/originals/point.png",
+      "original_sha256": "fe32b06da5f6e9010202e0f7ee4c371c315541aa5f246e701d4a4676cb7896b9",
+      "original_size": [
+        745,
+        2111
+      ],
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_point.png",
+      "sha256": "23429848a349f0f5f906624c5e9522703320bafc91a046a3cb3abcef50477b05",
+      "opaque_bounds": [
+        118,
+        11,
+        332,
+        1031
+      ]
+    },
+    "rock": {
+      "original": "docs/worktree-tasks/junna-relic-pick-art-refinement/originals/rock.png",
+      "original_sha256": "93da03f0a936275907453ad5fcae0efb4d254c29b2c53e9b8cc6d8ad4a6f4baa",
+      "original_size": [
+        745,
+        2111
+      ],
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_rock.png",
+      "sha256": "5975e8a3d45f5a450499fb4a32af2b5c6cbffa9dfb1b777754b99118cb60befd",
+      "opaque_bounds": [
+        118,
+        186,
+        332,
+        1031
+      ]
+    },
+    "paper": {
+      "original": "docs/worktree-tasks/junna-relic-pick-art-refinement/originals/paper.png",
+      "original_sha256": "4366ceeb883ad5857c5959c67e9e5963c7cdfe51936147dfe0ea9ca499633367",
+      "original_size": [
+        745,
+        2111
+      ],
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_paper.png",
+      "sha256": "bc7143901d2e4e4da31296daf5c77b9b6a056ebdcfec58ddb4800a16e96fc5a9",
+      "opaque_bounds": [
+        111,
+        53,
+        332,
+        1031
+      ]
+    },
+    "scissors": {
+      "original": "docs/worktree-tasks/junna-relic-pick-art-refinement/originals/scissors.png",
+      "original_sha256": "ef5f884b89c5467e23df571b0728d62f70b1d8cdd4e731b5a49d6f694f460074",
+      "original_size": [
+        745,
+        2111
+      ],
+      "file": "ShoujoKagekiJunna/images/multiplayer/hand_scissors.png",
+      "sha256": "69aa13658a9df4e122bf41f942d1b15de67ce79c6db3084e48876de74d24b80a",
+      "opaque_bounds": [
+        118,
+        21,
+        332,
+        1031
+      ]
+    }
+  }
+}
