@@ -35,7 +35,7 @@ public sealed class ArrowAttackPoseProbe : AbstractConsoleCmd
         var context = new ThrowingPlayerChoiceContext();
         var node = NCombatRoom.Instance!.GetCreatureNode(player.Creature)!;
         var animator = node.Visuals.GetNode<AnimationPlayer>("AnimationPlayer");
-        var sprite = node.Visuals.GetNode<Sprite2D>("Visuals");
+        var sprite = node.Body.GetNode<Sprite2D>("Sprite");
         var target = player.Creature.CombatState!.HittableEnemies.First();
         await CreatureCmd.SetMaxHp(target, 1000);
         await CreatureCmd.SetCurrentHp(target, 1000);
