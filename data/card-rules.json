@@ -920,9 +920,6 @@
       ]
     },
     "U_CARD_179": {
-      "fields": {
-        "Upgrades": "N1"
-      },
       "tips": [
         "Knowledge"
       ],
@@ -1166,6 +1163,9 @@
         "description": "Native",
         "amount": "Native",
         "single": false
+      },
+      "fields": {
+        "Delay": "N0"
       }
     },
     "U_CARD_288": {}

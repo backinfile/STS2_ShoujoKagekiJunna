@@ -116,8 +116,8 @@
   "JUNNA_NEXT_CARD_BONUS.smartDescription": "你打出的下一张牌获得[blue]{Amount}[/blue]点[gold]伤害加成[/gold]。",
   "JUNNA_U_CARD_286_POWER.description": "每回合第一次造成攻击伤害后，获得等量的临时[gold]力量[/gold]。",
   "JUNNA_U_CARD_286_POWER.smartDescription": "每回合第一次造成攻击伤害后，获得等量的临时[gold]力量[/gold]。",
-  "JUNNA_U_CARD_287_POWER.description": "攻击造成的伤害翻倍。回合开始时，所有[gold]飞矢[/gold]延迟1回合。",
-  "JUNNA_U_CARD_287_POWER.smartDescription": "攻击造成的伤害翻倍。回合开始时，所有[gold]飞矢[/gold]延迟1回合。",
+  "JUNNA_U_CARD_287_POWER.description": "攻击造成双倍伤害。所有[gold]飞矢[/gold]的回合数加[blue]2[/blue]。",
+  "JUNNA_U_CARD_287_POWER.smartDescription": "攻击造成双倍伤害。所有[gold]飞矢[/gold]的回合数加[blue]{Amount}[/blue]。",
   "JUNNA_POSITION_STRENGTH_POWER.title": "Position0",
   "JUNNA_POSITION_STRENGTH_POWER.description": "在本回合获得临时[gold]力量[/gold]。",
   "JUNNA_POSITION_STRENGTH_POWER.smartDescription": "回合结束时失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"

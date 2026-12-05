@@ -29,18 +29,17 @@ public sealed partial class JunnaPowerU_CARD_287
 {
     protected override string IconId => "NEXT_CARD_BONUS";
 
-    protected override Task TurnStarted(Grant grant, PlayerChoiceContext context)
-    {
-        ArrowCombat.DelayAll(Owner.Player!, 1);
-        return Task.CompletedTask;
-    }
+    protected override int AmountPerGrant(Grant grant) => grant.V("Delay");
+
+    protected override void Installed(CatalogCard card)
+        => ArrowCombat.DelayAll(card.Owner, card.Value("Delay"));
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource
 #if STS2_MAIN || STS2_BETA
         , CardPlay? cardPlay
 #endif
-        ) => dealer == Owner && props.IsPoweredAttack() ? (decimal)Math.Pow(2, Amount) : 1m;
+        ) => dealer == Owner && props.IsPoweredAttack() ? (decimal)Math.Pow(2, _grants.Count) : 1m;
 }
 
 [CustomID("JUNNA_POSITION_STRENGTH_POWER")]

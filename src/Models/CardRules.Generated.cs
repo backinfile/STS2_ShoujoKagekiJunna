@@ -705,10 +705,6 @@ internal static partial class CardRules
         },
         ["U_CARD_179"] = new()
         {
-            Fields = new Dictionary<string, string>
-            {
-                ["Upgrades"] = "N1",
-            },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
         },
@@ -915,6 +911,10 @@ internal static partial class CardRules
         },
         ["U_CARD_287"] = new()
         {
+            Fields = new Dictionary<string, string>
+            {
+                ["Delay"] = "N0",
+            },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
             PowerDescription = PowerDescriptionKind.Native,

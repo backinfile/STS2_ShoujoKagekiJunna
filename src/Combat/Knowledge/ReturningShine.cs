@@ -44,6 +44,7 @@ internal static class ReturningShine
                     {
                         pending.Remove(entry.LifecycleId);
                         Pending.Set(player, string.Join('|', pending));
+                        Shine.TryRemoveDepletedCard(player, entry);
                     }
                     else if (player.RunState.ContainsCard(card)) player.RunState.RemoveCard(card);
                 }

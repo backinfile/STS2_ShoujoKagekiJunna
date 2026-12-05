@@ -78,20 +78,15 @@ internal sealed partial class AuditScenario
                     Shine.SetState(permanent, 1, 6);
                     Shine.SetState(source, 1, 6);
                     await Play(source);
-                    if (upgraded)
-                        Check("升级版耗尽后随机升级不同的永久知识牌", knowledge.Count(card => card.IsUpgraded), 2);
-                    else
-                    {
-                        Check("基础版耗尽时等待战后选择", knowledge.Count(card => card.IsUpgraded), 0);
-                        var room = MegaCrit.Sts2.Core.Runs.RunManager.Instance.DebugOnlyGetState()!.CurrentRoom as CombatRoom;
-                        var reward = room!.ExtraRewards[player].OfType<KnowledgeUpgradeReward>().Last();
-                        Check("战后可选知识升级奖励支持保存", MegaCrit.Sts2.Core.Rewards.Reward.FromSerializable(reward.ToSerializable(), player)
-                            is KnowledgeUpgradeReward, true);
-                        selection.Preferred = first;
-                        Check("选择知识牌后领取奖励", await reward.SelectUnsynchronized(), true);
-                        Check("只升级选中的知识牌", first.IsUpgraded && !second.IsUpgraded, true);
-                        selection.Preferred = null;
-                    }
+                    Check("耗尽时等待战后选择", knowledge.Count(card => card.IsUpgraded), 0);
+                    var room = player.RunState.CurrentRoom as CombatRoom;
+                    var reward = room!.ExtraRewards[player].OfType<KnowledgeUpgradeReward>().Last();
+                    Check("战后可选知识升级奖励支持保存", MegaCrit.Sts2.Core.Rewards.Reward.FromSerializable(reward.ToSerializable(), player)
+                        is KnowledgeUpgradeReward, true);
+                    selection.Preferred = first;
+                    Check("选择知识牌后领取奖励", await reward.SelectUnsynchronized(), true);
+                    Check("只升级选中的知识牌", first.IsUpgraded && !second.IsUpgraded, true);
+                    selection.Preferred = null;
                     Check("普通牌保留原版本", plain.IsUpgraded, false);
                 }
                 finally { await CardPileCmd.RemoveFromDeck(cards.Where(player.Deck.Cards.Contains).ToArray(), showPreview: false); }
@@ -125,7 +120,14 @@ internal sealed partial class AuditScenario
                 var arrow = await Add("JB03");
                 await Play(arrow);
                 int remaining = ArrowCombat.Find(arrow)!.Remaining;
+                int delay = upgraded ? 1 : 2;
                 await Play(source);
+                Check("装上能力时立即延长在途飞矢", ArrowCombat.Find(arrow)?.Remaining, remaining + delay);
+                var power = player.Creature.GetPower<JunnaPowerU_CARD_287>();
+                Check("能力提示显示实时延长回合数", power?.DisplayAmount, delay);
+                var fresh = await Add("JB03");
+                await Play(fresh);
+                Check("随后打出的飞矢初始回合数加值", ArrowCombat.Find(fresh)?.Remaining, HandArrow.Turns(fresh) + delay);
                 var enemy = _enemies[0];
                 int hp = enemy.CurrentHp;
                 await Play(await Add("JB01"));
@@ -134,42 +136,16 @@ internal sealed partial class AuditScenario
                 await TestGameApi.Damage(_context, enemy, 3, ValueProp.Unpowered, player.Creature);
                 Check("固定伤害保持原值", hp - enemy.CurrentHp, 3);
                 player.PlayerCombatState!.IncrementTurnNumber();
-                var power = player.Creature.GetPower<JunnaPowerU_CARD_287>();
-                Check("取得常驻伤害翻倍能力", power != null, true);
                 if (power != null) await power.AfterPlayerTurnStart(_context, player);
-                Check("回合开始延迟在途飞矢", ArrowCombat.Find(arrow)?.Remaining, remaining + 1);
+                Check("回合开始不会再增加飞矢回合数", ArrowCombat.Find(arrow)?.Remaining, remaining + delay);
                 var hooks = ModelDb.GetById<JunnaCombatHooks>(ModelDb.GetId<JunnaCombatHooks>());
                 await hooks.AfterPlayerTurnStartLate(_context, player);
-                Check("自然推进在延迟后处理", ArrowCombat.Find(arrow)?.Remaining, remaining);
+                Check("飞矢继续按正常规则推进", ArrowCombat.Find(arrow)?.Remaining, remaining + delay - 1);
                 break;
             }
             case "U_CARD_288":
-            {
-                using var single = KnowledgeCombat.SingleCard();
-                var before = player.Deck.Cards.ToHashSet();
-                var permanent = player.RunState.CreateCard(CardCatalog.Model(Id), player);
-                if (upgraded) { permanent.UpgradeInternal(); permanent.FinalizeUpgradeInternal(); }
-                await CardPileCmd.Add(permanent, PileType.Deck, skipVisuals: true);
-                try
-                {
-                    source.DeckVersion = permanent;
-                    Shine.SetState(source, 1, 1);
-                    await Play(source);
-                    Check("闪耀耗尽后永久牌暂时离开牌组", player.Deck.Cards.Contains(permanent), false);
-                    var transient = await Add("JB01");
-                    Check("战斗中加入手牌不触发回归", transient.Pile?.Type == PileType.Hand &&
-                        player.Deck.Cards.All(card => before.Contains(card)), true);
-                    foreach (var model in new[] { ModelDb.Card<StrikeIronclad>(), CardCatalog.Model("JB02") })
-                        await CardPileCmd.Add(player.RunState.CreateCard(model, player), PileType.Deck, skipVisuals: true);
-                    var returned = player.Deck.Cards.Where(card => !before.Contains(card) &&
-                        CardCatalog.DesignId(card) == Id).ToArray();
-                    Check("下次永久获得卡牌时回归且仅回归一次", returned.Length, 1);
-                    Check("回归保留升级并恢复闪耀1", returned.SingleOrDefault() is { } restored &&
-                        restored.IsUpgraded == upgraded && Shine.GetState(restored) is { Remaining: 1, Maximum: 1 }, true);
-                }
-                finally { await CardPileCmd.RemoveFromDeck(player.Deck.Cards.Where(c => !before.Contains(c)).ToArray(), showPreview: false); }
+                await CheckReturningShine();
                 break;
-            }
             case "U_CARD_181":
             {
                 await Play(source);

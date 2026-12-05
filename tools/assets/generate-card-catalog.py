@@ -436,7 +436,7 @@ def main():
             'JK260': '每回合第一次打出[gold]知识[/gold]牌后，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。',
             'JK27': '打出[gold]知识[/gold]牌时，抽取其所有关联牌。',
             'U_CARD_286': '每回合第一次造成攻击伤害后，获得等量的临时[gold]力量[/gold]。',
-            'U_CARD_287': '攻击造成的伤害翻倍。回合开始时，所有[gold]飞矢[/gold]延迟1回合。',
+            'U_CARD_287': '攻击造成双倍伤害。所有[gold]飞矢[/gold]的回合数加[blue]{Amount}[/blue]。',
             'JK37C': '打出耗能为[blue]0[/blue]的牌后，在当回合获得[blue]{Amount}[/blue]点[gold]力量[/gold]和[gold]敏捷[/gold]。',
             'U_CARD_008': f'战斗结束时，向[gold]牌组[/gold]中添加[blue]{{Amount}}[/blue]张[gold]{friend_title}[/gold]{friend_sentence_end}',
             'U_CARD_016': '打出[gold]{Category}[/gold]牌后，抽[blue]{Amount}[/blue]张牌。',

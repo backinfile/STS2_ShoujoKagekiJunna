@@ -1,14 +1,11 @@
 using BaseLib.Utils;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.CardSelection;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using ShoujoKageki.Core.V1;
 using ShoujoKagekiJunna.Models;
 
@@ -25,7 +22,6 @@ public static partial class KnowledgeProgress
     private static readonly SavedSpireField<Player, int> OpeningInsights = new(() => 0, "JunnaOpeningInsights");
     private static readonly HashSet<Player> Opened = [];
     private static readonly Dictionary<Player, int> StoryRewards = [];
-    private static readonly List<(Player Player, int Count)> VictoryKnowledgeUpgrades = [];
     public static void Initialize()
     {
         _ = LegacyDepletedPartners;
@@ -49,35 +45,8 @@ public static partial class KnowledgeProgress
             await creation.RemoveDefend();
     }
     public static void RegisterStory(Player player) => StoryRewards[player] = checked(StoryRewards.GetValueOrDefault(player) + 1);
-    internal static async Task UpgradeRandomKnowledge(Player player, int count)
-    {
-        // The native upgrade command skips effects while the combat is ending.
-        if (CombatManager.Instance.IsEnding)
-        {
-            VictoryKnowledgeUpgrades.Add((player, count));
-            return;
-        }
-
-        var candidates = player.Deck.Cards.Where(card => card.IsUpgradable && CardCatalog.IsKnowledge(card)).ToList();
-        var rng = player.RunState.Rng.CombatCardSelection;
-        var selected = new List<CardModel>();
-        for (int i = 0; i < count && candidates.Count > 0; i++)
-        {
-            var card = rng.NextItem(candidates)!;
-            selected.Add(card);
-            candidates.Remove(card);
-        }
-        if (selected.Count > 0)
-            await CardUpgrades.Upgrade(selected, CardPreviewStyle.HorizontalLayout);
-    }
-
     public static async Task WonCombat()
     {
-        var upgrades = VictoryKnowledgeUpgrades.ToArray();
-        VictoryKnowledgeUpgrades.Clear();
-        foreach (var (player, count) in upgrades)
-            await UpgradeRandomKnowledge(player, count);
-
         var stories = StoryRewards.ToArray();
         StoryRewards.Clear();
         foreach (var (player, count) in stories)
@@ -99,7 +68,6 @@ public static partial class KnowledgeProgress
     {
         Opened.Clear();
         StoryRewards.Clear();
-        VictoryKnowledgeUpgrades.Clear();
     }
     public static async Task OpenCombat(Player player, PlayerChoiceContext context)
     {

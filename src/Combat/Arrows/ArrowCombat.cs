@@ -118,6 +118,7 @@ public static partial class ArrowCombat
             round = replay.DeployedRound;
             lockedEnemy = replay.LockedEnemy;
         }
+        else turns += AddedTurns(card);
         return new(card, play, turns, round, resolve)
             { ExhaustAfterResolve = exhaust, Payload = payload, LockedEnemy = lockedEnemy };
     }
@@ -173,6 +174,11 @@ public static partial class ArrowCombat
             await Accelerate(context, arrow, 1);
         }
     }
+
+    internal static int AddedTurns(CardModel card)
+        => card.IsMutable && card.Owner?.PlayerCombatState != null
+            ? card.Owner.Creature.GetPower<JunnaPowerU_CARD_287>()?.Amount ?? 0
+            : 0;
 
     internal static void DelayAll(Player player, int turns)
     {
@@ -286,7 +292,8 @@ public static partial class ArrowCombat
             if (Find(arrow.Card) != null) return;
             if (arrow.Card.Pile?.Type == ArrowPile.PileId && !arrow.ExhaustsWhenResolved && HandArrow.Loops(arrow.Card))
             {
-                Register(arrow.Renew(HandArrow.ConversionTurns(arrow.Card), arrow.Card.Owner.PlayerCombatState!.TurnNumber));
+                int renewalTurns = HandArrow.ConversionTurns(arrow.Card) + AddedTurns(arrow.Card);
+                Register(arrow.Renew(renewalTurns, arrow.Card.Owner.PlayerCombatState!.TurnNumber));
                 return;
             }
             if (await HandArrow.Finish(context, arrow.Card, arrow.ExhaustsWhenResolved)) return;
