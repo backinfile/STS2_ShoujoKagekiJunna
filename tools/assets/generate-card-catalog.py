@@ -32,6 +32,7 @@ CARD_EXPORT_RULES = {
     'JA108': {'descriptionSuffix': '{InCombat:\n（共{ArrowCount}张）|}'},
     'U_CARD_030': {'damageCapable': False, 'descriptionSuffix': '{InCombat:\n（共{MeteorCount}张）|}'},
     'U_CARD_013': {'unprintedValues': [('N1', 1, 1)]},
+    'U_CARD_017': {'descriptionSuffix': '{InCombat:\n（抽{CategoryDrawCount}张牌）|}'},
     'U_CARD_184': {'energyDiscount': True},
     'U_CARD_186': {'damageCapable': False},
     'U_CARD_187': {'damageCapable': False},

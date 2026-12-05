@@ -467,6 +467,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             int damage = upgraded ? 10 : 7;
             string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
             Check("卡面显示当前单次伤害", rendered.Contains($"造成{damage}点伤害"), true);
+            Check("牌库隐藏手牌抽牌备注",
+                CardCatalog.Model(Id).GetDescriptionForPile(PileType.None).Contains("（抽"), false);
         }
         if (Id == "JK314")
         {
@@ -1040,7 +1042,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             selection.Choice = "JUNNA_NOTES_ENERGY";
             int before = player.PlayerCombatState!.Energy;
             await Play(await Add(Id, upgrade: upgraded));
-            Check("手札选择能量分支", player.PlayerCombatState.Energy - before, upgraded ? 2 : 1);
+            Check("手札选择能量分支", player.PlayerCombatState.Energy - before, upgraded ? 3 : 2);
             selection.Choice = null;
         }
         if (Id == "JS33")

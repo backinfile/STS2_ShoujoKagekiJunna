@@ -29,9 +29,13 @@ internal sealed partial class AuditScenario
             for (int i = 0; i < 3; i++) await Add("JB02", PileType.Draw);
             AuditObserver.Drawn.Clear();
             int before = _enemies[0].CurrentHp;
-            await Play(await Add("U_CARD_017", upgrade: upgraded));
+            int count = System.Numerics.BitOperations.PopCount((uint)mask);
+            var source = await Add("U_CARD_017", upgrade: upgraded);
+            Check("类别组合的牌面备注 " + mask,
+                source.GetDescriptionForPile(PileType.Hand).Contains($"（抽{count}张牌）"), true);
+            await Play(source);
             Check("类别组合伤害 " + mask, before - _enemies[0].CurrentHp, upgraded ? 10 : 7);
-            Check("类别组合抽牌 " + mask, AuditObserver.Drawn.Count, System.Numerics.BitOperations.PopCount((uint)mask));
+            Check("类别组合抽牌 " + mask, AuditObserver.Drawn.Count, count);
         }
     }
 
