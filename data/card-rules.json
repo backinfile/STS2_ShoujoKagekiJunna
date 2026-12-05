@@ -802,10 +802,7 @@
       "upgradedTips": [
         "Knowledge",
         "Arrow"
-      ],
-      "fields": {
-        "CategoryDamage": "N1"
-      }
+      ]
     },
     "JK400B": {
       "tips": [
@@ -1150,6 +1147,27 @@
       "upgradedTips": [
         "Arrow"
       ]
-    }
+    },
+    "U_CARD_286": {
+      "power": {
+        "description": "Native",
+        "amount": "Native",
+        "single": false
+      }
+    },
+    "U_CARD_287": {
+      "tips": [
+        "Arrow"
+      ],
+      "upgradedTips": [
+        "Arrow"
+      ],
+      "power": {
+        "description": "Native",
+        "amount": "Native",
+        "single": false
+      }
+    },
+    "U_CARD_288": {}
   }
 }

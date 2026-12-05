@@ -396,7 +396,7 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
             await saveImage('/screenshot', path.join(directory, 'growth.png'));
             await action('unhover_card');
         }
-        const selectionCount = card.id === 'JK84' ? upgraded ? 5 : 3 : card.id === 'JK206B' && upgraded ? 2 : 1;
+        const selectionCount = card.id === 'JK84' ? 2 : card.id === 'JK206B' && upgraded ? 2 : 1;
         await playModel(card.id === 'U_CARD_012' ? 'JUNNA_JA38' : card.modelId, card.id, true, { selectionCount });
         if (['JG03', 'JG27', 'JG36', 'JK200B', 'JK131', 'JT02', 'JH19'].includes(card.id)) await playModel('JUNNA_STRIKE', card.id, false);
         if (['JA17', 'JH24', 'U_CARD_013'].includes(card.id)) await endTurn(card.id);
@@ -405,6 +405,7 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
         }
         if (['U_CARD_033', 'U_CARD_047'].includes(card.id)) await playModel('JUNNA_STRIKE', card.id);
         if (card.id === 'JK11') await playModel('JUNNA_JK11B', card.id, false);
+        if (card.id === 'JK27') await playModel('JUNNA_JK11B', card.id, false);
         if (card.id === 'JK11B') await playModel('JUNNA_JK11', card.id, false);
         if (['U_CARD_008', 'JK127', 'JS19'].includes(card.id)) {
             await playModel('JUNNA_JK275', card.id);

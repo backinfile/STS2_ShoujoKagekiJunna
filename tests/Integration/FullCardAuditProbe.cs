@@ -135,6 +135,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
     private bool _recording;
     private string Id => definition.Id;
     private string Text => upgraded ? definition.UpgradedText : definition.Text;
+    private bool IsQuest => definition.CardType == CardType.Quest;
     private bool Empty => variant == "empty";
     private bool Enhanced => variant == "combo";
     private sealed class Selector(CardModel? preferred = null) : ICardSelector
@@ -192,7 +193,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
     {
         using var single = KnowledgeCombat.SingleCard();
         var card = CardCatalog.Create(id, player);
-        if (upgrade) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
+        if (upgrade && card.IsUpgradable) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
         await CardPileCmd.Add(card, pile, pile == PileType.Draw ? CardPilePosition.Bottom : CardPilePosition.Top, skipVisuals: !_recording);
         if (_recording && pile == PileType.Hand && id != Id) card.AddKeyword(CardKeyword.Retain);
         return card;
@@ -323,7 +324,11 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Add("JK11B");
             await Add("JK11");
         }
-        if (recording && Id == "JK27") await Add("JK11B", PileType.Draw);
+        if (recording && Id == "JK27")
+        {
+            await Add("JK11B");
+            await Add("JK11", PileType.Draw);
+        }
         if (recording && Id == "U_CARD_208") await Add("JB03");
         if (recording && Id == "U_CARD_207")
         {
@@ -433,13 +438,13 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
     }
     internal async Task CheckDisplayAndRejections()
     {
-        Check("名称", _source.Title, definition.Name + (upgraded ? Id == "JK82" ? "+1" : "+" : ""));
+        Check("名称", _source.Title, definition.Name + (upgraded && !IsQuest ? Id == "JK82" ? "+1" : "+" : ""));
         Check("类型", _source.Type, definition.CardType);
         Check("稀有度", _source.Rarity, definition.CardRarity);
         Check("费用", _source.EnergyCost.GetWithModifiers(CostModifiers.None), upgraded ? definition.UpgradedCost : definition.Cost);
         Check("X费用", _source.EnergyCost.CostsX, definition.CostsX);
         Check("知识关键词", CardCatalog.IsKnowledge(_source), definition.Knowledge);
-        if (Id is "U_CARD_017" or "JK314")
+        if (Id == "JK314")
             _source.UpdateDynamicVarPreview(CardPreviewMode.Normal, _enemies[0], _source.DynamicVars);
         string description = _source.GetDescriptionForPile(PileType.Hand);
         if (Id == "U_CARD_210")
@@ -459,7 +464,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         }
         if (Id == "U_CARD_017")
         {
-            int damage = (upgraded ? 10 : 8) + _categoryCount * (upgraded ? 6 : 4);
+            int damage = upgraded ? 10 : 7;
             string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
             Check("卡面显示当前单次伤害", rendered.Contains($"造成{damage}点伤害"), true);
         }
@@ -479,21 +484,21 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "JA108")
         {
             int count = player.PlayerCombatState!.DrawPile.Cards.Count(CardCatalog.IsArrow);
-            Check("战斗内动态飞矢张数", description.Contains($"（打出{count}张）"), true);
-            Check("战斗外隐藏动态备注", CardCatalog.Model(Id).GetDescriptionForPile(PileType.Deck).Contains("（打出"), false);
+            Check("战斗内动态飞矢张数", description.Contains($"（共{count}张）"), true);
+            Check("战斗外隐藏动态备注", CardCatalog.Model(Id).GetDescriptionForPile(PileType.Deck).Contains("（共"), false);
             if (Enhanced)
             {
                 var added = await Add("JB03", PileType.Draw);
-                Check("飞矢入堆后更新备注", _source.GetDescriptionForPile(PileType.Hand).Contains($"（打出{count + 1}张）"), true);
+                Check("飞矢入堆后更新备注", _source.GetDescriptionForPile(PileType.Hand).Contains($"（共{count + 1}张）"), true);
                 await CardPileCmd.Add(added, PileType.Discard, skipVisuals: true);
-                Check("飞矢离开抽牌堆更新备注", _source.GetDescriptionForPile(PileType.Hand).Contains($"（打出{count}张）"), true);
+                Check("飞矢离开抽牌堆更新备注", _source.GetDescriptionForPile(PileType.Hand).Contains($"（共{count}张）"), true);
             }
         }
         foreach (var value in definition.Values)
         {
             if (!_source.DynamicVars.ContainsKey(value.Name)) continue;
             Check("动态数值 " + value.Name, _source.DynamicVars[value.Name].BaseValue,
-                Id == "JA81B" && value.Name == "Damage" ? 13m : (decimal)(upgraded ? value.Upgraded : value.Base));
+                Id == "JA81B" && value.Name == "Damage" ? 13m : (decimal)(_source.IsUpgraded ? value.Upgraded : value.Base));
         }
         if (!definition.CostsX && CardActions.Cost(_source) > 0)
         {
@@ -502,6 +507,12 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             Check("拒绝后保留手牌", _source.Pile?.Type, PileType.Hand);
             Check("拒绝后没有伤害", _enemies[0].CurrentHp, _beforeHp[0]);
             player.PlayerCombatState.Energy = _beforeEnergy;
+        }
+        if (IsQuest)
+        {
+            Check("任务具有不可打出且不可升级", _source.Keywords.Contains(CardKeyword.Unplayable) &&
+                !_source.IsUpgradable && _source.MaxUpgradeLevel == 0, true);
+            return;
         }
         _source.AddKeyword(CardKeyword.Unplayable);
         Check("不可打出拒绝结算", await Play(_source), false);
@@ -513,6 +524,13 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         using var selector = TestGameApi.UseSelector(new Selector(_selected));
         AuditObserver.Drawn.Clear();
         AuditObserver.StarburstEnergyAtDamage = null;
+        if (IsQuest || Id == "U_CARD_225")
+        {
+            Check(IsQuest ? "任务不能打出" : "无队友时拒绝选择敌人", await Play(_source), false);
+            Check("拒绝打出后费用及牌区不变", player.PlayerCombatState!.Energy == _beforeEnergy &&
+                _source.Pile?.Type == PileType.Hand, true);
+            return;
+        }
         Check("支付并打出", await Play(_source), true);
         if (ArrowCombat.Find(_source) is { } arrow)
         {
@@ -535,14 +553,20 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
     }
     internal void CheckResult()
     {
+        if (IsQuest || Id == "U_CARD_225")
+        {
+            Check("拒绝打出保留原牌组及敌人生命", player.Deck.Cards.Count == _beforeDeck &&
+                _enemies.Select(enemy => enemy.CurrentHp).SequenceEqual(_beforeHp), true);
+            return;
+        }
         var match = Regex.Match(Text, @"(?:造成|敌人造成)(\d+)点伤害(?:([0-9]+)次)?");
         int damage = match.Success ? int.Parse(match.Groups[1].Value) : 0;
         int hits = match.Groups[2].Success ? int.Parse(match.Groups[2].Value) : 1;
         if (Id == "JK314") hits += _beforeDepletedDesires;
-        if (Id == "U_CARD_017") damage += _categoryCount * (upgraded ? 6 : 4);
         if (Id == "JA81B") damage = 13;
         if (Id == "JK37") damage = upgraded ? 60 : 50;
         if (Id == "JK48") damage += player.Deck.Cards.Count(CardCatalog.IsKnowledge);
+        if (Id == "U_CARD_228") damage = _beforeDeck + (upgraded ? 10 : 0);
         if (Id == "JK206") damage = _beforeDeck + (upgraded ? 8 : 0);
         if (Id is "JA82" or "U_CARD_030" or "U_CARD_186" or "U_CARD_187") damage = 0;
         if (!Empty && Id == "U_CARD_051") damage *= 2;
@@ -573,8 +597,10 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             Check("力量层数", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 10 : 8);
         else if (definition.Type == "能力")
             CheckInstalledPower("能力安装");
-        else if (Id == "U_CARD_214")
+        else if (Id is "U_CARD_214" or "U_CARD_288")
             Check("闪耀1结算后离开战斗", _source.Pile == null, true);
+        else if (Id == "U_CARD_227")
+            Check("协防后重新布置原版飞矢", ArrowCombat.Find(_source) is { Remaining: 1 }, true);
         else if (Id == "U_CARD_241B")
         {
             var replacement = CardActions.Named(player, "U_CARD_241").SingleOrDefault();
@@ -650,7 +676,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "JK84")
         {
             var arrows = ArrowCombat.Deployed.ToArray();
-            Check("相信我们布置数量上限", arrows.Length, Math.Min(upgraded ? 5 : 3, _choiceCandidates.Length));
+            Check("相信我们布置数量上限", arrows.Length, Math.Min(2, _choiceCandidates.Length));
             Check("相信我们保留材料原件及完整倒计时",
                 arrows.All(arrow => _choiceCandidates.Contains(arrow.Card) && arrow.Remaining == 3), true);
             Check("相信我们未选择材料仍在手牌", _choiceCandidates
@@ -712,6 +738,9 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         {
             if (_arrow != null) Check("原飞矢加速", ArrowCombat.Find(_arrow)?.Remaining, 2);
         }
+        if (Id == "U_CARD_017")
+            Check("每个在手类别抽一张牌", AuditObserver.Drawn.Count,
+                Math.Min(_categoryCount, CardPile.MaxCardsInHand - _beforeHand + 1));
         if (Id == "U_CARD_009") Check("三类别最大配对数量", player.PlayerCombatState!.Hand.Cards.Count - (_beforeHand - 1), Empty ? 0 : Math.Min(3, CardPile.MaxCardsInHand - _beforeHand + 1));
         if (definition.Type != "能力")
         {
@@ -795,8 +824,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Play(source);
             selection.Limit = int.MaxValue;
             Check("相信我们可以零张确认", ArrowCombat.Deployed.Count, 0);
-            Check("零张确认不移动材料并消耗来源", material.Pile?.Type == PileType.Hand &&
-                source.Pile?.Type == PileType.Exhaust, true);
+            Check("零张确认不移动材料且来源按版本进入对应牌堆", material.Pile?.Type == PileType.Hand &&
+                source.Pile?.Type == (upgraded ? PileType.Discard : PileType.Exhaust), true);
         }
         if (Id == "U_CARD_005" && Enhanced)
         {
@@ -812,7 +841,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     arrow.Card is CatalogCard card && card.IsUpgraded == upgraded && card.Value("Damage") == modifiedDamage) == 2, true);
             Check("复制自身完成后消耗", child.Pile?.Type, PileType.Exhaust);
         }
-        if (definition.Type == "能力" && Id is not ("U_CARD_047" or "U_CARD_188" or "U_CARD_230"))
+        if (definition.Type == "能力" && Id is not ("U_CARD_047" or "U_CARD_188" or "U_CARD_226" or "U_CARD_229" or "U_CARD_230"))
         {
             var power = player.Creature.Powers.OfType<CatalogPower>().First(p => p.DesignId == Id);
             if (Id is "JK32" or "JA35" or "JA144" or "JH59" or "U_CARD_010")
@@ -976,8 +1005,10 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                 var partner = await Add("JK11", PileType.Draw);
                 var unrelated = await Add("JB02", PileType.Draw);
                 await CardPileCmd.Draw(_context, player);
-                Check("关联阅读抽取直接关联", partner.Pile?.Type, PileType.Hand);
+                Check("只抽到知识牌时不触发关联阅读", partner.Pile?.Type, PileType.Draw);
                 Check("关联阅读保留原实例", drawn.Pile?.Type, PileType.Hand);
+                await Play(drawn);
+                Check("打出知识牌时抽取直接关联", partner.Pile?.Type, PileType.Hand);
                 Check("关联阅读隔离无关牌", unrelated.Pile?.Type, PileType.Draw);
             }
             if (Id == "JZ05")
@@ -1034,7 +1065,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             Check("知识组牌名有效", companions.All(member => CardCatalog.Get(member.Id).Id == member.Id), true);
             await CheckKnowledgeCombination();
         }
-        if (Enhanced && Regex.Match(definition.Text, @"闪耀(\d+)") is { Success: true } shine)
+        if (Enhanced && Id != "U_CARD_288" && Regex.Match(definition.Text, @"闪耀(\d+)") is { Success: true } shine)
             await CheckLastShine(int.Parse(shine.Groups[1].Value));
         if (Enhanced && Id == "JA82")
         {
@@ -1058,13 +1089,13 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Play(learning);
             Check("连续升级后的能量", player.PlayerCombatState.Energy - before, 4);
         }
-        if (Enhanced)
+        if (Enhanced && !IsQuest && Id != "U_CARD_225")
         {
             await CheckAdaptedCard();
             if (definition.Type == "飞矢") await CheckArrowCombination();
             if (Id == "JK314") await CheckDesirePile();
         }
-        if (variant == "normal") await CheckCurrentPoolEffects();
+        if (variant == "normal") await CheckCurrentPoolEffects(selection);
     }
 
     private async Task ClearCards()
@@ -1094,7 +1125,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         Check("改编后延迟伤害", _enemies.Sum(enemy => enemy.CurrentHp), hp);
         Check("改编后延迟格挡", player.Creature.Block, 0);
         await Finish(card);
-        Check("改编完成后只有循环牌重新布置", ArrowCombat.Find(card) != null, Id is "JA67" or "U_CARD_031");
+        Check("改编完成后只有循环牌重新布置", ArrowCombat.Find(card) != null, Id is "JA67" or "U_CARD_031" or "U_CARD_227");
         if (Id == "U_CARD_047")
             Check("改编完成后获得两人的心跳力量", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 10 : 8);
         else if (definition.Type == "能力")
@@ -1109,6 +1140,14 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         {
             Check($"{label}时显示流星加速回合数", player.Creature.GetPower<JunnaPowerU_CARD_188>()?.DisplayAmount, 1);
             Check($"{label}时显示流星增伤百分比", player.Creature.GetPower<JunnaMeteorDamagePower>()?.DisplayAmount, upgraded ? 50 : 25);
+            return;
+        }
+
+        if (Id is "U_CARD_226" or "U_CARD_229")
+        {
+            int? amount = Id == "U_CARD_226" ? player.Creature.GetPower<JunnaPreciousMemoriesPower>()?.Amount
+                : player.Creature.GetPower<JunnaShareTogetherPower>()?.Amount;
+            Check(label, amount, 1);
             return;
         }
 

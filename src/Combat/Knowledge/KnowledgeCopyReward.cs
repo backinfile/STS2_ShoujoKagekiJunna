@@ -15,6 +15,7 @@ namespace ShoujoKagekiJunna.Combat;
 public static class JunnaRewardTypes
 {
     [CustomEnum] public static RewardType KnowledgeCopy;
+    [CustomEnum] public static RewardType KnowledgeUpgrade;
 }
 
 public sealed class KnowledgeCopyReward(Player player, int maximum) : Reward(player)

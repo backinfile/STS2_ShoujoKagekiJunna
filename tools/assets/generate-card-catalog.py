@@ -32,7 +32,6 @@ CARD_EXPORT_RULES = {
     'JA108': {'descriptionSuffix': '{InCombat:\n（共{ArrowCount}张）|}'},
     'U_CARD_030': {'damageCapable': False, 'descriptionSuffix': '{InCombat:\n（共{MeteorCount}张）|}'},
     'U_CARD_013': {'unprintedValues': [('N1', 1, 1)]},
-    'U_CARD_017': {'descriptionDamageVar': 'CalculatedDamage'},
     'U_CARD_184': {'energyDiscount': True},
     'U_CARD_186': {'damageCapable': False},
     'U_CARD_187': {'damageCapable': False},
@@ -435,6 +434,9 @@ def main():
             'JA205': '[gold]飞矢[/gold]造成[blue]{Amount}[/blue]%额外伤害。',
             'JK235': '打出[gold]知识[/gold]牌后，对随机敌人造成[blue]{Damage}[/blue]点伤害。',
             'JK260': '每回合第一次打出[gold]知识[/gold]牌后，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。',
+            'JK27': '打出[gold]知识[/gold]牌时，抽取其所有关联牌。',
+            'U_CARD_286': '每回合第一次造成攻击伤害后，获得等量的临时[gold]力量[/gold]。',
+            'U_CARD_287': '攻击造成的伤害翻倍。回合开始时，所有[gold]飞矢[/gold]延迟1回合。',
             'JK37C': '打出耗能为[blue]0[/blue]的牌后，在当回合获得[blue]{Amount}[/blue]点[gold]力量[/gold]和[gold]敏捷[/gold]。',
             'U_CARD_008': f'战斗结束时，向[gold]牌组[/gold]中添加[blue]{{Amount}}[/blue]张[gold]{friend_title}[/gold]{friend_sentence_end}',
             'U_CARD_016': '打出[gold]{Category}[/gold]牌后，抽[blue]{Amount}[/blue]张牌。',
@@ -450,6 +452,10 @@ def main():
                 powers[f'JUNNA_{cid}_POWER.description'] = '打出[gold]知识[/gold]牌后，抽[blue]1[/blue]张牌。\n每次在[gold]知识[/gold]、[gold]飞矢[/gold]、[gold]闪耀[/gold]中轮换。'
             if cid == 'U_CARD_010':
                 powers[f'JUNNA_{cid}_POWER.smartDescription'] = '下回合开始时，从[gold]抽牌堆[/gold]选择[blue]{Amount}[/blue]张[gold]{Category}[/gold]牌放入[gold]手牌[/gold]。\n每回合依次切换为[gold]知识[/gold]牌、[gold]飞矢[/gold]牌、[gold]闪耀[/gold]牌。'
+        if 'U_CARD_286' in ids:
+            powers['JUNNA_POSITION_STRENGTH_POWER.title'] = localization['JUNNA_U_CARD_286.title']
+            powers['JUNNA_POSITION_STRENGTH_POWER.description'] = '在本回合获得临时[gold]力量[/gold]。'
+            powers['JUNNA_POSITION_STRENGTH_POWER.smartDescription'] = '回合结束时失去[blue]{Amount}[/blue]点[gold]力量[/gold]。'
         if 'U_CARD_206' in ids:
             key = 'JUNNA_U_CARD_206_POWER'
             powers[key + '.description'] = next(c['text'] for c in cards if c['id'] == 'U_CARD_206')
@@ -487,7 +493,7 @@ def main():
     if not args.text_only and not args.rules_only:
         (ROOT / 'src/Models/CatalogPowers.Generated.cs').write_text(header + '\n'.join(
             f'[CustomID("JUNNA_{cid}_POWER")]\npublic sealed partial class JunnaPower{cid}() : CatalogPower("{cid}");\n'
-            for cid in sorted(power_ids - {"JK80", "U_CARD_188"})), encoding='utf-8')
+            for cid in sorted(power_ids - {"JK80", "U_CARD_188", "U_CARD_226", "U_CARD_229", "U_CARD_230"})), encoding='utf-8')
     if args.text_only:
         print(f'Updated display text for {len(cards)} cards; runtime values, models and portraits unchanged.')
     elif args.rules_only:

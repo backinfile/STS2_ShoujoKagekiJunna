@@ -174,6 +174,16 @@ public static partial class ArrowCombat
         }
     }
 
+    internal static void DelayAll(Player player, int turns)
+    {
+        var hud = NCombatRoom.Instance?.SceneContainer.GetNodeOrNull<ArrowHud>("JunnaArrows");
+        foreach (var arrow in WaitingFor(player))
+        {
+            arrow.Remaining += turns;
+            hud?.CountdownChanged(arrow);
+        }
+    }
+
     public static Task AccelerateAll(PlayerChoiceContext context, Player player, int turns)
         => ApplyAcceleration(context, player, new(ArrowAccelerationTargets.All, turns));
 

@@ -26,7 +26,11 @@ public static partial class KnowledgeProgress
     private static readonly HashSet<Player> Opened = [];
     private static readonly Dictionary<Player, int> StoryRewards = [];
     private static readonly List<(Player Player, int Count)> VictoryKnowledgeUpgrades = [];
-    public static void Initialize() { _ = LegacyDepletedPartners; }
+    public static void Initialize()
+    {
+        _ = LegacyDepletedPartners;
+        ReturningShine.Initialize();
+    }
     public static async Task Depleted(CatalogCard card, ShineDepletionContext context)
     {
         if (context.PermanentCard == null) return;
@@ -35,7 +39,9 @@ public static partial class KnowledgeProgress
 
     public static async Task Acquired(CardModel card)
     {
-        if (card is not JunnaCard || card.Pile?.Type != PileType.Deck) return;
+        if (card.Pile?.Type != PileType.Deck) return;
+        await ReturningShine.AfterAcquisition(card.Owner);
+        if (card is not JunnaCard) return;
 
         if (Shine.GetState(card) is { Temporary: true } state)
             Shine.SetState(card, state.Remaining, state.Maximum);

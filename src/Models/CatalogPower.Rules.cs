@@ -170,9 +170,9 @@ public sealed partial class JunnaPowerJK260
 
 public sealed partial class JunnaPowerJK27
 {
-    public override Task AfterCardDrawn(PlayerChoiceContext context, CardModel card, bool fromHandDraw)
-        => card.Owner == Owner.Player && CardCatalog.IsKnowledge(card)
-            ? KnowledgeCombat.DrawPartners(context, card) : Task.CompletedTask;
+    protected override Task AfterPlay(PlayerChoiceContext context, CardPlay play)
+        => CardCatalog.IsKnowledge(play.Card)
+            ? KnowledgeCombat.DrawPartners(context, play.Card) : Task.CompletedTask;
 }
 
 public sealed partial class JunnaPowerJK32

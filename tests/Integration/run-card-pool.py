@@ -8,14 +8,18 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, required=True)
-parser.add_argument('--scope', choices=('effects', 'full'), default='effects')
+parser.add_argument('--scope', choices=('effects', 'full', 'legacy-effects'), default='effects')
 parser.add_argument('--id')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
-if args.scope == 'full':
+if args.scope != 'legacy-effects':
     command = ['node', str(root / 'tools/dev/full-card-audit.cjs'), 'check', str(args.port)]
     if args.id:
         command.append(args.id)
+    elif args.scope == 'effects':
+        command.extend(('JA80', 'JA88', 'JA108', 'JK27', 'JK84', 'U_CARD_017', 'U_CARD_179', 'U_CARD_208',
+                        'U_CARD_225', 'U_CARD_226', 'U_CARD_227', 'U_CARD_228', 'U_CARD_229',
+                        'U_CARD_237', 'U_CARD_238', 'U_CARD_239', 'U_CARD_279', 'U_CARD_286', 'U_CARD_287', 'U_CARD_288'))
     raise SystemExit(subprocess.run(command, cwd=root).returncode)
 
 base = f'http://127.0.0.1:{args.port}/api/v1'

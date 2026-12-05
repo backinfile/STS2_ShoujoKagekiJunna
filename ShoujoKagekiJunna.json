@@ -3,7 +3,7 @@
   "name": "星见纯那",
   "author": "Shoujo Kageki Mod",
   "description": "星见纯那角色与卡牌。",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "has_dll": true,
   "has_pck": true,
   "affects_gameplay": true,

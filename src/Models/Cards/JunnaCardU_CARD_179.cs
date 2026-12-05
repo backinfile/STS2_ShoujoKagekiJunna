@@ -13,7 +13,8 @@ public sealed partial class JunnaCardU_CARD_179
         => await Attack(context, CardActions.ResolveTarget(play));
 
     internal override Task OnPermanentShineDepleted(ShineDepletionContext context)
-        => KnowledgeProgress.UpgradeRandomKnowledge(context.Player, Value("Upgrades"));
+        => IsUpgraded ? KnowledgeProgress.UpgradeRandomKnowledge(context.Player, Value("Upgrades"))
+            : KnowledgeUpgradeReward.Register(context);
 
     protected override void OnUpgrade() => ApplyCatalogUpgrade();
 }

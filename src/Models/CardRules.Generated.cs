@@ -613,10 +613,6 @@ internal static partial class CardRules
         },
         ["U_CARD_017"] = new()
         {
-            Fields = new Dictionary<string, string>
-            {
-                ["CategoryDamage"] = "N1",
-            },
             Tips = [CardTip.Knowledge, CardTip.Arrow],
             UpgradedTips = [CardTip.Knowledge, CardTip.Arrow],
         },
@@ -910,6 +906,23 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
+        },
+        ["U_CARD_286"] = new()
+        {
+            PowerDescription = PowerDescriptionKind.Native,
+            PowerAmount = PowerAmountKind.Native,
+            SinglePower = false,
+        },
+        ["U_CARD_287"] = new()
+        {
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+            PowerDescription = PowerDescriptionKind.Native,
+            PowerAmount = PowerAmountKind.Native,
+            SinglePower = false,
+        },
+        ["U_CARD_288"] = new()
+        {
         },
     };
 }
