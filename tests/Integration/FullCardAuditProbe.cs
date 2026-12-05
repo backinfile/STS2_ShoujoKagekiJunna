@@ -476,8 +476,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "U_CARD_278")
         {
             string rendered = Regex.Replace(description, @"\[[^\]]+\]", "");
-            int count = Math.Min(_beforeEnergy + (upgraded ? 1 : 0), _beforeDraw);
-            Check("手牌实时预览可布置张数", rendered.Contains($"抽牌堆{count}张牌"), true);
+            string x = upgraded ? "X+1" : "X";
+            Check("手牌保留X费选牌表达式", rendered.Contains($"抽牌堆{x}张牌"), true);
         }
         Check("本地化完整", !description.Contains("ERROR") && !description.Contains('{') && !description.Contains('}'), true);
         Check("卡图资源", ResourceLoader.Exists(((JunnaCard)_source).CustomPortraitPath), true);
@@ -1040,7 +1040,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             selection.Choice = "JUNNA_NOTES_ENERGY";
             int before = player.PlayerCombatState!.Energy;
             await Play(await Add(Id, upgrade: upgraded));
-            Check("手札选择能量分支", player.PlayerCombatState.Energy - before, upgraded ? 3 : 2);
+            Check("手札选择能量分支", player.PlayerCombatState.Energy - before, upgraded ? 2 : 1);
             selection.Choice = null;
         }
         if (Id == "JS33")

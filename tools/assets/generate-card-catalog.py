@@ -40,7 +40,7 @@ CARD_EXPORT_RULES = {
     'U_CARD_228': {'countedDamageBonus': r'\+(\d+)的伤害', 'damageCapable': True,
                    'descriptionSuffix': '{InCombat:\n（造成{CalculatedDamage:diff()}点伤害）|}'},
     'U_CARD_229': {'descriptionEnergyVar': 'N0'},
-    'U_CARD_278': {'fixedValues': [('ExtraCards', 0, 1), ('Turns', 3, 3)], 'drawPileXSelection': True},
+    'U_CARD_278': {'fixedValues': [('ExtraCards', 0, 1), ('Turns', 3, 3)], 'descriptionTurns': True},
     'JK314': {'descriptionSuffix': '{InCombat:\n（共{CalculatedHits:diff()}段）|}'},
 }
 
@@ -80,8 +80,7 @@ def display_description(card, text, card_names, values, upgraded=False):
         icons = '{energyPrefix:energyIcons(' + str(value if 1 <= value <= 3 else 1) + ')}'
         return icons if 1 <= value <= 3 else match[0].removesuffix('点能量') + icons
 
-    if rule.get('drawPileXSelection'):
-        text = re.sub(r'X(?:\+\d+)?张', '{InCombat:{SelectionCount}|X{IfUpgraded:show:+1|}}张', text)
+    if rule.get('descriptionTurns'):
         text = re.sub(r'\d+回合', '{Turns:diff()}回合', text)
     text = re.sub(r'((?:可)?保留)(\{\w+:diff\(\)\}|\d+)点能量',
                   lambda m: m[1] + m[2] + '{energyPrefix:energyIcons(1)}', text)

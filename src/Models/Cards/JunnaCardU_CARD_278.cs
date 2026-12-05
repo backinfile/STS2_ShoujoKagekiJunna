@@ -2,8 +2,6 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Hooks;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using ShoujoKageki.Core.V1;
 using ShoujoKagekiJunna.Combat;
@@ -12,18 +10,6 @@ namespace ShoujoKagekiJunna.Models;
 
 public sealed partial class JunnaCardU_CARD_278
 {
-    protected override void AddExtraArgsToDescription(LocString description)
-    {
-        base.AddExtraArgsToDescription(description);
-        int count = 0;
-        if (IsMutable && Owner?.PlayerCombatState is { } state && CombatState is { } combat)
-        {
-            int x = Hook.ModifyXValue(combat, this, EnergyCost.GetAmountToSpend());
-            count = SelectionCount(x, state.DrawPile.Cards.Count);
-        }
-        description.Add("SelectionCount", count);
-    }
-
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         var draw = Owner.PlayerCombatState!.DrawPile;
