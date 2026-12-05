@@ -514,6 +514,7 @@ internal sealed partial class AuditScenario
     private async Task CheckCurrentPoolEffects(Selector activeSelector)
     {
         if (Id == "U_CARD_017") await CheckCategoryDraw();
+        if (Id == "JK122B") await CheckReadingLinks();
         if (Id is "U_CARD_225" or "U_CARD_226" or "U_CARD_228" or "U_CARD_229") await CheckTeamCard();
         if (IsQuest) await CheckQuestProgress();
         if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184" or "U_CARD_240" or "U_CARD_243" or "U_CARD_260" or "U_CARD_286" or "U_CARD_287" or "U_CARD_288")

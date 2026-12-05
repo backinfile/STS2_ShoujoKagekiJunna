@@ -355,12 +355,22 @@ def main():
         wrappers.append(declaration + f'[CustomID("{card["modelId"]}")]\npublic sealed partial class {card["className"]}() : {base_type}("{card["id"]}");\n')
     ids = {c['id'] for c in cards}
     source_ids = {card['id'] for card in bundle['data']['cards']}
-    groups = [g for g in bundle['data']['partnerGroups'] if g['mainCardId'] in ids and not g.get('trashedAt') and not g.get('reservedAt')]
-    for group in groups:
-        if not source_ids.issuperset(group['grantedCardIds']):
+    active_groups = [g for g in bundle['data']['partnerGroups']
+                     if g['mainCardId'] in ids and not g.get('trashedAt') and not g.get('reservedAt')]
+    groups = []
+    for group in active_groups:
+        grants = group['grantedCardIds']
+        if not source_ids.issuperset(grants):
             raise ValueError('Unknown knowledge group member: ' + group['id'])
-    # Complete groups must not grant archived or reserved cards.
-    groups = [group for group in groups if ids.issuperset(group['grantedCardIds'])]
+        if ids.issuperset(grants):
+            groups.append(group)
+        elif group['id'].startswith('INITIAL_KNOWLEDGE_LIST_'):
+            # Entries in an initial list are independent; complete groups require every member.
+            available = [member for member in grants if member in ids]
+            if available:
+                counts = group.get('grantedCardCounts', {})
+                groups.append({**group, 'grantedCardIds': available,
+                               'grantedCardCounts': {member: counts.get(member, 1) for member in available}})
     out = {'revision': bundle['revision'], 'cards': definitions, 'groups': groups,
            'startingDeck': bundle['data']['meta']['startingDeck'], 'legacyCards': list(legacy.values()),
            'startingHp': bundle['data']['meta'].get('startingHp', 70),

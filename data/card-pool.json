@@ -1,5 +1,5 @@
 {
-  "revision": 7287,
+  "revision": 7288,
   "cards": [
     {
       "id": "JA15",
@@ -3970,6 +3970,23 @@
         "JK84": 1
       },
       "notes": "按现有原生组初始化完整成员及数量，当前牌的自身份数单独记录，各牌名后续独立编辑。"
+    },
+    {
+      "uid": "knowledge-initial-lists-20261110_JK122B",
+      "id": "INITIAL_KNOWLEDGE_LIST_JK122B",
+      "title": "读书",
+      "mainCardId": "JK122B",
+      "grantedCardIds": [
+        "JK275",
+        "JK274",
+        "JK314"
+      ],
+      "grantedCardCounts": {
+        "JK275": 1,
+        "JK274": 1,
+        "JK314": 1
+      },
+      "notes": "纯那埋头读书，将积累的文字、思辨与舞台经验化为词锋的单体切入、慎言的稳固守御、全部砍碎的横扫，直至成为耀眼的主角。"
     },
     {
       "uid": "knowledge-initial-lists-20261110_JH27B",
