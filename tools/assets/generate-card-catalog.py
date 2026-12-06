@@ -60,6 +60,7 @@ SELECTION_PROMPTS = {
     "JA65": "选择1张飞矢。",
     "JK73B": "选择1张反证。",
     "JK126": "选择2张关联牌。",
+    "JK235": "选择抽牌堆中的{Cards}张牌放入手牌。",
     "JK127": "选择至多1张牌。",
     "U_CARD_278": "选择抽牌堆{Cards}张牌作为{Turns}回合飞矢打出。",
 }
@@ -442,7 +443,6 @@ def main():
             'JA105': '每当你打出一张[gold]飞矢[/gold]，使其加速[blue]{Amount}[/blue]回合，并使其获得[gold]消耗[/gold]。',
             'JA118': '打出[gold]飞矢[/gold]时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。',
             'JA205': '[gold]飞矢[/gold]造成[blue]{Amount}[/blue]%额外伤害。',
-            'JK235': '打出[gold]知识[/gold]牌后，对随机敌人造成[blue]{Damage}[/blue]点伤害。',
             'JK260': '每回合第一次打出[gold]知识[/gold]牌后，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。',
             'JK27': '打出[gold]知识[/gold]牌时，抽取其所有关联牌。',
             'U_CARD_286': '每回合第一次造成攻击伤害后，获得等量的临时[gold]力量[/gold]。',
@@ -469,7 +469,15 @@ def main():
         if 'U_CARD_206' in ids:
             key = 'JUNNA_U_CARD_206_POWER'
             powers[key + '.description'] = next(c['text'] for c in cards if c['id'] == 'U_CARD_206')
-            powers[key + '.smartDescription'] = '每打出[blue]{Threshold}[/blue]张耗能为0的牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）'
+            powers[key + '.smartDescription'] = '每打出[blue]{Threshold}[/blue]张[gold]知识[/gold]牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）'
+        for cid, power_id, text in (
+            ('JK235', 'JUNNA_JK235_POWER', '打出[gold]知识[/gold]牌抽牌时，改为从抽牌堆选择等量卡牌放入手牌。'),
+            ('U_CARD_320', 'JUNNA_ARROW_EXPOSURE_POWER', '[gold]飞矢[/gold]对其造成的伤害增加50%。'),
+        ):
+            if cid in ids:
+                powers[power_id + '.title'] = localization[f'JUNNA_{cid}.title']
+                powers[power_id + '.description'] = text
+                powers[power_id + '.smartDescription'] = text + '\\n剩余[blue]{Amount}[/blue]回合。'
         if 'U_CARD_188' in ids:
             for power_id, suffix, amount, text in (
                 ('JUNNA_U_CARD_188_POWER', '加速', meteor_turns, '打出[gold]流星[/gold]时使其加速[blue]{Amount}[/blue]回合。'),

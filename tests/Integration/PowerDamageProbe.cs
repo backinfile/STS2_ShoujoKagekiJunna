@@ -30,7 +30,7 @@ public sealed class PowerDamageProbe : AbstractConsoleCmd
     }
 
     private static async Task<(CatalogCard Book, CatalogCard Trigger, Creature Target)> Prepare(Player player, string scenario,
-        string cardId = "JK235")
+        string cardId = "JG34")
     {
         var context = new ThrowingPlayerChoiceContext();
         var target = player.Creature.CombatState!.HittableEnemies.Single();
@@ -69,10 +69,10 @@ public sealed class PowerDamageProbe : AbstractConsoleCmd
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         var history = typeof(CardActions).Assembly.GetType("ShoujoKagekiJunna.Combat.AttackEventHistory")!;
         int Attacks() => (int)AccessTools.Method(history, "Count").Invoke(null, [player])!;
-        foreach (string ability in new[] { "JK235", "JG34", "legacy-energy" })
+        foreach (string ability in new[] { "JG34", "legacy-energy" })
         foreach (string scenario in new[] { "none", "strength", "vulnerable", "weak", "investment", "block" })
         {
-            var (book, trigger, target) = await Prepare(player, scenario, ability == "JG34" ? "JG34" : "JK235");
+            var (book, _, target) = await Prepare(player, scenario);
             book.UpdateDynamicVarPreview(CardPreviewMode.Normal, null, book.DynamicVars);
             decimal? preview = ability == "legacy-energy" ? null : book.DynamicVars.Damage.PreviewValue;
             int expectedDamage = (ability == "legacy-energy" ? 2 : 3) + (scenario == "investment" ? 2 : 0);
@@ -82,9 +82,7 @@ public sealed class PowerDamageProbe : AbstractConsoleCmd
             int attacks = Attacks();
             var power = player.Creature.Powers.OfType<CatalogPower>().Single(p => p.DesignId == book.DesignId);
             if (ability == "JG34") await power.AfterPlayerTurnStart(context, player);
-            else if (ability == "legacy-energy")
-                await (Task)AccessTools.Method(typeof(CatalogPower), "EnergyDamage").Invoke(power, [context, 2])!;
-            else await TestGameApi.PaidPlay(context, trigger, player.Creature);
+            else await (Task)AccessTools.Method(typeof(CatalogPower), "EnergyDamage").Invoke(power, [context, 2])!;
             int hpLoss = before - target.CurrentHp;
             int expectedLoss = scenario == "block" ? Math.Max(0, expectedDamage - 2) : expectedDamage;
             int attackEvents = Attacks() - attacks;

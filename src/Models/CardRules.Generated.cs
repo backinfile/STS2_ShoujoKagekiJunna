@@ -372,9 +372,6 @@ internal static partial class CardRules
         {
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.DamageSum,
-            PowerAmount = PowerAmountKind.Damage,
-            SinglePower = false,
         },
         ["JK235B"] = new()
         {
@@ -923,6 +920,15 @@ internal static partial class CardRules
         },
         ["U_CARD_288"] = new()
         {
+        },
+        ["U_CARD_320"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Turns"] = "N1",
+            },
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
         },
     };
 }

@@ -362,7 +362,17 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             CostChanges.SetFixed(await Add("JB01", upgrade: true), 0);
         }
         if (recording && Id == "JZ05") await Add("JB01");
-        if (recording && Id is "JK235" or "JK260") await Add("JK49B");
+        if (recording && Id == "JK260") await Add("JK49B");
+        if (recording && Id == "JK235")
+        {
+            await Add("JA53");
+            foreach (string id in new[] { "JB01", "JB02", "JB03" }) await Add(id, PileType.Draw);
+        }
+        if (recording && Id == "U_CARD_320")
+        {
+            await Add("JB03");
+            await Add("JA71");
+        }
         if (recording && Id == "U_CARD_016")
             foreach (string id in new[] { "JK49B", "JA38", "JF13" }) await Add(id);
         if (recording && Id == "U_CARD_013") await Play(await Add("JB03"));
@@ -875,35 +885,11 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     }
                 }
             }
-            if (Id is "JK235" or "JK260" or "JA118")
+            if (Id is "JK260" or "JA118")
             {
                 var trigger = await Add(Id == "JA118" ? "JA38" : "JK49B");
                 int block = player.Creature.Block;
-                int hp = _enemies.Sum(enemy => enemy.CurrentHp);
                 await Play(trigger);
-                if (Id == "JK235") Check("教科书知识触发", hp - _enemies.Sum(enemy => enemy.CurrentHp),
-                    upgraded ? 4 : 3);
-                if (Id == "JK235" && variant == "normal")
-                {
-                    hp = _enemies.Sum(enemy => enemy.CurrentHp);
-                    await Play(await Add("JK235", upgrade: !upgraded));
-                    Check("叠加时由已有教科书触发", hp - _enemies.Sum(enemy => enemy.CurrentHp), upgraded ? 4 : 3);
-                    Check("教科书叠加伤害层数", power.Amount, 7);
-                    Check("教科书状态显示伤害", power.DisplayAmount, 7);
-                    var description = power.SmartDescription;
-                    power.DynamicVars.AddTo(description);
-                    var powerText = Regex.Replace(description.GetFormattedText(), @"\[[^\]]+\]", "");
-                    Check("教科书叠加描述", powerText, "打出知识牌后，对随机敌人造成7点伤害。");
-
-                    var before = _enemies.Select(enemy => enemy.CurrentHp).ToArray();
-                    var history = CombatManager.Instance.History;
-                    int start = history.Entries.Count();
-                    await Play(await Add("JK49B"));
-                    Check("教科书叠加只产生一次伤害事件",
-                        history.Entries.Skip(start).OfType<DamageReceivedEntry>().Count(), 1);
-                    Check("教科书叠加伤害集中在一名敌人",
-                        _enemies.Select((enemy, i) => before[i] - enemy.CurrentHp).Where(loss => loss != 0).SequenceEqual([7]), true);
-                }
                 if (Id == "JK260") Check("每回合首次知识力量", player.Creature.GetPower<StrengthPower>()?.Amount, upgraded ? 3 : 2);
                 if (Id == "JA118")
                 {
@@ -1346,12 +1332,10 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         await ClearCards();
         foreach (var power in player.Creature.Powers.ToArray()) await PowerCmd.Remove(power);
         player.PlayerCombatState!.Energy = 99;
-        foreach (string id in new[] { "JK235", "JK260" }) await Play(await Add(id));
+        await Play(await Add("JK260"));
         var source = await Add(Id, upgrade: upgraded);
-        int hp = _enemies.Sum(enemy => enemy.CurrentHp);
         await Play(source);
         Check("配合知识的力量首次触发", player.Creature.GetPower<StrengthPower>()?.Amount, 2);
-        Check("配合教科书造成伤害", hp - _enemies.Sum(enemy => enemy.CurrentHp) >= 3, true);
         var other = await Add("JK49B");
         await Play(other);
         Check("同回合知识力量上限", player.Creature.GetPower<StrengthPower>()?.Amount, 2);

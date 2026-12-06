@@ -26,6 +26,7 @@ public static class JunnaMod
         CardStateCopies.Initialize();
         CoreApi.Get<IPlayerStateEvents>().Restored += DynamicKnowledge.Normalize;
         KnowledgeCombat.Initialize();
+        KnowledgeDrawSelection.Initialize();
         KnowledgeProgress.Initialize();
         Shine.RegisterDeferredResolutionPredicate(Models.CardCatalog.IsArrow);
         new Harmony(Id).PatchAll(Assembly.GetExecutingAssembly());

@@ -520,6 +520,9 @@ internal sealed partial class AuditScenario
         if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184" or "U_CARD_240" or "U_CARD_243" or "U_CARD_260" or "U_CARD_286" or "U_CARD_287" or "U_CARD_288")
             await CheckNewWorkbenchCards(activeSelector);
         if (Id == "U_CARD_206") await CheckTheStarKnows();
+        if (Id == "U_CARD_320") await CheckArrowExposure();
+        if (Id == "JK235") await CheckTextbook(activeSelector);
+        if (Id is "JA53" or "JK84") CheckArrowPreparationGroup();
         if (Id == "U_CARD_210") await CheckCreateOneself();
         if (Id == "U_CARD_214") await CheckFriendsOnShineDepletion(1, upgraded ? 4 : 2);
         if (Id == "U_CARD_207") await CheckLightTheWay();

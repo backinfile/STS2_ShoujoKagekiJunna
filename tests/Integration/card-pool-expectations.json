@@ -1,5 +1,5 @@
 {
-  "revision": 7292,
+  "revision": 7367,
   "cards": [
     {
       "id": "JA15",
@@ -424,7 +424,7 @@
       "arrowSubtype": "技能",
       "rarity": "罕见",
       "pool": true,
-      "knowledge": false,
+      "knowledge": true,
       "exhaust": false,
       "upgradedExhaust": false,
       "retain": false,
@@ -450,8 +450,8 @@
           "upgraded": 0
         }
       ],
-      "text": "获得10点格挡。抽2张耗能为0的牌。",
-      "upgradedText": "获得14点格挡。抽2张耗能为0的牌。"
+      "text": "知识。获得10点格挡。抽2张耗能为0的牌。",
+      "upgradedText": "知识。获得14点格挡。抽2张耗能为0的牌。"
     },
     {
       "id": "JB01",
@@ -680,47 +680,6 @@
       "arrowFocus": {
         "x": 0.25,
         "y": 0.58
-      }
-    },
-    {
-      "id": "JA65",
-      "modelId": "JUNNA_JA65",
-      "className": "JunnaCardJA65",
-      "name": "伏击",
-      "cost": 1,
-      "upgradedCost": 0,
-      "costsX": false,
-      "type": "飞矢",
-      "target": "Self",
-      "arrowSubtype": "技能",
-      "rarity": "罕见",
-      "pool": true,
-      "knowledge": false,
-      "exhaust": false,
-      "upgradedExhaust": false,
-      "retain": false,
-      "upgradedRetain": false,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": false,
-      "portrait": "JA65.jpg",
-      "values": [
-        {
-          "name": "N0",
-          "base": 1,
-          "upgraded": 1
-        },
-        {
-          "name": "Turns",
-          "base": 1,
-          "upgraded": 1
-        }
-      ],
-      "text": "从抽牌堆选择1张飞矢牌打出。",
-      "upgradedText": "从抽牌堆选择1张飞矢牌打出。",
-      "arrowFocus": {
-        "x": 0.42,
-        "y": 0.8
       }
     },
     {
@@ -1007,47 +966,6 @@
       "upgradedText": "对所有敌人造成16点伤害。分别打出一张造成等量伤害的流星。"
     },
     {
-      "id": "JA80",
-      "modelId": "JUNNA_JA80",
-      "className": "JunnaCardJA80",
-      "name": "启明星",
-      "cost": 0,
-      "upgradedCost": 0,
-      "costsX": false,
-      "type": "飞矢",
-      "target": "Self",
-      "arrowSubtype": "技能",
-      "rarity": "罕见",
-      "pool": true,
-      "knowledge": false,
-      "exhaust": false,
-      "upgradedExhaust": false,
-      "retain": false,
-      "upgradedRetain": false,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": false,
-      "portrait": "JA80.jpg",
-      "values": [
-        {
-          "name": "N0",
-          "base": 2,
-          "upgraded": 3
-        },
-        {
-          "name": "Turns",
-          "base": 2,
-          "upgraded": 2
-        }
-      ],
-      "text": "获得2点能量。",
-      "upgradedText": "获得3点能量。",
-      "arrowFocus": {
-        "x": 0.32,
-        "y": 0.25
-      }
-    },
-    {
       "id": "JA81",
       "modelId": "JUNNA_JA81",
       "className": "JunnaCardJA81",
@@ -1292,7 +1210,7 @@
       "target": "Self",
       "arrowSubtype": "技能",
       "rarity": "罕见",
-      "pool": true,
+      "pool": false,
       "knowledge": true,
       "exhaust": true,
       "upgradedExhaust": false,
@@ -1319,47 +1237,6 @@
       "arrowFocus": {
         "x": 0.5,
         "y": 0.36
-      }
-    },
-    {
-      "id": "JK84B",
-      "modelId": "JUNNA_JK84B",
-      "className": "JunnaCardJK84B",
-      "name": "尽情大闹",
-      "cost": 2,
-      "upgradedCost": 2,
-      "costsX": false,
-      "type": "攻击",
-      "target": "AnyEnemy",
-      "arrowSubtype": "攻击",
-      "rarity": "罕见",
-      "pool": false,
-      "knowledge": true,
-      "exhaust": false,
-      "upgradedExhaust": false,
-      "retain": false,
-      "upgradedRetain": false,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": true,
-      "portrait": "JK84B.jpg",
-      "values": [
-        {
-          "name": "Damage",
-          "base": 14,
-          "upgraded": 18
-        },
-        {
-          "name": "N1",
-          "base": 1,
-          "upgraded": 1
-        }
-      ],
-      "text": "知识。造成14点伤害。所有目标为敌人的飞矢加速1回合。",
-      "upgradedText": "知识。造成18点伤害。所有目标为敌人的飞矢加速1回合。",
-      "arrowFocus": {
-        "x": 0.64,
-        "y": 0.3
       }
     },
     {
@@ -1897,11 +1774,11 @@
       "className": "JunnaCardJK235",
       "name": "理想的国语教科书",
       "cost": 1,
-      "upgradedCost": 1,
+      "upgradedCost": 0,
       "costsX": false,
-      "type": "能力",
+      "type": "技能",
       "target": "Self",
-      "arrowSubtype": "攻击",
+      "arrowSubtype": "技能",
       "rarity": "罕见",
       "pool": true,
       "knowledge": true,
@@ -1911,17 +1788,11 @@
       "upgradedRetain": false,
       "innate": false,
       "upgradedInnate": false,
-      "damageCapable": true,
+      "damageCapable": false,
       "portrait": "JK235.jpg",
-      "values": [
-        {
-          "name": "Damage",
-          "base": 3,
-          "upgraded": 4
-        }
-      ],
-      "text": "知识。每当打出一张知识牌后，随机对敌人造成3点伤害。",
-      "upgradedText": "知识。每当打出一张知识牌后，随机对敌人造成4点伤害。"
+      "values": [],
+      "text": "知识。本回合当你使用知识牌抽牌时，改为从抽牌堆选择卡牌放入手牌。",
+      "upgradedText": "知识。本回合当你使用知识牌抽牌时，改为从抽牌堆选择卡牌放入手牌。"
     },
     {
       "id": "JK235B",
@@ -3011,6 +2882,43 @@
       "upgradedText": "打出4张造成8点伤害的流星。"
     },
     {
+      "id": "U_CARD_206",
+      "modelId": "JUNNA_U_CARD_206",
+      "className": "JunnaCardU_CARD_206",
+      "name": "唯有星辰知晓",
+      "cost": 1,
+      "upgradedCost": 0,
+      "costsX": false,
+      "type": "能力",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "U_CARD_206.webp",
+      "values": [
+        {
+          "name": "N0",
+          "base": 3,
+          "upgraded": 3
+        },
+        {
+          "name": "N1",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "每打出3张知识牌，获得1点能量。",
+      "upgradedText": "每打出3张知识牌，获得1点能量。"
+    },
+    {
       "id": "U_CARD_207",
       "modelId": "JUNNA_U_CARD_207",
       "className": "JunnaCardU_CARD_207",
@@ -3680,6 +3588,48 @@
       ],
       "text": "造成15点伤害。闪耀耗尽后，你再次获得卡牌时将此牌重新加入牌组。闪耀1。",
       "upgradedText": "造成20点伤害。闪耀耗尽后，你再次获得卡牌时将此牌重新加入牌组。闪耀1。"
+    },
+    {
+      "id": "U_CARD_320",
+      "modelId": "JUNNA_U_CARD_320",
+      "className": "JunnaCardU_CARD_320",
+      "name": "瞄准破绽",
+      "cost": 1,
+      "upgradedCost": 1,
+      "costsX": false,
+      "type": "攻击",
+      "target": "AnyEnemy",
+      "arrowSubtype": "攻击",
+      "rarity": "罕见",
+      "pool": true,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": true,
+      "portrait": "U_CARD_320.webp",
+      "values": [
+        {
+          "name": "Damage",
+          "base": 10,
+          "upgraded": 10
+        },
+        {
+          "name": "N1",
+          "base": 2,
+          "upgraded": 3
+        },
+        {
+          "name": "N2",
+          "base": 50,
+          "upgraded": 50
+        }
+      ],
+      "text": "造成10点伤害。2回合内，飞矢对其造成的伤害增加50%。",
+      "upgradedText": "造成10点伤害。3回合内，飞矢对其造成的伤害增加50%。"
     }
   ],
   "groups": [
@@ -3744,18 +3694,6 @@
       ],
       "grantedCardCounts": {
         "JK82B": 2
-      }
-    },
-    {
-      "uid": "junna-arrow-five-turn-exploration-20261105_GROUP_JK84",
-      "id": "GROUP_JK84",
-      "title": "相信我们／尽情大闹",
-      "mainCardId": "JK84",
-      "grantedCardIds": [
-        "JK84B"
-      ],
-      "grantedCardCounts": {
-        "JK84B": 1
       }
     },
     {
@@ -3959,19 +3897,6 @@
       "notes": "按现有原生组初始化完整成员及数量，当前牌的自身份数单独记录，各牌名后续独立编辑。"
     },
     {
-      "uid": "knowledge-initial-lists-20261110_JK84",
-      "id": "INITIAL_KNOWLEDGE_LIST_JK84",
-      "title": "尽情大闹",
-      "mainCardId": "JK84B",
-      "grantedCardIds": [
-        "JK84"
-      ],
-      "grantedCardCounts": {
-        "JK84": 1
-      },
-      "notes": "按现有原生组初始化完整成员及数量，当前牌的自身份数单独记录，各牌名后续独立编辑。"
-    },
-    {
       "uid": "knowledge-initial-lists-20261110_JK122B",
       "id": "INITIAL_KNOWLEDGE_LIST_JK122B",
       "title": "读书",
@@ -4049,6 +3974,30 @@
       "grantedCardCounts": {},
       "mainCardCount": 2,
       "id": "50b227e4-5427-4550-a9d9-bcea098e3bc7"
+    },
+    {
+      "uid": "9279acef-77f7-4147-bb33-23c6338af844",
+      "title": "备箭",
+      "mainCardId": "JA53",
+      "grantedCardIds": [
+        "JK84"
+      ],
+      "grantedCardCounts": {
+        "JK84": 1
+      },
+      "id": "253aea33-695e-4f4a-a264-a3bd02e66b2a"
+    },
+    {
+      "uid": "4b47d74c-5d32-4cbc-a3f2-a92dbba8e17c",
+      "title": "相信我们",
+      "mainCardId": "JK84",
+      "grantedCardIds": [
+        "JA53"
+      ],
+      "grantedCardCounts": {
+        "JA53": 1
+      },
+      "id": "e4b6b972-9492-44f9-b782-a2e15886fef2"
     }
   ],
   "startingDeck": [
@@ -4536,43 +4485,6 @@
       }
     },
     {
-      "id": "U_CARD_206",
-      "modelId": "JUNNA_U_CARD_206",
-      "className": "JunnaCardU_CARD_206",
-      "name": "唯有星辰知晓",
-      "cost": 1,
-      "upgradedCost": 0,
-      "costsX": false,
-      "type": "能力",
-      "target": "Self",
-      "arrowSubtype": "技能",
-      "rarity": "罕见",
-      "pool": false,
-      "knowledge": false,
-      "exhaust": false,
-      "upgradedExhaust": false,
-      "retain": false,
-      "upgradedRetain": false,
-      "innate": false,
-      "upgradedInnate": false,
-      "damageCapable": false,
-      "portrait": "U_CARD_206.webp",
-      "values": [
-        {
-          "name": "N0",
-          "base": 3,
-          "upgraded": 3
-        },
-        {
-          "name": "N1",
-          "base": 1,
-          "upgraded": 1
-        }
-      ],
-      "text": "每打出3张知识牌，获得1点能量。",
-      "upgradedText": "每打出3张知识牌，获得1点能量。"
-    },
-    {
       "id": "U_CARD_241",
       "modelId": "JUNNA_U_CARD_241",
       "className": "JunnaCardU_CARD_241",
@@ -4863,6 +4775,129 @@
       "values": [],
       "text": "打出卡牌时，对所有敌人造成该牌与上一张牌耗能之差的伤害。",
       "upgradedText": "打出卡牌时，对所有敌人造成该牌与上一张牌耗能之差的伤害。"
+    },
+    {
+      "id": "JA65",
+      "modelId": "JUNNA_JA65",
+      "className": "JunnaCardJA65",
+      "name": "伏击",
+      "cost": 1,
+      "upgradedCost": 0,
+      "costsX": false,
+      "type": "飞矢",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": false,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "JA65.jpg",
+      "values": [
+        {
+          "name": "N0",
+          "base": 1,
+          "upgraded": 1
+        },
+        {
+          "name": "Turns",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "从抽牌堆选择1张飞矢牌打出。",
+      "upgradedText": "从抽牌堆选择1张飞矢牌打出。",
+      "arrowFocus": {
+        "x": 0.42,
+        "y": 0.8
+      }
+    },
+    {
+      "id": "JA80",
+      "modelId": "JUNNA_JA80",
+      "className": "JunnaCardJA80",
+      "name": "启明星",
+      "cost": 0,
+      "upgradedCost": 0,
+      "costsX": false,
+      "type": "飞矢",
+      "target": "Self",
+      "arrowSubtype": "技能",
+      "rarity": "罕见",
+      "pool": false,
+      "knowledge": false,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": false,
+      "portrait": "JA80.jpg",
+      "values": [
+        {
+          "name": "N0",
+          "base": 2,
+          "upgraded": 3
+        },
+        {
+          "name": "Turns",
+          "base": 2,
+          "upgraded": 2
+        }
+      ],
+      "text": "获得2点能量。",
+      "upgradedText": "获得3点能量。",
+      "arrowFocus": {
+        "x": 0.32,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "JK84B",
+      "modelId": "JUNNA_JK84B",
+      "className": "JunnaCardJK84B",
+      "name": "尽情大闹",
+      "cost": 2,
+      "upgradedCost": 2,
+      "costsX": false,
+      "type": "攻击",
+      "target": "AnyEnemy",
+      "arrowSubtype": "攻击",
+      "rarity": "罕见",
+      "pool": false,
+      "knowledge": true,
+      "exhaust": false,
+      "upgradedExhaust": false,
+      "retain": false,
+      "upgradedRetain": false,
+      "innate": false,
+      "upgradedInnate": false,
+      "damageCapable": true,
+      "portrait": "JK84B.jpg",
+      "values": [
+        {
+          "name": "Damage",
+          "base": 14,
+          "upgraded": 18
+        },
+        {
+          "name": "N1",
+          "base": 1,
+          "upgraded": 1
+        }
+      ],
+      "text": "知识。造成14点伤害。所有目标为敌人的飞矢加速1回合。",
+      "upgradedText": "知识。造成18点伤害。所有目标为敌人的飞矢加速1回合。",
+      "arrowFocus": {
+        "x": 0.64,
+        "y": 0.3
+      }
     }
   ],
   "startingHp": 70,
@@ -4870,5 +4905,5 @@
   "startingRelics": [
     "JUNNA_GREEN_GEM"
   ],
-  "arrowArtRevision": 7229
+  "arrowArtRevision": 7367
 }

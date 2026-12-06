@@ -134,26 +134,6 @@ public sealed partial class JunnaPowerJK139
     }
 }
 
-public sealed partial class JunnaPowerJK235
-{
-    protected override int AmountPerGrant(Grant grant) => grant.V("Damage");
-    protected override int StackAmount() => Amount;
-
-    protected override async Task AfterPlay(PlayerChoiceContext context, CardPlay play)
-    {
-        if (!CardCatalog.IsKnowledge(play.Card)) return;
-        var source = _grants.Find(grant => !ReferenceEquals(play, grant.InstalledBy));
-        if (source == null) return;
-        int damage = Amount - _grants.Where(grant => ReferenceEquals(play, grant.InstalledBy)).Sum(AmountPerGrant);
-        if (damage <= 0) return;
-        var targets = Owner.CombatState!.HittableEnemies.Where(c => c.IsAlive).ToArray();
-        if (targets.Length == 0) return;
-        var target = play.Card.Owner.RunState.Rng.CombatTargets.NextItem(targets)!;
-        Flash();
-        await GameApi.Damage(context, [target], damage, ValueProp.Unpowered, Owner, source.Card, source.Play);
-    }
-}
-
 public sealed partial class JunnaPowerJK260
 {
     protected override async Task CardPlayed(Grant grant, PlayerChoiceContext context, CardPlay play)

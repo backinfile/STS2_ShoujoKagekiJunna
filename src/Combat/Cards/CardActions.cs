@@ -51,6 +51,8 @@ public static class CardActions
     public static async Task<CardModel[]> DrawMatching(PlayerChoiceContext context, Player player,
         Func<CardModel, bool> predicate, int count)
     {
+        if (KnowledgeDrawSelection.GetSource(player) is { } source)
+            return await KnowledgeDrawSelection.Choose(context, source, count);
         var drawn = new List<CardModel>();
         for (int i = 0; i < count; i++)
         {

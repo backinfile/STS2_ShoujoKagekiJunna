@@ -33,9 +33,6 @@ public sealed partial class JunnaPowerJK127() : CatalogPower("JK127");
 [CustomID("JUNNA_JK139_POWER")]
 public sealed partial class JunnaPowerJK139() : CatalogPower("JK139");
 
-[CustomID("JUNNA_JK235_POWER")]
-public sealed partial class JunnaPowerJK235() : CatalogPower("JK235");
-
 [CustomID("JUNNA_JK260_POWER")]
 public sealed partial class JunnaPowerJK260() : CatalogPower("JK260");
 

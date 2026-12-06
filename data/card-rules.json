@@ -597,12 +597,7 @@
       ],
       "upgradedTips": [
         "Knowledge"
-      ],
-      "power": {
-        "description": "DamageSum",
-        "amount": "Damage",
-        "single": false
-      }
+      ]
     },
     "JK235B": {
       "fields": {
@@ -1168,6 +1163,17 @@
         "Delay": "N0"
       }
     },
-    "U_CARD_288": {}
+    "U_CARD_288": {},
+    "U_CARD_320": {
+      "fields": {
+        "Turns": "N1"
+      },
+      "tips": [
+        "Arrow"
+      ],
+      "upgradedTips": [
+        "Arrow"
+      ]
+    }
   }
 }
