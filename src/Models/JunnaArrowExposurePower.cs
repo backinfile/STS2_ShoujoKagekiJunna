@@ -17,7 +17,7 @@ public sealed class JunnaArrowExposurePower : CustomPowerModel
     internal const int DamageBonus = 50;
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/JA205.png";
+    public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/U_CARD_320.png";
     public override string CustomBigIconPath => CustomPackedIconPath;
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,

@@ -27,8 +27,6 @@ public sealed partial class JunnaPowerU_CARD_286
 
 public sealed partial class JunnaPowerU_CARD_287
 {
-    protected override string IconId => "NEXT_CARD_BONUS";
-
     protected override int AmountPerGrant(Grant grant) => grant.V("Delay");
 
     protected override void Installed(CatalogCard card)
@@ -46,7 +44,7 @@ public sealed partial class JunnaPowerU_CARD_287
 public sealed class JunnaPositionStrengthPower : TemporaryStrengthPower, ICustomPower
 {
     public override AbstractModel OriginModel => ModelDb.Card<JunnaCardU_CARD_286>();
-    public string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/NEXT_CARD_BONUS.png";
+    public string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/POSITION_STRENGTH.png";
     public string CustomBigIconPath => CustomPackedIconPath;
     public string CustomBigBetaIconPath => CustomBigIconPath;
 }

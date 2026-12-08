@@ -1393,7 +1393,8 @@
         }
       ],
       "text": "战斗结束时，可以单独复制牌组中的1张知识牌。",
-      "upgradedText": "战斗结束时，可以单独复制牌组中的1张知识牌。"
+      "upgradedText": "战斗结束时，可以单独复制牌组中的1张知识牌。",
+      "noCombatGeneration": true
     },
     {
       "id": "JK133",
@@ -2094,7 +2095,8 @@
         }
       ],
       "text": "战斗结束时，向牌组中添加1张朋友！",
-      "upgradedText": "战斗结束时，向牌组中添加1张朋友！"
+      "upgradedText": "战斗结束时，向牌组中添加1张朋友！",
+      "noCombatGeneration": true
     },
     {
       "id": "U_CARD_008B",
@@ -2725,7 +2727,8 @@
         }
       ],
       "text": "造成10点伤害。闪耀耗尽时，升级牌组中的1张知识牌。消耗。闪耀6。",
-      "upgradedText": "造成10点伤害。闪耀耗尽时，升级牌组中的1张知识牌。消耗。闪耀6。"
+      "upgradedText": "造成10点伤害。闪耀耗尽时，升级牌组中的1张知识牌。消耗。闪耀6。",
+      "noCombatGeneration": true
     },
     {
       "id": "U_CARD_184",
@@ -2799,7 +2802,8 @@
         }
       ],
       "text": "造成12点伤害。闪耀耗尽时，向牌组中添加1张朋友！\n闪耀9。",
-      "upgradedText": "造成15点伤害。闪耀耗尽时，向牌组中添加2张朋友！\n闪耀9。"
+      "upgradedText": "造成15点伤害。闪耀耗尽时，向牌组中添加2张朋友！\n闪耀9。",
+      "noCombatGeneration": true
     },
     {
       "id": "U_CARD_186",
@@ -2984,7 +2988,8 @@
         }
       ],
       "text": "向牌组中添加2张朋友！\n闪耀1。",
-      "upgradedText": "向牌组中添加4张朋友！\n闪耀1。"
+      "upgradedText": "向牌组中添加4张朋友！\n闪耀1。",
+      "noCombatGeneration": true
     },
     {
       "id": "U_CARD_225",

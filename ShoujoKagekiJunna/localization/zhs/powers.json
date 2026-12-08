@@ -84,7 +84,7 @@
   "JUNNA_TRIPLE_DAMAGE_POWER.smartDescription": "本回合造成的攻击伤害翻三倍。",
   "JUNNA_U_CARD_206_POWER.title": "唯有星辰知晓",
   "JUNNA_U_CARD_206_POWER.description": "每打出3张知识牌，获得1点能量。",
-  "JUNNA_U_CARD_206_POWER.smartDescription": "每打出[blue]{Threshold}[/blue]张[gold]知识[/gold]牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）",
+  "JUNNA_U_CARD_206_POWER.smartDescription": "再打出[blue]{CardsLeft}[/blue]张[gold]知识[/gold]牌，获得[blue]{Amount}[/blue]点能量。",
   "JUNNA_LIGHT_THE_WAY_POWER.title": "以光开路",
   "JUNNA_LIGHT_THE_WAY_POWER.description": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。",
   "JUNNA_LIGHT_THE_WAY_POWER.smartDescription": "本回合，你的下一张耗能不低于[blue]2[/blue]的牌耗能变为[blue]0[/blue]。",

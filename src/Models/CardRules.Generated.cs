@@ -762,7 +762,7 @@ internal static partial class CardRules
             Tips = [CardTip.Knowledge, CardTip.Energy],
             UpgradedTips = [CardTip.Knowledge, CardTip.Energy],
             PowerDescription = PowerDescriptionKind.KnowledgePlayProgress,
-            PowerAmount = PowerAmountKind.Applications,
+            PowerAmount = PowerAmountKind.Native,
             SinglePower = false,
         },
         ["U_CARD_207"] = new()

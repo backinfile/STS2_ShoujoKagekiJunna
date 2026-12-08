@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -201,21 +202,26 @@ public sealed partial class JunnaPowerU_CARD_010
 
 public sealed partial class JunnaPowerU_CARD_206
 {
-    protected override string IconId => "ENERGY_RESERVE";
+    private static int Threshold => ModelDb.Card<JunnaCardU_CARD_206>().Value("Threshold");
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        base.CanonicalVars.Append(new DynamicVar("CardsLeft", Threshold));
+
+    internal int CardsLeft => DynamicVars["CardsLeft"].IntValue;
+
+    protected override int AmountPerGrant(Grant grant) => grant.V("Energy");
 
     protected override async Task AfterPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!CardCatalog.IsKnowledge(play.Card)) return;
-        int energy = 0;
-        foreach (var grant in _grants)
-        {
-            if (ReferenceEquals(play, grant.InstalledBy)) continue;
-            if (++grant.CycleIndex < grant.V("Threshold")) continue;
-            grant.CycleIndex = 0;
-            energy += grant.V("Energy");
-        }
-        if (energy == 0) return;
+        if (_grants.Count == 1 && ReferenceEquals(play, _grants[0].InstalledBy)) return;
+
+        var cardsLeft = DynamicVars["CardsLeft"];
+        bool triggered = --cardsLeft.BaseValue == 0;
+        if (triggered) cardsLeft.BaseValue = Threshold;
+        Synchronize();
+
+        if (!triggered) return;
         Flash();
-        await PlayerCmd.GainEnergy(energy, Owner.Player!);
+        await PlayerCmd.GainEnergy(Amount, Owner.Player!);
     }
 }

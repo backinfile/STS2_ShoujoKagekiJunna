@@ -347,7 +347,10 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             await Add("U_CARD_033");
         }
         if (recording && Id == "U_CARD_206")
+        {
+            await Add(Id, upgrade: upgraded);
             for (int i = 0; i < 3; i++) CostChanges.SetFixed(await Add("JK49B"), 0);
+        }
         if (recording && Id == "U_CARD_214")
         {
             var permanent = player.RunState.CreateCard(CardCatalog.Model(Id), player);

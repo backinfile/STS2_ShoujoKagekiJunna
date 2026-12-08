@@ -5,7 +5,6 @@ namespace ShoujoKagekiJunna.Models;
 
 public sealed partial class JunnaCardU_CARD_008
 {
-    internal override bool CanBeGeneratedAsKnowledgeMember => false;
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {

@@ -18,7 +18,7 @@ public sealed class JunnaLightTheWayPower : CustomPowerModel
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/ENERGY_RESERVE.png";
+    public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/U_CARD_207.png";
     public override string CustomBigIconPath => CustomPackedIconPath;
 
     public override bool TryModifyEnergyCostInCombatLate(CardModel card, decimal originalCost, out decimal modifiedCost)

@@ -9,8 +9,6 @@ namespace ShoujoKagekiJunna.Models;
 
 public sealed partial class JunnaPowerU_CARD_240
 {
-    protected override string IconId => "JA105";
-
     protected override async Task CardPlayed(Grant grant, PlayerChoiceContext context, CardPlay play)
     {
         if (!ShoujoKageki.Core.V1.Shine.IsShineCard(play.Card)) return;

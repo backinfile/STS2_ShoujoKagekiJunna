@@ -1,0 +1,182 @@
+{
+  "tool": "GPT Image 2 Artifact Cleaner",
+  "tool_url": "https://github.com/Larryvrh/gpt-image-2-artifact-cleaner",
+  "local_only": true,
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "vae_tiling": true,
+  "strength": 0.25,
+  "interior_blend": 0.25,
+  "interior_mask": "Minimum alpha >=240 in a 7px neighborhood and max RGB >75",
+  "pack": "256×256 RGBA; longest edge 232 px; Lanczos; centered",
+  "assets": {
+    "U_CARD_206": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/U_CARD_206.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ae384e27c8302f46eb7054019e9d45507601058db1243868273c7f64d4c5f845",
+      "cleaned_full_sha256": "a284be4ae5b86644c545aaa3f2a85a502cbd52b58baa0c9ad7c097f735cd62fe",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        65,
+        133,
+        1185,
+        1145
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/U_CARD_206.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "9b754dcf80e21804bf13cd2b1d316b0cb42c865f43e23fe056f6051cc38069bc",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/ENERGY_RESERVE.png"
+    },
+    "U_CARD_207": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/U_CARD_207.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5a04ee56d4968112ded51e0065e42cc6646aeb8f391dee2042312d96a1196aa5",
+      "cleaned_full_sha256": "27c2a49b0c784e27a16b2bb5de9dc9e4b0e471f4017db05244000cacde685ed8",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        33,
+        55,
+        1220,
+        1209
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/U_CARD_207.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f0f98a6cb1f544c006d99a042369edc765e591ebe5f0c69cdb6c686f69e8071e",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/ENERGY_RESERVE.png"
+    },
+    "U_CARD_208": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/U_CARD_208.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "2c05e8da64f748eaa09fe071a52a0594efd59614e9dce286ef32a5387d4dbb57",
+      "cleaned_full_sha256": "d08a6efe9c6df95409539989807b30524ab81fd3ba72f6445959b620f305a4c0",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        123,
+        153,
+        1131,
+        1146
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/U_CARD_208.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "da0c23a46f9459addd09e297cd6a3ea90ffe5a0eefb4e88704d2b486ee8e576c",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/CAGED.png"
+    },
+    "U_CARD_240": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/U_CARD_240.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3df6b1d2dbb4ed638e2c1731dffdf909620633e11a704ac4145c5a5c53c9159f",
+      "cleaned_full_sha256": "f4efd8cb10b73868df8f9f8789789d279edb74c677a26c6c609842f1f879a0cc",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        82,
+        331,
+        1187,
+        1013
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/U_CARD_240.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "6c8941fc396a0eeb36e939c6d696f2829233d08825361c5f391ca34b614d80c7",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/JA105.png"
+    },
+    "U_CARD_287": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/U_CARD_287.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "f8310fd966b2a3ce5acbe83dbabbe1e00ae8b6f54544163f6c27af16d9c631c2",
+      "cleaned_full_sha256": "08fe346119075206a0b4b6fb79b8dea2849e2efe460c09046097e97d45714652",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        117,
+        120,
+        1146,
+        1154
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/U_CARD_287.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "c91d2c23c867ac022f2600c839a4e422ec2f5ae29050198fabffb71ed49b8012",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/NEXT_CARD_BONUS.png"
+    },
+    "POSITION_STRENGTH": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/POSITION_STRENGTH.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "c1c480f2044f8090f15b0f059b91ba52986e8cc50a40b959e4b1ffb81439247f",
+      "cleaned_full_sha256": "6dbd6effb382467499044e326320865d69d6d15ff0fd18c638c3f19909c7505e",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        186,
+        66,
+        1065,
+        1178
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/POSITION_STRENGTH.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "7c448988dfc096c194c4ad0f493a7cd2f579b996a3fa65dc2bbf2f92c8ccd7c6",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/NEXT_CARD_BONUS.png"
+    },
+    "U_CARD_320": {
+      "source": "docs/design/assets/powers/2026-12-06-runtime/generated/U_CARD_320.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3fd06a1caecdab6ffa2e908efd18e5ac303546756f790ef746085c0af1a5b521",
+      "cleaned_full_sha256": "b4bed6f9ce94e3aac906d59ca391d59f5349ca6b294fa488e8799aab4e143671",
+      "alpha_identical": true,
+      "outline_identical": true,
+      "crop": [
+        138,
+        51,
+        1185,
+        1233
+      ],
+      "runtime_png": "ShoujoKagekiJunna/images/powers/U_CARD_320.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "c7478945dc577f6cc92a0cab6a65190fbde3a1923d8349876e712306805a26cf",
+      "prior_icon": "ShoujoKagekiJunna/images/powers/JA205.png"
+    }
+  }
+}

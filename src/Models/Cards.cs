@@ -24,7 +24,6 @@ public abstract class JunnaCard(int cost, CardType type, CardRarity rarity, Targ
     internal virtual float? AncientPortraitFocusX => null;
     internal virtual CardKeyword KnowledgeKeyword => JunnaKeywords.Knowledge;
     protected virtual IHoverTip? UnlinkedKnowledgeGroupTip => null;
-    internal virtual bool CanBeGeneratedAsKnowledgeMember => true;
     public override bool CanBeGeneratedInCombat => CardCatalog.IsRewardCard(this) && CardCatalog.CanGenerateAsKnowledgeMember(this);
     public override string CustomPortraitPath => JunnaMod.ResourceRoot + "images/cards/" + CardCatalog.Get(DesignId).Portrait;
     public override HashSet<CardKeyword> CanonicalKeywords =>
