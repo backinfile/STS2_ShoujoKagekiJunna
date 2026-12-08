@@ -187,6 +187,12 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 不用兼容旧存档
 ```
 
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_0c8a90e29c52464aac76f8f50dad8cf6\",0]","question":"129 个卡牌模型和 26 个能力模型已迁移，文档与 AGENTS.md 指引已完成。三版本编译、132 个模型回归和掌舵实战通过。任务提交 ec88d4f 已在 38a96f7 同步到当前 main。按 $worktree-task，如何合并到 main 并处置任务工作树、分支和临时构建？","answer":"合并并清理"}]
+</send_user_message_question_reply>
+```
+
 ## 排查计划
 
 核对掌舵两版牌面、升级时的关键词更新、稳定附魔赋予保留的时机，以及回合末的留牌条件。
@@ -229,4 +235,4 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 
 已同步主分支 `8766d1b`。该提交中的战斗生成限制、独立能力图标，以及「打出知识牌获得能量」的共享进度和显示数值，已落实到对应的新模型。合并后重新编译 Stable、Main、Beta 三种引用并通过 132 个模型的定向回归。
 
-在隔离游戏中，以原生稳定附魔给掌舵附魔并升级。牌面显示保留，结束回合后手牌仍有这张掌舵+。打出后弃牌堆中「天候」与「星象」均为 0 费；下一回合观察到 7 张手牌，其中 2 张来自掌舵。已检查临时录像并删除，测试进程已关闭。全面战斗测试未执行。任务分支已准备好合并，等待用户确认。
+在隔离游戏中，以原生稳定附魔给掌舵附魔并升级。牌面显示保留，结束回合后手牌仍有这张掌舵+。打出后弃牌堆中「天候」与「星象」均为 0 费；下一回合观察到 7 张手牌，其中 2 张来自掌舵。已检查临时录像并删除，测试进程已关闭。全面战斗测试未执行。用户已确认将任务分支合并到 main，清理临时工作树、分支和临时构建。
