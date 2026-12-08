@@ -27,9 +27,7 @@ public sealed class JunnaCardU_CARD_347() : CatalogCard("U_CARD_347", 1, CardTyp
         var arrows = ArrowCombat.WaitingFor(Owner).Select(arrow => arrow.Card)
             .Where(card => card.IsUpgradable).ToArray();
         if (arrows.Length == 0) return;
-        if (IsUpgraded)
-            CardCmd.Upgrade(arrows, MegaCrit.Sts2.Core.Nodes.CommonUi.CardPreviewStyle.HorizontalLayout);
-        else
-            CardCmd.Upgrade(Owner.RunState.Rng.CombatCardSelection.NextItem(arrows)!);
+        var selected = IsUpgraded ? arrows : [Owner.RunState.Rng.CombatCardSelection.NextItem(arrows)!];
+        await ShoujoKageki.Core.V1.CardUpgrades.Upgrade(selected);
     }
 }

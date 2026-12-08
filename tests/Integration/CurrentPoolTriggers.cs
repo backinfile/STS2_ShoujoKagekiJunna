@@ -432,6 +432,37 @@ internal sealed partial class AuditScenario
         }
     }
 
+    private async Task CheckDeployedMeteorUpgrade()
+    {
+        await ClearEffects();
+        async Task<CatalogCard> DeployMeteor()
+        {
+            var meteor = (CatalogCard)await Add("JA81B");
+            meteor.SetGeneratedDamage(13);
+            await Play(meteor);
+            return meteor;
+        }
+
+        var fresh = await DeployMeteor();
+        await Play(await Add("U_CARD_347", upgrade: upgraded));
+        Check("栖木升级后剩余两回合立即减为一回合", ArrowCombat.Find(fresh)?.Remaining, 1);
+        await CardUpgrades.Upgrade(fresh, MegaCrit.Sts2.Core.Nodes.CommonUi.CardPreviewStyle.None);
+        Check("已经升级的流星不再扣回合", ArrowCombat.Find(fresh)?.Remaining, 1);
+        await Finish(fresh);
+
+        var waiting = new[] { await DeployMeteor(), await DeployMeteor() };
+        foreach (var meteor in waiting)
+            await ArrowCombat.Accelerate(_context, ArrowCombat.Find(meteor)!, 1);
+        int hp = _enemies[0].CurrentHp;
+        await Play(await Add("U_CARD_347", upgrade: upgraded));
+        int completed = upgraded ? 2 : 1;
+        Check("一回合的流星升级即命中并消耗", waiting.Count(card =>
+            card.IsUpgraded && ArrowCombat.Find(card) == null && card.Pile?.Type == PileType.Exhaust), completed);
+        Check("未选中的流星保留剩余一回合", waiting.Count(card =>
+            !card.IsUpgraded && ArrowCombat.Find(card)?.Remaining == 1), waiting.Length - completed);
+        Check("升级到期只结算每张流星记录的伤害", hp - _enemies[0].CurrentHp, completed * 13);
+    }
+
     private async Task CheckMeteorSupport()
     {
         await ClearEffects();
@@ -582,6 +613,7 @@ internal sealed partial class AuditScenario
         if (Id == "U_CARD_208") await CheckHuntingRevue();
         if (Id == "U_CARD_185") await CheckSparring();
         if (Id is "U_CARD_187" or "U_CARD_188") await CheckMeteorSupport();
+        if (Id == "U_CARD_347") await CheckDeployedMeteorUpgrade();
 
         if (Id == "U_CARD_044")
         {

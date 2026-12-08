@@ -22,6 +22,7 @@ public static class JunnaMod
         Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly.GetExecutingAssembly());
         CoreApi.Get<ICardPayloadRouting>().Register(HandArrow.Dispatch, _ => null);
         CoreApi.Get<ICardMovementPipeline>().Register(ArrowCombat.AfterMovement);
+        Models.JunnaCardJA81B.RegisterDeployedUpgrade();
         MegaCrit.Sts2.Core.Combat.CombatManager.Instance.CombatEnded += _ => ArrowCombat.Clear();
         CardStateCopies.Initialize();
         CoreApi.Get<IPlayerStateEvents>().Restored += DynamicKnowledge.Normalize;
