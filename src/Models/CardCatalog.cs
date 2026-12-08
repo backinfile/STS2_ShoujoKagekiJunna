@@ -27,6 +27,7 @@ public sealed class CardDefinition
     public bool Pool { get; init; }
     public bool MultiplayerOnly { get; init; }
     public bool ChoiceOnly { get; init; }
+    public bool NoCombatGeneration { get; init; }
     public bool Knowledge { get; init; }
     public bool Exhaust { get; init; }
     public bool UpgradedExhaust { get; init; }
@@ -83,7 +84,7 @@ public static class CardCatalog
     }
     // Linked cards can be granted in combat even when they are outside the standalone reward pool.
     internal static bool CanGenerateAsKnowledgeMember(CardModel card) => card is JunnaCard junna
-        ? junna.CanBeGeneratedAsKnowledgeMember
+        ? !Get(junna.DesignId).NoCombatGeneration
         : card.CanBeGeneratedInCombat;
     public static bool IsKnowledge(CardModel card) => card is JunnaCard { IsPrintedKnowledge: true } || DynamicKnowledge.IsLinked(card);
     public static bool IsArrow(CardModel card) => HandArrow.IsArrow(card) || card.Type == ArrowPile.ArrowType;

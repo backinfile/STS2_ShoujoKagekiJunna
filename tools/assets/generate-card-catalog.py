@@ -19,6 +19,9 @@ EXISTING = {
     'JB03': ('JunnaFullDraw', 'JUNNA_FULL_DRAW'),
 }
 
+# Workbench snapshots that predate the field inherit the runtime's original exclusions.
+LEGACY_COMBAT_GENERATION_EXCLUSIONS = {'JK127', 'U_CARD_008', 'U_CARD_179', 'U_CARD_185', 'U_CARD_214'}
+
 # Export formatting for values the workbench text does not bind to a native variable.
 CARD_EXPORT_RULES = {
     'JK82': {'dynamicEnergy': True},
@@ -69,6 +72,16 @@ SELECTION_PROMPTS = {
 
 def native_keyword(text, keyword):
     return bool(re.search(r'(?:^|[。\n])\s*' + re.escape(keyword) + r'。', text))
+
+def bind_combat_generation(entry, source):
+    card_id = entry['id']
+    excluded = source.get('noCombatGeneration', card_id in LEGACY_COMBAT_GENERATION_EXCLUSIONS)
+    if not isinstance(excluded, bool):
+        raise ValueError('Expected a boolean noCombatGeneration flag: ' + card_id)
+    if excluded:
+        entry['noCombatGeneration'] = True
+    else:
+        entry.pop('noCombatGeneration', None)
 
 
 def display_description(card, text, card_names, values, upgraded=False):
@@ -338,13 +351,17 @@ def main():
             entry['choiceOnly'] = True
         if card.get('multiplayerOnly'):
             entry['multiplayerOnly'] = True
+        bind_combat_generation(entry, card)
         if 'arrowFocus' in card:
             entry['arrowFocus'] = card['arrowFocus']
         elif args.rules_only and 'arrowFocus' in existing_cards[cid]:
             entry['arrowFocus'] = existing_cards[cid]['arrowFocus']
         definitions.append(entry)
+    source_cards = {card['id']: card for card in bundle['data']['cards']}
+    for card in legacy.values():
+        bind_combat_generation(card, source_cards.get(card['id'], card))
     ids = {c['id'] for c in cards}
-    source_ids = {card['id'] for card in bundle['data']['cards']}
+    source_ids = set(source_cards)
     active_groups = [g for g in bundle['data']['partnerGroups']
                      if g['mainCardId'] in ids and not g.get('trashedAt') and not g.get('reservedAt')]
     groups = []
@@ -460,7 +477,7 @@ def main():
         if 'U_CARD_206' in ids:
             key = 'JUNNA_U_CARD_206_POWER'
             powers[key + '.description'] = next(c['text'] for c in cards if c['id'] == 'U_CARD_206')
-            powers[key + '.smartDescription'] = '每打出[blue]{Threshold}[/blue]张[gold]知识[/gold]牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）'
+            powers[key + '.smartDescription'] = '再打出[blue]{CardsLeft}[/blue]张[gold]知识[/gold]牌，获得[blue]{Amount}[/blue]点能量。'
         for cid, power_id, text in (
             ('U_CARD_320', 'JUNNA_ARROW_EXPOSURE_POWER', '[gold]飞矢[/gold]对其造成的伤害增加50%。'),
         ):

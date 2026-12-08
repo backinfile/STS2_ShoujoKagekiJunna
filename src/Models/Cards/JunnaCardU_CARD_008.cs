@@ -13,8 +13,6 @@ public sealed class JunnaCardU_CARD_008() : CatalogCard("U_CARD_008", 1, CardTyp
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("N0", 1)];
 
-    internal override bool CanBeGeneratedAsKnowledgeMember => false;
-
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         var previous = Owner.Creature.GetPower<JunnaPowerU_CARD_008>()?.Amount ?? 0;

@@ -16,8 +16,6 @@ public sealed class JunnaPowerU_CARD_287() : CardGrantPower("U_CARD_287")
 
     protected override bool UsesNativeDescription => true;
 
-    protected override string IconId => "NEXT_CARD_BONUS";
-
     protected override int AmountPerGrant(Grant grant) => grant.V(JunnaCardU_CARD_287.DelayKey);
 
     protected override void Installed(CatalogCard card)

@@ -427,14 +427,16 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
             await playModel('JUNNA_U_CARD_033', card.id);
             if ((await state()).player.energy !== initial - 4) throw new Error('The discount should be used up');
         } else if (card.id === 'U_CARD_206') {
-            const initial = (await state()).player.energy;
             await playModel('JUNNA_JK49B', card.id);
+            await playModel(card.modelId, card.id);
+            const stacked = (await state()).player.energy;
             await playModel('JUNNA_JK49B', card.id);
-            if ((await state()).player.energy !== initial) throw new Error('Energy changed before the third knowledge play');
+            if ((await state()).player.energy !== stacked) throw new Error('Energy changed before the third knowledge play');
+            await saveImage('/screenshot', path.join(directory, 'stacked-progress.png'));
             await endTurn(card.id);
             const nextTurn = (await state()).player.energy;
             await playModel('JUNNA_JK49B', card.id);
-            if ((await state()).player.energy !== nextTurn + 1) throw new Error('Missing energy on third knowledge play');
+            if ((await state()).player.energy !== nextTurn + 2) throw new Error('Missing stacked energy on third knowledge play');
         } else if (['JK37C', 'U_CARD_181'].includes(card.id)) {
             await playModel('JUNNA_STRIKE', card.id);
             await playModel('JUNNA_STRIKE', card.id);

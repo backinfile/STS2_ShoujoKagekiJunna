@@ -15,7 +15,7 @@ namespace ShoujoKagekiJunna.Models;
 public sealed class JunnaPositionStrengthPower : TemporaryStrengthPower, ICustomPower
 {
     public override AbstractModel OriginModel => ModelDb.Card<JunnaCardU_CARD_286>();
-    public string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/NEXT_CARD_BONUS.png";
+    public string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/POSITION_STRENGTH.png";
     public string CustomBigIconPath => CustomPackedIconPath;
     public string CustomBigBetaIconPath => CustomBigIconPath;
 }

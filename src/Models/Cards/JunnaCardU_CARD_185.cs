@@ -19,8 +19,6 @@ public sealed class JunnaCardU_CARD_185() : CatalogCard("U_CARD_185", 1, CardTyp
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(12, ValueProp.Move), new DynamicVar(CardsKey, 1)];
 
-    internal override bool CanBeGeneratedAsKnowledgeMember => false;
-
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
         => await Attack(context, CardActions.ResolveTarget(play));
 

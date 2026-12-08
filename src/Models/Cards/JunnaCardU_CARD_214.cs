@@ -16,8 +16,6 @@ public sealed class JunnaCardU_CARD_214() : CatalogCard("U_CARD_214", 1, CardTyp
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar(CardsKey, 2)];
 
-    internal override bool CanBeGeneratedAsKnowledgeMember => false;
-
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay play) => Task.CompletedTask;
 
     internal override Task OnPermanentShineDepleted(ShineDepletionContext context)

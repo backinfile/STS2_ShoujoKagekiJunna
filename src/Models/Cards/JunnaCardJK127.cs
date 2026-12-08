@@ -13,8 +13,6 @@ public sealed class JunnaCardJK127() : CatalogCard("JK127", 1, CardType.Power, C
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("N0", 1)];
 
-    internal override bool CanBeGeneratedAsKnowledgeMember => false;
-
     CharacterModel ITomeCard.TomeCharacter => ModelDb.Character<Junna>();
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Combat;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
@@ -10,6 +11,8 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using ShoujoKageki.Core.V1;
@@ -307,6 +310,9 @@ internal sealed partial class AuditScenario
         state.Energy = 4;
         await Play(await Add(Id, upgrade: upgraded));
         Check("能力按基础或升级费用打出", state.Energy, upgraded ? 4 : 3);
+        var power = player.Creature.GetPower<JunnaPowerU_CARD_206>()!;
+        Check("初始能量层数", power.Amount, 1);
+        Check("初始知识牌倒计数", power.DynamicVars["CardsLeft"].IntValue, 3);
 
         var nonKnowledge = await Add("JB02");
         CostChanges.SetFixed(nonKnowledge, 0);
@@ -330,12 +336,18 @@ internal sealed partial class AuditScenario
         Check("跨回合第三张知识返能", state.Energy, upgraded ? 4 : 3);
         await PlayFreeKnowledge();
         await Play(await Add(Id, upgrade: true));
+        Check("能力叠加返还能量", power.Amount, 2);
+        Check("叠层保留已有知识进度", power.DynamicVars["CardsLeft"].IntValue, 2);
         await PlayFreeKnowledge();
         Check("零费能力牌不计为知识", state.Energy, upgraded ? 4 : 3);
+        var powerNode = NCombatRoom.Instance!.FindChildren("*", "", true, false).OfType<NPower>()
+            .Single(node => node.Model == power);
+        Check("Power同时显示能量与剩余知识牌数", powerNode.GetNode<MegaLabel>("%AmountLabel").Text, "2 · 1");
         await PlayFreeKnowledge();
-        Check("原有效果先达到三张", state.Energy, upgraded ? 5 : 4);
+        Check("触发时一次返还叠加后的能量", state.Energy, upgraded ? 6 : 5);
+        Check("触发后图标倒计数重置", powerNode.GetNode<MegaLabel>("%AmountLabel").Text, "2 · 3");
         await PlayFreeKnowledge();
-        Check("第二份效果独立达到三张", state.Energy, upgraded ? 6 : 5);
+        Check("全部层数共享一个倒计数", state.Energy, upgraded ? 6 : 5);
     }
 
     private async Task CheckCreateOneself()
@@ -370,15 +382,19 @@ internal sealed partial class AuditScenario
 
     private async Task CheckSparring()
     {
-        var restricted = new[] { "U_CARD_179", "U_CARD_185", "U_CARD_008", "JK127" }.Select(CardCatalog.Model).ToArray();
+        var restricted = new[] { "U_CARD_179", "U_CARD_185", "U_CARD_008", "U_CARD_214", "JK127" }
+            .Select(CardCatalog.Model).ToArray();
         var reserved = new[] { "U_CARD_187", "U_CARD_188" }.Select(CardCatalog.Model).ToArray();
         var controls = new[] { "JA145", "U_CARD_186" }.Select(CardCatalog.Model).ToArray();
         var generated = CardFactory.FilterForCombat(restricted.Concat(reserved).Concat(controls)).ToArray();
+        Check("战斗生成限制同步到卡池定义",
+            CardCatalog.Cards.Where(card => card.NoCombatGeneration).Select(card => card.ModelId)
+                .ToHashSet().SetEquals(restricted.Select(card => card.Id.Entry)), true);
         Check("备用流星牌退出卡库及普通奖励池", reserved.All(card => !card.ShouldShowInCardLibrary && !CardCatalog.IsRewardCard(card)), true);
         Check("原生战斗生成只保留合法牌", generated.SequenceEqual(controls), true);
         var allowsKnowledgeGrant = AccessTools.Method(typeof(CardCatalog), "CanGenerateAsKnowledgeMember").CreateDelegate<Func<CardModel, bool>>();
         Check("战斗中的知识附带发放排除限制牌", restricted.All(card => !allowsKnowledgeGrant(card)), true);
-        Check("永久闪耀收益牌仍可进入普通奖励池", restricted.Take(3).All(CardCatalog.IsRewardCard), true);
+        Check("永久收益牌仍可进入普通奖励池", restricted.Take(4).All(CardCatalog.IsRewardCard), true);
 
         await CheckFriendsOnShineDepletion(9, upgraded ? 2 : 1);
     }

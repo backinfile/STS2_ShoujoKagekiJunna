@@ -15,7 +15,7 @@ public sealed class JunnaHuntingRevuePower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
-    public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/CAGED.png";
+    public override string CustomPackedIconPath => JunnaMod.ResourceRoot + "images/powers/U_CARD_208.png";
     public override string CustomBigIconPath => CustomPackedIconPath;
 
     internal static async Task OnEnemyLocked(PlayerChoiceContext context, Creature target, CardModel arrow)
