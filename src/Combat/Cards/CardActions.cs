@@ -48,16 +48,14 @@ public static class CardActions
         })).ToArray();
     }
 
-    internal static async Task ChooseFreeUntilPlayed(PlayerChoiceContext context, CardModel source, PileType type,
-        Action<CardEnergyCost>? onDiscount = null)
+    internal static async Task ChooseDiscardedFreeUntilPlayed(PlayerChoiceContext context, JunnaCard source, int count)
     {
-        var pile = type.GetPile(source.Owner);
-        foreach (var card in await Choose(context, source, pile.Cards.Where(HasNumericCost)))
+        var pile = PileType.Discard.GetPile(source.Owner);
+        var candidates = pile.Cards.Where(HasNumericCost).ToArray();
+        foreach (var card in await Choose(context, source, candidates, Math.Min(count, candidates.Length)))
         {
             if (card.Pile != pile) continue;
-            card.EnergyCost.SetUntilPlayed(0);
-            onDiscount?.Invoke(card.EnergyCost);
-            card.InvokeEnergyCostChanged();
+            CostChanges.SetFreeUntilPlayed(card, source);
         }
     }
 

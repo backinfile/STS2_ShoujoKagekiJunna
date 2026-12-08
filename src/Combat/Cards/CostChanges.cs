@@ -2,13 +2,53 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using ShoujoKagekiJunna.Models;
 
 namespace ShoujoKagekiJunna.Combat;
 
-/// <summary>An X-cost exchanged for a number still resolves its X payload from the amount actually paid.</summary>
 public static class CostChanges
 {
+    private static readonly ConditionalWeakTable<CardEnergyCost, HashSet<string>> FreeUntilPlayedSources = new();
+
+    internal static void SetFreeUntilPlayed(CardModel card, JunnaCard source)
+    {
+        var cost = card.EnergyCost;
+        cost.SetUntilPlayed(0);
+        FreeUntilPlayedSources.GetOrCreateValue(cost).Add(CardCatalog.Get(source.DesignId).ModelId);
+        card.InvokeEnergyCostChanged();
+    }
+
+    [HarmonyPatch(typeof(CardModel), nameof(CardModel.HoverTips), MethodType.Getter)]
+    private static class DiscountTips
+    {
+        private static void Postfix(CardModel __instance, ref IEnumerable<IHoverTip> __result)
+        {
+            if (!FreeUntilPlayedSources.TryGetValue(__instance.EnergyCost, out var sources)) return;
+            foreach (string id in sources)
+                __result = __result.Append(new HoverTip(new LocString("cards", id + ".title"),
+                    new LocString("gameplay_ui", "JUNNA.FREE_UNTIL_PLAYED")));
+        }
+    }
+
+    [HarmonyPatch(typeof(CardEnergyCost), nameof(CardEnergyCost.Clone))]
+    private static class CopyDiscountTips
+    {
+        private static void Postfix(CardEnergyCost __instance, CardEnergyCost __result)
+        {
+            if (FreeUntilPlayedSources.TryGetValue(__instance, out var sources))
+                FreeUntilPlayedSources.GetOrCreateValue(__result).UnionWith(sources);
+        }
+    }
+
+    [HarmonyPatch(typeof(CardEnergyCost), nameof(CardEnergyCost.AfterCardPlayedCleanup))]
+    private static class ClearDiscountTips
+    {
+        private static void Postfix(CardEnergyCost __instance) => FreeUntilPlayedSources.Remove(__instance);
+    }
+
     private sealed class FormerX { public int Captured; }
     private static readonly ConditionalWeakTable<CardModel, FormerX> FixedX = new();
     internal static void CaptureFreePayment(CardModel card)

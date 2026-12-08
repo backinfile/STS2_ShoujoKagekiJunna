@@ -1,6 +1,6 @@
 {
   "SHOUJOKAGEKIJUNNA-KNOWLEDGE.title": "知识",
-  "SHOUJOKAGEKIJUNNA-KNOWLEDGE.description": "获得知识牌时，同时获得关联的其他牌。",
+  "SHOUJOKAGEKIJUNNA-KNOWLEDGE.description": "从卡牌奖励中获得此牌时，同时获得关联的其他知识牌。",
   "SHOUJOKAGEKIJUNNA-CHAIN_KNOWLEDGE.title": "连锁知识",
   "SHOUJOKAGEKIJUNNA-CHAIN_KNOWLEDGE.description": "获得连锁知识时，同时获得同一奖励界面的其他牌，并将它们设为关联牌。",
   "SHOUJOKAGEKIJUNNA-ARROW.title": "飞矢",

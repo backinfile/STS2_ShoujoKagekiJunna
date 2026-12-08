@@ -65,7 +65,7 @@ SELECTION_PROMPTS = {
     "JK73B": "选择1张反证。",
     "JK126": "选择2张关联牌。",
     "U_CARD_346": "选择弃牌堆中的1张牌。",
-    "U_CARD_348": "选择1张牌。",
+    "U_CARD_348": "选择弃牌堆中的{Cards}张牌。",
     "JK127": "选择至多1张牌。",
     "U_CARD_278": "选择抽牌堆{Cards}张牌作为{Turns}回合飞矢打出。",
 }
@@ -409,11 +409,11 @@ def main():
         (ROOT / f'ShoujoKagekiJunna/localization/{lang}/cards.json').write_text(json.dumps(localization, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         keywords_path = ROOT / f'ShoujoKagekiJunna/localization/{lang}/card_keywords.json'
         keywords = json.loads(keywords_path.read_text(encoding='utf-8'))
-        knowledge = next(item for item in bundle['data']['mechanisms'] if item['id'] == 'ME_PARTNER')
         if lang == 'zhs':
+            terms = {item['id']: item for item in bundle['data']['terms']}
+            knowledge = terms['KW_PARTNER']
             keywords['SHOUJOKAGEKIJUNNA-KNOWLEDGE.title'] = knowledge['name']
             keywords['SHOUJOKAGEKIJUNNA-KNOWLEDGE.description'] = knowledge['definition']
-            terms = {item['id']: item for item in bundle['data'].get('terms', [])}
             if arrow := terms.get('KW_STAGE'):
                 keywords['SHOUJOKAGEKIJUNNA-ARROW.title'] = arrow['name']
                 keywords['SHOUJOKAGEKIJUNNA-ARROW.description'] = arrow['definition']

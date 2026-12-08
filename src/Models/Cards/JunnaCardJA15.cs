@@ -8,7 +8,7 @@ using ShoujoKagekiJunna.Combat;
 namespace ShoujoKagekiJunna.Models;
 
 [CustomID("JUNNA_JA15")]
-public sealed class JunnaCardJA15() : JunnaArrowCard("JA15", 1, CardRarity.Uncommon, TargetType.Self)
+public sealed class JunnaCardJA15() : JunnaArrowCard("JA15", 1, CardRarity.Common, TargetType.Self)
 {
     private const string DrawCountKey = "N0";
 

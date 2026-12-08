@@ -1,5 +1,5 @@
 {
-  "revision": 8045,
+  "revision": 8073,
   "cards": [
     {
       "id": "JA15",
@@ -12,7 +12,7 @@
       "type": "飞矢",
       "target": "Self",
       "arrowSubtype": "技能",
-      "rarity": "罕见",
+      "rarity": "普通",
       "pool": true,
       "knowledge": false,
       "exhaust": false,
@@ -914,8 +914,8 @@
           "upgraded": 3
         }
       ],
-      "text": "知识。获得2点能量。升级时单独获得一张新知。可多次升级。消耗。",
-      "upgradedText": "知识。获得3点能量。升级时单独获得一张新知。可多次升级。消耗。",
+      "text": "知识。获得2点能量。升级时获得一张新知。可多次升级。消耗。",
+      "upgradedText": "知识。获得3点能量。升级时获得一张新知。可多次升级。消耗。",
       "arrowFocus": {
         "x": 0.5,
         "y": 0.5
@@ -1392,8 +1392,8 @@
           "upgraded": 1
         }
       ],
-      "text": "战斗结束时，可以单独复制牌组中的1张知识牌。",
-      "upgradedText": "战斗结束时，可以单独复制牌组中的1张知识牌。",
+      "text": "战斗结束时，可以复制牌组中的1张知识牌。",
+      "upgradedText": "战斗结束时，可以复制牌组中的1张知识牌。",
       "noCombatGeneration": true
     },
     {
@@ -3683,11 +3683,11 @@
       "type": "技能",
       "target": "Self",
       "arrowSubtype": "技能",
-      "rarity": "普通",
+      "rarity": "罕见",
       "pool": true,
       "knowledge": false,
-      "exhaust": false,
-      "upgradedExhaust": false,
+      "exhaust": true,
+      "upgradedExhaust": true,
       "retain": false,
       "upgradedRetain": false,
       "innate": false,
@@ -3697,8 +3697,8 @@
       "values": [
         {
           "name": "Block",
-          "base": 6,
-          "upgraded": 8
+          "base": 8,
+          "upgraded": 12
         },
         {
           "name": "N1",
@@ -3706,8 +3706,8 @@
           "upgraded": 0
         }
       ],
-      "text": "获得6点格挡。选择弃牌堆中的一张牌，使其在下次打出前耗能为0。",
-      "upgradedText": "获得8点格挡。选择弃牌堆中的一张牌，使其在下次打出前耗能为0。"
+      "text": "获得8点格挡。选择弃牌堆中的一张牌，使其在下次打出前耗能为0。消耗。",
+      "upgradedText": "获得12点格挡。选择弃牌堆中的一张牌，使其在下次打出前耗能为0。消耗。"
     },
     {
       "id": "U_CARD_347",
@@ -3747,7 +3747,7 @@
       "className": "JunnaCardU_CARD_348",
       "name": "连结梦想",
       "cost": 2,
-      "upgradedCost": 1,
+      "upgradedCost": 2,
       "costsX": false,
       "type": "技能",
       "target": "Self",
@@ -3755,8 +3755,8 @@
       "rarity": "罕见",
       "pool": true,
       "knowledge": false,
-      "exhaust": true,
-      "upgradedExhaust": true,
+      "exhaust": false,
+      "upgradedExhaust": false,
       "retain": false,
       "upgradedRetain": false,
       "innate": false,
@@ -3766,12 +3766,17 @@
       "values": [
         {
           "name": "N0",
+          "base": 2,
+          "upgraded": 3
+        },
+        {
+          "name": "N1",
           "base": 0,
           "upgraded": 0
         }
       ],
-      "text": "选择抽牌堆和弃牌堆各一张牌，它们在下次打出前耗能为0。消耗。",
-      "upgradedText": "选择抽牌堆和弃牌堆各一张牌，它们在下次打出前耗能为0。消耗。"
+      "text": "选择弃牌堆2张牌，使它们在下次打出前耗能为0。",
+      "upgradedText": "选择弃牌堆3张牌，使它们在下次打出前耗能为0。"
     }
   ],
   "groups": [

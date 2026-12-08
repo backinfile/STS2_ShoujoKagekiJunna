@@ -526,21 +526,21 @@ internal sealed partial class AuditScenario
         if (Id is "U_CARD_346" or "U_CARD_348")
         {
             var card = _selected!;
-            static int RebirthTips(CardModel model) => model.HoverTips.OfType<HoverTip>()
-                .Count(tip => tip.Title == "重获新生" && tip.Description == "直到下次打出前耗能为0");
-            if (Id == "U_CARD_346")
-            {
-                Check("重获新生向自己打出", _source.TargetType, TargetType.Self);
-                Check("只有被选中的原牌显示减费提示", CardActions.All(player).Where(c => RebirthTips(c) > 0).SequenceEqual([card]), true);
-            }
+            int DiscountTips(CardModel model) => model.HoverTips.OfType<HoverTip>()
+                .Count(tip => tip.Title == definition.Name && tip.Description == "直到下次打出前耗能为0");
+            Check("向自己打出", _source.TargetType, TargetType.Self);
+            var marked = CardActions.All(player).Where(c => DiscountTips(c) > 0).ToArray();
+            Check("仅选中的弃牌带有来源提示", marked.Length, Id == "U_CARD_346" ? 1 : upgraded ? 3 : 2);
+            Check("标记随弃牌原件生效", marked.All(c => c.Pile?.Type == PileType.Discard && CardActions.Cost(c) == 0), true);
             await CardPileCmd.Add(card, PileType.Hand);
             player.PlayerCombatState!.IncrementTurnNumber();
-            Check("减费提示随原牌进入手牌并区分来源", RebirthTips(card), Id == "U_CARD_346" ? 1 : 0);
+            Check("减费提示随原牌进入手牌并区分来源", DiscountTips(card), 1);
             int energy = player.PlayerCombatState.Energy;
             await Play(card);
             Check("下次打出不支付能量", player.PlayerCombatState.Energy, energy);
             Check("打出后恢复原费", CardActions.Cost(card), 1);
-            Check("打出后清除重获新生提示", RebirthTips(card), 0);
+            Check("打出后清除此牌的减费提示", DiscountTips(card), 0);
+            Check("其余选中牌继续显示提示", marked.Where(c => c != card).All(c => DiscountTips(c) == 1), true);
         }
         if (Id == "U_CARD_343")
         {

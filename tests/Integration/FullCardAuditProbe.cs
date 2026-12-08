@@ -239,6 +239,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             }
             if (Id is "U_CARD_346" or "U_CARD_348")
                 _selected = await Add("JB02", PileType.Discard);
+            if (Id == "U_CARD_348" && variant != "combo")
+                for (int i = 0; i < 3; i++) await Add("JB02", PileType.Discard);
             if (Id == "U_CARD_347")
                 foreach (string arrowId in new[] { "JB03", "JA15" })
                 {
@@ -319,7 +321,7 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             if (Empty) await Add("JB02", PileType.Draw, upgrade: true);
             if (recording) await Add("JA71");
         }
-        if (Id is "U_CARD_278" or "U_CARD_348")
+        if (Id == "U_CARD_278")
             _drawOrder = player.PlayerCombatState.DrawPile.Cards.ToArray();
         if (definition.CostsX) player.PlayerCombatState.Energy = Empty ? 0 : 3;
         if (Id == "JA67") player.PlayerCombatState.Energy = upgraded ? definition.UpgradedCost : definition.Cost;
@@ -799,8 +801,14 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                 card => CardCatalog.DesignId(card) == "B" && !card.IsUpgraded), 1);
         if (Id is "U_CARD_346" or "U_CARD_348" && _selected != null)
             Check("选中的弃牌原件留在原堆并降至零费", _selected.Pile?.Type == PileType.Discard && CardActions.Cost(_selected) == 0, true);
-        if (Id == "U_CARD_348" && !Empty)
-            Check("选中的抽牌堆原件降至零费", CardActions.Cost(_drawOrder[0]), 0);
+        if (Id == "U_CARD_348")
+        {
+            int expectedDiscounts = Empty ? 0 : Enhanced ? 1 : upgraded ? 3 : 2;
+            var discounted = player.PlayerCombatState!.DiscardPile.Cards.Count(c =>
+                c != _source && c is JunnaDefend && CardActions.Cost(c) == 0);
+            Check("按升级张数及弃牌堆实际可选数量降费", discounted, expectedDiscounts);
+            Check("连结梦想打出后进入弃牌堆", _source.Pile?.Type, PileType.Discard);
+        }
         if (Id == "U_CARD_347")
             Check("已布置飞矢升级数量", _helpers.Count(card => ArrowCombat.Find(card) != null && card.IsUpgraded), Empty ? 0 : upgraded ? 2 : 1);
         if (Id == "JA53")
