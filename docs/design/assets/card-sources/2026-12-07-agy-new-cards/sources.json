@@ -1,0 +1,63 @@
+[
+  {
+    "frame": "tv02-16",
+    "crop": [
+      246,
+      80,
+      1320,
+      990
+    ],
+    "artWork": "TV第2话《命运的舞台》·练习室窗边，纯那与奈奈同框",
+    "fit": "纯那在奈奈身旁停下来调整状态，对应获得格挡后让一张弃牌获得再次投入行动的机会。",
+    "nameUrl": "https://www.uta-net.com/song/252413/",
+    "id": "U_CARD_346",
+    "name": "重获新生",
+    "original": "生まれ変わった",
+    "imageUrl": "https://xenodude.com/wp-content/uploads/2024/06/revue-starlight-ep.-2-16.png",
+    "imagePage": "https://xenodude.com/2024/06/19/revue-starlight-ep-2/",
+    "sourcePath": "docs/design/assets/card-sources/2026-12-07-agy-new-cards/originals/U_CARD_346.png",
+    "portraitPath": "docs/design/assets/card-sources/2026-12-07-agy-new-cards/portraits/U_CARD_346.jpg",
+    "originalSize": [
+      1920,
+      1080
+    ],
+    "portraitSize": [
+      960,
+      720
+    ],
+    "originalSha256": "3403685e167e83a80f3ad12c67fb6caf948f4e9dc91d2be202f978ab876f6a5f",
+    "portraitSha256": "46a176e22e8857df4ae0b3b7cbe2107ee49999b2b6dc601a697e5073ff63c833",
+    "assetId": "original-xenodude-u-card-346-20261207"
+  },
+  {
+    "frame": "tv01-18",
+    "crop": [
+      252,
+      0,
+      1440,
+      1080
+    ],
+    "artWork": "TV第1话《舞台少女》·热情的Revue，纯那手持箭矢与神乐光的短刀近身对峙",
+    "fit": "纯那在神乐光的短刀前握住箭矢维持架势，近身对峙体现守备，手中的箭对应保住并强化已布置的飞矢。",
+    "nameUrl": "https://www.uta-net.com/song/271934/",
+    "id": "U_CARD_347",
+    "name": "打磨原石",
+    "original": "原石が磨かれる",
+    "imageUrl": "https://xenodude.com/wp-content/uploads/2024/06/revue-starlight-ep.-1-18.png",
+    "imagePage": "https://xenodude.com/2024/06/18/revue-starlight-ep-1/",
+    "sourcePath": "docs/design/assets/card-sources/2026-12-07-agy-new-cards/originals/U_CARD_347.png",
+    "portraitPath": "docs/design/assets/card-sources/2026-12-07-agy-new-cards/portraits/U_CARD_347.jpg",
+    "originalSize": [
+      1920,
+      1080
+    ],
+    "portraitSize": [
+      960,
+      720
+    ],
+    "originalSha256": "3574181980aad7b582b1c5337d425ce3734f2039be20dc1fdfbcf18218341ad6",
+    "portraitSha256": "8f5c73cbf1cdfbf83cfa1b6804c6bdbc4540a2184cb52326a564c5d589499920",
+    "assetId": "original-xenodude-u-card-347-guard-20261207",
+    "selectionNote": "agy 核对了原作名称和候选帧。工作台牌效改为格挡后，按最新牌面改选它查看过的纯那持箭近身对峙帧。两个角色与武器均保留在裁图中。"
+  }
+]
