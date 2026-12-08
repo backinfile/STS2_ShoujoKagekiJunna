@@ -111,16 +111,16 @@ public static partial class ArrowCombat
         bool exhaust = card.Owner.Creature.GetPower<JunnaPowerJA105>()?.MakesArrowsExhaust == true;
         if (exhaust) card.AddKeyword(CardKeyword.Exhaust);
         int round = card.Owner.PlayerCombatState!.TurnNumber;
-        Creature? lockedEnemy = null;
+        Creature[] lockedEnemies = [];
         if (ReplayedDeployment.Value is { } replay && replay.Card == card && replay.Combat == card.CombatState)
         {
             turns = replay.Remaining;
             round = replay.DeployedRound;
-            lockedEnemy = replay.LockedEnemy;
+            lockedEnemies = replay.LockedEnemies;
         }
         else turns += AddedTurns(card);
         return new(card, play, turns, round, resolve)
-            { ExhaustAfterResolve = exhaust, Payload = payload, LockedEnemy = lockedEnemy };
+            { ExhaustAfterResolve = exhaust, Payload = payload, LockedEnemies = lockedEnemies };
     }
 
     private static ArrowDeployment Register(ArrowDeployment arrow)

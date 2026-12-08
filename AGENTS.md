@@ -6,6 +6,8 @@
 - `data/card-pool.json` 为编译时嵌入的运行卡池，`ShoujoKagekiJunna/` 为游戏资源，`docs/design/` 为工作台，`docs/implementation/` 为实现记录，`tests/Integration/` 为独立测试模组。公共构建配置在 `Directory.Build.props`。
 - 构建：`./build.ps1 -CorePackage <Core发行目录>`；产物为 `dist/ShoujoKagekiJunna/`，运行时依赖独立 Core 与 BaseLib 工坊条目。`tools/prepare-workshop.ps1 -CoreWorkshopId <Core工坊ID> -PreviewImage <预览PNG> -OutputDirectory <新目录>` 生成仅含 Junna 的工坊工作区及必需物品配置。
 
+- 向 Steam 游戏安装模组前，确认该安装目录的游戏进程已退出。Godot 按启动时读取的 PCK 索引加载资源，运行中替换 PCK 会使后续场景读取到错误位置。
+
 # 卡牌效果实现
 
 - 从工作台同步卡牌时，按[原版卡牌实现与同步约定](docs/implementation/native-card-models.md)逐张实现。基础值、出牌顺序和升级差异写入该牌的 C# 类，持续效果写入对应能力类；共用飞矢、知识、选牌等机制。同步脚本负责卡池资料、本地化和资源。

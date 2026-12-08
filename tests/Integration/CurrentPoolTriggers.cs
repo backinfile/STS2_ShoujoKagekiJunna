@@ -244,23 +244,30 @@ internal sealed partial class AuditScenario
         CheckDebuffs("已有飞矢不补触发", 0);
 
         await ArrowCombat.Accelerate(_context, ArrowCombat.Find(oldArrow)!, 0);
-        await Play(await Add("JA58"));
+        var groupArrow = await Add("JA58");
+        await Play(groupArrow);
+        CheckDebuffs("全体飞矢布置时对标记目标触发一次", 1);
         var otherArrow = await Add("JB03");
         await PlayAt(otherArrow, other);
-        CheckDebuffs("全体飞矢和其他目标跳过", 0);
+        CheckDebuffs("单体飞矢指定其他敌人时不触发", 1);
         await PlayAt(await Add("JB03"), marked);
-        CheckDebuffs("新锁定触发一次", 1);
+        CheckDebuffs("新锁定触发一次", 2);
         Check("其他目标没有易伤和虚弱", !other.HasPower<VulnerablePower>() && !other.HasPower<WeakPower>(), true);
 
         await PlayAt(await Add(Id), marked);
         Check("同一玩家的第二份标记独立生效", marked.Powers.OfType<JunnaHuntingRevuePower>().Sum(power => power.Amount), 2);
         await PlayAt(await Add("JK37B"), marked);
         Check("囚禁让其他飞矢改锁目标", ArrowCombat.Find(otherArrow)?.Target == marked, true);
-        CheckDebuffs("只给刚改锁的飞矢叠加两份", 3);
+        CheckDebuffs("只给刚改锁的飞矢叠加两份", 4);
         await PlayAt(await Add("JK37B"), marked);
-        CheckDebuffs("囚禁连续指定同一目标", 3);
+        CheckDebuffs("囚禁连续指定同一目标", 4);
+        await PlayAt(await Add(Id), other);
         await ArrowCombat.CopyAll(_context, player);
-        CheckDebuffs("三个新增的单体飞矢复制各触发两份", 9);
+        CheckDebuffs("三张单体和一张全体飞矢复制各触发两份", 12);
+        Check("全体复制对第二名标记敌人触发一份易伤", other.GetPower<VulnerablePower>()?.Amount, 1);
+        Check("全体复制对第二名标记敌人触发一份虚弱", other.GetPower<WeakPower>()?.Amount, 1);
+        await Finish(groupArrow);
+        CheckDebuffs("全体飞矢到期只结算牌面三层减益", 15);
     }
 
     private async Task CheckLightTheWay()
