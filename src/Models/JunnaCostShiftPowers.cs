@@ -13,9 +13,10 @@ public sealed partial class JunnaPowerU_CARD_240
 
     protected override async Task CardPlayed(Grant grant, PlayerChoiceContext context, CardPlay play)
     {
-        if (play.Resources.EnergyValue < grant.V("EnergyThreshold") || !grant.Take(1)) return;
+        if (!ShoujoKageki.Core.V1.Shine.IsShineCard(play.Card)) return;
         Flash();
-        await ArrowCombat.AccelerateAll(context, play.Card.Owner, grant.V("Turns"));
+        await CreatureCmd.Damage(context, Owner.CombatState!.HittableEnemies, grant.V("Damage"),
+            ValueProp.Unpowered, Owner);
     }
 }
 

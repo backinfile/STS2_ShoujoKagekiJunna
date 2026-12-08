@@ -7,7 +7,7 @@ namespace ShoujoKagekiJunna.Models;
 public sealed partial class JunnaCardJK235
 {
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay play)
-        => PowerCmd.Apply<JunnaPowerJK235>(context, Owner.Creature, 1, Owner.Creature, this);
+        => CatalogPower.Install<JunnaPowerJK235>(this, context, play);
 
     protected override void OnUpgrade() => ApplyCatalogUpgrade();
 }

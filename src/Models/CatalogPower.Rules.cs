@@ -12,23 +12,6 @@ using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
 
-public sealed partial class JunnaPowerA
-{
-    protected override async Task TurnEnding(Grant grant, PlayerChoiceContext context)
-    {
-        if (Owner.IsDead) return;
-        Flash();
-        using var single = KnowledgeCombat.SingleCard();
-        var added = new List<CardPileAddResult>();
-        for (int i = 0; i < grant.V("Cards"); i++)
-        {
-            var card = Owner.CombatState!.CreateCard<JunnaCardB>(Owner.Player!);
-            added.Add(await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, Owner.Player, CardPilePosition.Random));
-        }
-        CardCmd.PreviewCardPileAdd(added, style: added.Count > 5 ? CardPreviewStyle.MessyLayout : CardPreviewStyle.HorizontalLayout);
-    }
-}
-
 public sealed partial class JunnaPowerJA105
 {
     internal bool MakesArrowsExhaust => _grants.Count > 0;

@@ -48,11 +48,20 @@ public static class CardActions
         })).ToArray();
     }
 
+    internal static async Task ChooseFreeUntilPlayed(PlayerChoiceContext context, CardModel source, PileType type)
+    {
+        var pile = type.GetPile(source.Owner);
+        foreach (var card in await Choose(context, source, pile.Cards.Where(HasNumericCost)))
+        {
+            if (card.Pile != pile) continue;
+            card.EnergyCost.SetUntilPlayed(0);
+            card.InvokeEnergyCostChanged();
+        }
+    }
+
     public static async Task<CardModel[]> DrawMatching(PlayerChoiceContext context, Player player,
         Func<CardModel, bool> predicate, int count)
     {
-        if (KnowledgeDrawSelection.GetSource(player) is { } source)
-            return await KnowledgeDrawSelection.Choose(context, source, count);
         var drawn = new List<CardModel>();
         for (int i = 0; i < count; i++)
         {

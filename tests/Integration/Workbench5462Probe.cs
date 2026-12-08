@@ -73,12 +73,10 @@ public sealed class Workbench5462Command : AbstractConsoleCmd
                     var existing = new List<CardModel>();
                     for (int n = 0; n < 3; n++) existing.Add(await Add(player, "JB02", pile: PileType.Draw));
                     await Play(await Add(player, "A", up));
-                    Equal(player.PlayerCombatState!.Energy, up ? 19 : 18, "Paid energy");
-                    await player.Creature.GetPower<JunnaPowerA>()!.BeforeSideTurnEnd(Context, CombatSide.Player, [player.Creature]);
-                    var draw = player.PlayerCombatState.DrawPile.Cards;
-                    Equal(draw.Count, 4, "One generated note");
-                    Equal(draw.Where(c => existing.Contains(c)).SequenceEqual(existing), true, "Original draw order preserved");
-                    Equal(draw.Count(c => CardCatalog.DesignId(c) == "B" && !c.IsUpgraded), 1, "Base note version");
+                    Equal(player.PlayerCombatState!.Energy, 19, "Paid energy");
+                    Equal(player.Creature.Block, up ? 9 : 7, "Immediate block");
+                    Equal(player.PlayerCombatState.DrawPile.Cards.SequenceEqual(existing), true, "Draw pile unchanged");
+                    Equal(player.PlayerCombatState.DiscardPile.Cards.Count(c => CardCatalog.DesignId(c) == "B" && !c.IsUpgraded), 1, "One base note in discard");
                 });
                 await Case("JA43 block and one acceleration " + up, async () =>
                 {

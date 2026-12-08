@@ -21,9 +21,6 @@ public sealed partial class JunnaCardA() : CatalogCard("A");
 [CustomID("JUNNA_B")]
 public sealed partial class JunnaCardB() : CatalogCard("B");
 
-[CustomID("JUNNA_JK27")]
-public sealed partial class JunnaCardJK27() : CatalogCard("JK27");
-
 [CustomID("JUNNA_JK32")]
 public sealed partial class JunnaCardJK32() : CatalogCard("JK32");
 
@@ -50,6 +47,9 @@ public sealed partial class JunnaCardJH19() : CatalogCard("JH19");
 
 [CustomID("JUNNA_JA64")]
 public sealed partial class JunnaCardJA64() : CatalogCard("JA64");
+
+[CustomID("JUNNA_JA65")]
+public sealed partial class JunnaCardJA65() : CatalogCard("JA65");
 
 [CustomID("JUNNA_JA67")]
 public sealed partial class JunnaCardJA67() : CatalogCard("JA67");
@@ -149,9 +149,6 @@ public sealed partial class JunnaCardJK206B() : CatalogCard("JK206B");
 [CustomID("JUNNA_JK235")]
 public sealed partial class JunnaCardJK235() : CatalogCard("JK235");
 
-[CustomID("JUNNA_JK235B")]
-public sealed partial class JunnaCardJK235B() : CatalogCard("JK235B");
-
 [CustomID("JUNNA_JK260")]
 public sealed partial class JunnaCardJK260() : CatalogCard("JK260");
 
@@ -194,9 +191,6 @@ public sealed partial class JunnaCardU_CARD_016() : CatalogCard("U_CARD_016");
 
 [CustomID("JUNNA_U_CARD_017")]
 public sealed partial class JunnaCardU_CARD_017() : CatalogCard("U_CARD_017");
-
-[CustomID("JUNNA_JK400B")]
-public sealed partial class JunnaCardJK400B() : CatalogCard("JK400B");
 
 [CustomID("JUNNA_U_CARD_030")]
 public sealed partial class JunnaCardU_CARD_030() : CatalogCard("U_CARD_030");
@@ -251,10 +245,6 @@ public sealed partial class JunnaCardU_CARD_207() : CatalogCard("U_CARD_207");
 [CustomID("JUNNA_U_CARD_208")]
 public sealed partial class JunnaCardU_CARD_208() : CatalogCard("U_CARD_208");
 
-[ShoujoKageki.Core.V1.ShineCard(9)]
-[CustomID("JUNNA_U_CARD_210")]
-public sealed partial class JunnaCardU_CARD_210() : CatalogCard("U_CARD_210");
-
 [ShoujoKageki.Core.V1.ShineCard(1)]
 [CustomID("JUNNA_U_CARD_214")]
 public sealed partial class JunnaCardU_CARD_214() : CatalogCard("U_CARD_214");
@@ -307,6 +297,24 @@ public sealed partial class JunnaCardU_CARD_288() : CatalogCard("U_CARD_288");
 
 [CustomID("JUNNA_U_CARD_320")]
 public sealed partial class JunnaCardU_CARD_320() : CatalogCard("U_CARD_320");
+
+[CustomID("JUNNA_U_CARD_343")]
+public sealed partial class JunnaCardU_CARD_343() : CatalogCard("U_CARD_343");
+
+[CustomID("JUNNA_U_CARD_344")]
+public sealed partial class JunnaCardU_CARD_344() : CatalogCard("U_CARD_344");
+
+[CustomID("JUNNA_U_CARD_344B")]
+public sealed partial class JunnaCardU_CARD_344B() : CatalogCard("U_CARD_344B");
+
+[CustomID("JUNNA_U_CARD_346")]
+public sealed partial class JunnaCardU_CARD_346() : CatalogCard("U_CARD_346");
+
+[CustomID("JUNNA_U_CARD_347")]
+public sealed partial class JunnaCardU_CARD_347() : CatalogCard("U_CARD_347");
+
+[CustomID("JUNNA_U_CARD_348")]
+public sealed partial class JunnaCardU_CARD_348() : CatalogCard("U_CARD_348");
 
 [CustomID("JUNNA_JK139")]
 public sealed partial class JunnaCardJK139() : CatalogCard("JK139");
@@ -374,11 +382,21 @@ public sealed partial class JunnaCardU_CARD_241B() : CatalogCard("U_CARD_241B");
 [CustomID("JUNNA_U_CARD_243")]
 public sealed partial class JunnaCardU_CARD_243() : CatalogCard("U_CARD_243");
 
-[CustomID("JUNNA_JA65")]
-public sealed partial class JunnaCardJA65() : CatalogCard("JA65");
-
 [CustomID("JUNNA_JA80")]
 public sealed partial class JunnaCardJA80() : CatalogCard("JA80");
 
 [CustomID("JUNNA_JK84B")]
 public sealed partial class JunnaCardJK84B() : CatalogCard("JK84B");
+
+[CustomID("JUNNA_JK27")]
+public sealed partial class JunnaCardJK27() : CatalogCard("JK27");
+
+[CustomID("JUNNA_JK235B")]
+public sealed partial class JunnaCardJK235B() : CatalogCard("JK235B");
+
+[CustomID("JUNNA_JK400B")]
+public sealed partial class JunnaCardJK400B() : CatalogCard("JK400B");
+
+[ShoujoKageki.Core.V1.ShineCard(9)]
+[CustomID("JUNNA_U_CARD_210")]
+public sealed partial class JunnaCardU_CARD_210() : CatalogCard("U_CARD_210");

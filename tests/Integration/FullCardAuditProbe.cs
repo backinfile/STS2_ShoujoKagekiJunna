@@ -237,6 +237,15 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                 _arrow = await Add("JB03");
                 await TestGameApi.PaidPlay(_context, _arrow, Id == "JK37B" ? _enemies[^1] : _enemies[0]);
             }
+            if (Id is "U_CARD_346" or "U_CARD_348")
+                _selected = await Add("JB02", PileType.Discard);
+            if (Id == "U_CARD_347")
+                foreach (string arrowId in new[] { "JB03", "JA15" })
+                {
+                    var arrow = await Add(arrowId);
+                    await Play(arrow);
+                    _helpers.Add(arrow);
+                }
             if (Id == "JA145")
             {
                 await TestGameApi.PaidPlay(_context, await Add("JK37"), _enemies[0]);
@@ -308,9 +317,10 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "U_CARD_278")
         {
             if (Empty) await Add("JB02", PileType.Draw, upgrade: true);
-            _drawOrder = player.PlayerCombatState.DrawPile.Cards.ToArray();
             if (recording) await Add("JA71");
         }
+        if (Id is "U_CARD_278" or "U_CARD_348")
+            _drawOrder = player.PlayerCombatState.DrawPile.Cards.ToArray();
         if (definition.CostsX) player.PlayerCombatState.Energy = Empty ? 0 : 3;
         if (Id == "JA67") player.PlayerCombatState.Energy = upgraded ? definition.UpgradedCost : definition.Cost;
         if (recording && (CardCatalog.IsArrow(_source) || _arrow != null || definition.Type == "能力"
@@ -365,8 +375,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (recording && Id == "JK260") await Add("JK49B");
         if (recording && Id == "JK235")
         {
-            await Add("JA53");
-            foreach (string id in new[] { "JB01", "JB02", "JB03" }) await Add(id, PileType.Draw);
+            await Add("JK49", PileType.Discard);
+            await Add("JK49B", PileType.Discard);
         }
         if (recording && Id == "U_CARD_320")
         {
@@ -668,8 +678,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id is "JK272" or "JK272B" or "JA58")
             foreach (var enemy in _enemies)
             {
-                if (Id != "JK272B") Check("虚弱层数", enemy.GetPower<WeakPower>()?.Amount, Id == "JA58" && upgraded ? 3 : 2);
-                if (Id != "JK272") Check("易伤层数", enemy.GetPower<VulnerablePower>()?.Amount, Id == "JA58" && upgraded ? 3 : 2);
+                if (Id != "JK272B") Check("虚弱层数", enemy.GetPower<WeakPower>()?.Amount, Id == "JA58" ? (upgraded ? 5 : 3) : 2);
+                if (Id != "JK272") Check("易伤层数", enemy.GetPower<VulnerablePower>()?.Amount, Id == "JA58" ? (upgraded ? 5 : 3) : 2);
             }
         if (_selected != null)
         {
@@ -781,10 +791,19 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
         if (Id == "U_CARD_033")
             Check("超常发挥仅升级版获得保留", _source.Keywords.Contains(CardKeyword.Retain), upgraded);
         Check("手牌容量", player.PlayerCombatState!.Hand.Cards.Count <= CardPile.MaxCardsInHand, true);
+        if (Id == "A")
+            Check("立即生成一张基础心得到弃牌堆", player.PlayerCombatState.DiscardPile.Cards.Count(
+                card => CardCatalog.DesignId(card) == "B" && !card.IsUpgraded), 1);
+        if (Id is "U_CARD_346" or "U_CARD_348" && _selected != null)
+            Check("选中的弃牌原件留在原堆并降至零费", _selected.Pile?.Type == PileType.Discard && CardActions.Cost(_selected) == 0, true);
+        if (Id == "U_CARD_348" && !Empty)
+            Check("选中的抽牌堆原件降至零费", CardActions.Cost(_drawOrder[0]), 0);
+        if (Id == "U_CARD_347")
+            Check("已布置飞矢升级数量", _helpers.Count(card => ArrowCombat.Find(card) != null && card.IsUpgraded), Empty ? 0 : upgraded ? 2 : 1);
         if (Id == "JA53")
         {
             var drawn = AuditObserver.Drawn.ToArray();
-            Check("备箭抽取实际零费牌数量", drawn.Length, Empty ? 0 : Math.Min(2, CardPile.MaxCardsInHand - _beforeHand + 1));
+            Check("备箭抽取实际零费牌数量", drawn.Length, Empty ? 0 : Math.Min(1, CardPile.MaxCardsInHand - _beforeHand + 1));
             Check("备箭排除正费用及X费牌", drawn.All(c => CardActions.HasNumericCost(c) && CardActions.Cost(c) == 0), true);
         }
         if (Id == "JA108")
@@ -899,13 +918,6 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     string powerText = Regex.Replace(description.GetFormattedText(), @"\[[^\]]+\]", "");
                     Check("箭阵能力说明数值", powerText.Contains($"获得{(upgraded ? 3 : 2)}点格挡"), true);
                 }
-            }
-            if (Id == "A")
-            {
-                var before = player.PlayerCombatState!.DrawPile.Cards.ToArray();
-                await power.BeforeSideTurnEnd(_context, MegaCrit.Sts2.Core.Combat.CombatSide.Player, [player.Creature]);
-                Check("回合末心得生成数量", player.PlayerCombatState.DrawPile.Cards.Count - before.Length, 1);
-                Check("随机入堆保留原牌序", player.PlayerCombatState.DrawPile.Cards.Where(before.Contains).SequenceEqual(before), true);
             }
             if (Id == "JK67" && _arrow != null)
             {

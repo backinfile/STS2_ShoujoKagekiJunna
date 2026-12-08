@@ -3,9 +3,6 @@ using BaseLib.Utils.Attributes;
 
 namespace ShoujoKagekiJunna.Models;
 
-[CustomID("JUNNA_A_POWER")]
-public sealed partial class JunnaPowerA() : CatalogPower("A");
-
 [CustomID("JUNNA_JA105_POWER")]
 public sealed partial class JunnaPowerJA105() : CatalogPower("JA105");
 
@@ -32,6 +29,9 @@ public sealed partial class JunnaPowerJK127() : CatalogPower("JK127");
 
 [CustomID("JUNNA_JK139_POWER")]
 public sealed partial class JunnaPowerJK139() : CatalogPower("JK139");
+
+[CustomID("JUNNA_JK235_POWER")]
+public sealed partial class JunnaPowerJK235() : CatalogPower("JK235");
 
 [CustomID("JUNNA_JK260_POWER")]
 public sealed partial class JunnaPowerJK260() : CatalogPower("JK260");
@@ -71,3 +71,12 @@ public sealed partial class JunnaPowerU_CARD_286() : CatalogPower("U_CARD_286");
 
 [CustomID("JUNNA_U_CARD_287_POWER")]
 public sealed partial class JunnaPowerU_CARD_287() : CatalogPower("U_CARD_287");
+
+[CustomID("JUNNA_U_CARD_343_POWER")]
+public sealed partial class JunnaPowerU_CARD_343() : CatalogPower("U_CARD_343");
+
+[CustomID("JUNNA_U_CARD_344_POWER")]
+public sealed partial class JunnaPowerU_CARD_344() : CatalogPower("U_CARD_344");
+
+[CustomID("JUNNA_U_CARD_344B_POWER")]
+public sealed partial class JunnaPowerU_CARD_344B() : CatalogPower("U_CARD_344B");

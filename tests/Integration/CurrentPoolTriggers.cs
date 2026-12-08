@@ -164,24 +164,12 @@ internal sealed partial class AuditScenario
             case "U_CARD_240":
             {
                 await Play(source);
-                var arrow = await Add("JA15");
-                await Play(arrow);
-                Check("0费能力与1费飞矢不消耗触发", ArrowCombat.Find(arrow)?.Remaining, 1);
-                var twoCost = await Add("JB02");
-                CostChanges.SetFixed(twoCost, 2);
-                await Play(twoCost);
-                Check("首张2费牌使飞矢完成", ArrowCombat.Find(arrow) == null, true);
-                arrow = await Add("JA15");
-                await Play(arrow);
-                twoCost = await Add("JB02");
-                CostChanges.SetFixed(twoCost, 2);
-                await Play(twoCost);
-                Check("同回合第二张2费牌不推进", ArrowCombat.Find(arrow)?.Remaining, 1);
-                player.PlayerCombatState!.IncrementTurnNumber();
-                twoCost = await Add("JB02");
-                CostChanges.SetFixed(twoCost, 2);
-                await Play(twoCost);
-                Check("次回合恢复触发", ArrowCombat.Find(arrow) == null, true);
+                var hp = _enemies.Select(enemy => enemy.CurrentHp).ToArray();
+                await Play(await Add("JB02"));
+                Check("普通牌不触发", _enemies.Select(enemy => enemy.CurrentHp).SequenceEqual(hp), true);
+                await Play(await Add("JF13"));
+                Check("闪耀牌触发全体伤害", _enemies.Select((enemy, i) => hp[i] - enemy.CurrentHp)
+                    .All(damage => damage == (upgraded ? 6 : 4)), true);
                 break;
             }
             case "U_CARD_243":
@@ -519,9 +507,42 @@ internal sealed partial class AuditScenario
         if (IsQuest) await CheckQuestProgress();
         if (Id is "U_CARD_178" or "U_CARD_179" or "U_CARD_181" or "U_CARD_184" or "U_CARD_240" or "U_CARD_243" or "U_CARD_260" or "U_CARD_286" or "U_CARD_287" or "U_CARD_288")
             await CheckNewWorkbenchCards(activeSelector);
+        if (Id is "U_CARD_346" or "U_CARD_348")
+        {
+            var card = _selected!;
+            await CardPileCmd.Add(card, PileType.Hand);
+            player.PlayerCombatState!.IncrementTurnNumber();
+            int energy = player.PlayerCombatState.Energy;
+            await Play(card);
+            Check("下次打出不支付能量", player.PlayerCombatState.Energy, energy);
+            Check("打出后恢复原费", CardActions.Cost(card), 1);
+        }
+        if (Id == "U_CARD_343")
+        {
+            await ClearCards();
+            var arrow = await Add("JB03");
+            await Play(arrow);
+            Check("布置时推进唯一的飞矢", ArrowCombat.Find(arrow)?.Remaining, CardCatalog.Get("JB03").Values.Single(v => v.Name == "Turns").Base - 1);
+            await Play(await Add(Id, upgrade: !upgraded));
+            var power = player.Creature.GetPower<JunnaPowerU_CARD_343>()!;
+            string text = power.HoverTips.OfType<HoverTip>().First().Description;
+            Check("叠加提示保留每次的加速与触发次数", text.Contains("1") && text.Contains("2") && text.Contains("次"), true);
+        }
+        if (Id is "U_CARD_344" or "U_CARD_344B")
+        {
+            await ClearCards();
+            await Add("JB02", PileType.Draw);
+            bool forte = Id == "U_CARD_344";
+            var match = await Add(forte ? "JK49B" : "JK49", PileType.Draw);
+            var trigger = await Add(forte ? "JK49" : "JB02");
+            if (!forte) CostChanges.SetFixed(trigger, 0);
+            AuditObserver.Drawn.Clear();
+            await Play(trigger);
+            Check("实际耗能触发定向抽取", AuditObserver.Drawn.SequenceEqual([match]), true);
+        }
         if (Id == "U_CARD_206") await CheckTheStarKnows();
         if (Id == "U_CARD_320") await CheckArrowExposure();
-        if (Id == "JK235") await CheckTextbook(activeSelector);
+        if (Id == "JK235") await CheckTextbook();
         if (Id is "JA53" or "JK84") CheckArrowPreparationGroup();
         if (Id == "U_CARD_210") await CheckCreateOneself();
         if (Id == "U_CARD_214") await CheckFriendsOnShineDepletion(1, upgraded ? 4 : 2);

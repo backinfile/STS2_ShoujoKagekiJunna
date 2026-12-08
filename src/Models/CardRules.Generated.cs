@@ -9,15 +9,11 @@ internal static partial class CardRules
         {
             Fields = new Dictionary<string, string>
             {
-                ["Cards"] = "N0",
-                ["DisplayedAmount"] = "N0",
-                ["Threshold"] = "N0",
+                ["Cards"] = "N1",
             },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Threshold,
-            SinglePower = false,
+            RelatedCards = ["B"],
         },
         ["B"] = new()
         {
@@ -281,10 +277,6 @@ internal static partial class CardRules
         },
         ["JH27B"] = new()
         {
-            Fields = new Dictionary<string, string>
-            {
-                ["DrawCount"] = "N0",
-            },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
         },
@@ -370,8 +362,9 @@ internal static partial class CardRules
         },
         ["JK235"] = new()
         {
-            Tips = [CardTip.Knowledge],
-            UpgradedTips = [CardTip.Knowledge],
+            PowerDescription = PowerDescriptionKind.Applications,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
         },
         ["JK235B"] = new()
         {
@@ -500,6 +493,10 @@ internal static partial class CardRules
         },
         ["JK49B"] = new()
         {
+            Fields = new Dictionary<string, string>
+            {
+                ["DrawCount"] = "N0",
+            },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
         },
@@ -855,15 +852,8 @@ internal static partial class CardRules
         },
         ["U_CARD_240"] = new()
         {
-            Fields = new Dictionary<string, string>
-            {
-                ["EnergyThreshold"] = "N0",
-                ["Turns"] = "N1",
-            },
-            Tips = [CardTip.Arrow],
-            UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.Passive,
-            PowerAmount = PowerAmountKind.Applications,
+            PowerDescription = PowerDescriptionKind.DamageSum,
+            PowerAmount = PowerAmountKind.Damage,
             SinglePower = false,
         },
         ["U_CARD_241"] = new()
@@ -929,6 +919,57 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
+        },
+        ["U_CARD_343"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["Turns"] = "N0",
+            },
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+            PowerDescription = PowerDescriptionKind.TurnGroups,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
+        },
+        ["U_CARD_344"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["DrawCost"] = "N2",
+                ["DrawCount"] = "N1",
+                ["TriggerCost"] = "N0",
+            },
+            Tips = [CardTip.Knowledge],
+            UpgradedTips = [CardTip.Knowledge],
+            PowerDescription = PowerDescriptionKind.Applications,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
+        },
+        ["U_CARD_344B"] = new()
+        {
+            Fields = new Dictionary<string, string>
+            {
+                ["DrawCost"] = "N2",
+                ["DrawCount"] = "N1",
+                ["TriggerCost"] = "N0",
+            },
+            Tips = [CardTip.Knowledge],
+            UpgradedTips = [CardTip.Knowledge],
+            PowerDescription = PowerDescriptionKind.Applications,
+            PowerAmount = PowerAmountKind.Applications,
+            SinglePower = false,
+        },
+        ["U_CARD_346"] = new()
+        {
+        },
+        ["U_CARD_347"] = new()
+        {
+            Tips = [CardTip.Arrow],
+            UpgradedTips = [CardTip.Arrow],
+        },
+        ["U_CARD_348"] = new()
+        {
         },
     };
 }

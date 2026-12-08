@@ -1,8 +1,8 @@
 # 逐牌效果回归
 
-`card-pool-expectations.json` 固定工作台 r7367 的 101 张启用牌及基础、升级预期。预期与运行程序集内的 `Junna.CardPool` 分开保存。卡池版本或牌的编号集合不一致时，先复核设计变更。
+`card-pool-expectations.json` 固定工作台 r8044 的 104 张启用牌及基础、升级预期。预期与运行程序集内的 `Junna.CardPool` 分开保存。卡池版本或牌的编号集合不一致时，先复核设计变更。
 
-`card-effect-cases-r7367.json` 为每张牌独立记录准备状态、操作、预期及关键对照。运行 `node tools/dev/full-card-audit.cjs plan` 会核对三个清单的版本和编号，并在 `docs/implementation/` 生成当前版本的逐牌效果测试条目。
+`card-effect-cases-r8044.json` 为每张牌独立记录准备状态、操作、预期及关键对照。运行 `node tools/dev/full-card-audit.cjs plan` 会核对三个清单的版本和编号，并在 `docs/implementation/` 生成当前版本的逐牌效果测试条目。
 
 ## 构建与运行
 
@@ -24,7 +24,7 @@ python tests/Integration/run-copy-reward.py --port <port> --upgrade --record --o
 
 - `effects` 覆盖本次同步和逐牌回归中修正的牌。
 - `legacy-effects` 保留旧版固定的 98 张卡池专项，需配合对应历史构建使用。
-- `full` 覆盖 101 张牌、基础和升级版各四种场景，共 808 组。逐项比较伤害、格挡、抽牌、能量、实际对象、牌堆、关键词、倒计时、复制和关联状态。
+- `full` 覆盖 104 张牌、基础和升级版各四种场景，共 832 组。逐项比较伤害、格挡、抽牌、能量、实际对象、牌堆、关键词、倒计时、复制和关联状态。
 - `CurrentPoolTriggers.cs` 补充每回合首次复制、开局布置、单次降费、胜利复制、全牌区自动追随和动态减伤。
 - `run-copy-reward.py` 通过真实耗尽、胜利、领取及选牌验证待领取Power、1/2张永久副本、预览、飞入、飞完与牌组计数通知；观察器只记录原生事件。
 

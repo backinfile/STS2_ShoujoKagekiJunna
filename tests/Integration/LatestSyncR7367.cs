@@ -14,7 +14,7 @@ internal sealed partial class AuditScenario
         Check("破绽初始回合数", status.Amount, upgraded ? 3 : 2);
         int hp = target.CurrentHp;
         await Play(await Add(Id, upgrade: !upgraded));
-        Check("普通攻击固定10点", hp - target.CurrentHp, 10);
+        Check("普通攻击固定8点", hp - target.CurrentHp, 8);
         Check("破绽叠加回合数", status.Amount, 5);
 
         hp = target.CurrentHp;
@@ -39,52 +39,18 @@ internal sealed partial class AuditScenario
         }
     }
 
-    private async Task CheckTextbook(Selector selector)
+    private async Task CheckTextbook()
     {
         var status = player.Creature.GetPower<JunnaPowerJK235>()!;
-        Check("教科书首次持续一回合", status.Amount, 1);
         await ClearCards();
-        await Play(await Add(Id, upgrade: !upgraded));
-        Check("教科书叠加持续回合", status.Amount, 2);
-
-        var first = await Add("JB01", PileType.Draw);
-        var chosen = await Add("JB02", PileType.Discard);
-        var spare = await Add("JB03", PileType.Discard);
-        selector.Preferred = chosen;
-        selector.PickRequests.Clear();
-        AuditObserver.Drawn.Clear();
-        await Play(await Add("JA53"));
-        Check("打出备箭时先取得现有抽牌堆原件", first.Pile?.Type, PileType.Hand);
-        Check("洗牌后可选原本不满足零费条件的牌", chosen.Pile?.Type, PileType.Hand);
-        Check("余下一张牌按等量开启选牌", selector.PickRequests.SequenceEqual([(1, 1)]), true);
-        Check("教科书选牌没有抽牌事件", AuditObserver.Drawn.Count, 0);
-        Check("未选原件继续留在抽牌堆", spare.Pile?.Type, PileType.Draw);
-
-        await ClearCards();
-        await Add("JB01", PileType.Draw);
-        await Add("JB03", PileType.Draw);
-        chosen = await Add("JB02", PileType.Draw);
-        selector.Preferred = chosen;
-        selector.PickRequests.Clear();
-        await Play(await Add("JK82B"));
-        Check("普通知识抽牌改为选两张", selector.PickRequests.SequenceEqual([(2, 2)]), true);
-        Check("可以选抽牌堆后面的原件", chosen.Pile?.Type, PileType.Hand);
-        Check("普通知识选牌没有抽牌事件", AuditObserver.Drawn.Count, 0);
-
-        await ClearCards();
-        var top = await Add("JB01", PileType.Draw);
-        var next = await Add("JB02", PileType.Draw);
-        selector.Preferred = next;
-        selector.PickRequests.Clear();
-        await Play(await Add("JF13"));
-        Check("非知识抽牌照常抽顶牌", AuditObserver.Drawn.SequenceEqual([top]), true);
-        Check("非知识抽牌不打开选择", selector.PickRequests.Count, 0);
-        Check("未抽牌仍在抽牌堆", next.Pile?.Type, PileType.Draw);
-
-        await status.AfterSideTurnEnd(_context, CombatSide.Player, [player.Creature]);
-        Check("叠加后回合结束剩一次", status.Amount, 1);
-        await status.AfterSideTurnEnd(_context, CombatSide.Player, [player.Creature]);
-        Check("教科书到期", player.Creature.HasPower<JunnaPowerJK235>(), false);
+        var dear = await Add("JK49", PileType.Discard);
+        var cheapest = await Add("JB02", PileType.Discard, upgrade: true);
+        var zero = await Add("JK49B", PileType.Discard);
+        await status.AfterPlayerTurnStart(_context, player);
+        Check("先取零费原牌", zero.Pile?.Type, PileType.Hand);
+        Check("其他弃牌保留", dear.Pile?.Type == PileType.Discard && cheapest.Pile?.Type == PileType.Discard, true);
+        await status.AfterPlayerTurnStart(_context, player);
+        Check("下一回合取剩余最低费升级牌", cheapest.Pile?.Type == PileType.Hand && cheapest.IsUpgraded, true);
     }
 
     private void CheckArrowPreparationGroup()

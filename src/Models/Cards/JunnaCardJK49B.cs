@@ -9,7 +9,7 @@ public sealed partial class JunnaCardJK49B
 {
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        await Block(play);
+        await CardPileCmd.Draw(context, Value("DrawCount"), Owner);
     }
 
     protected override void OnUpgrade() => ApplyCatalogUpgrade();

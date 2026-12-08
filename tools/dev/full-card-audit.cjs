@@ -447,7 +447,7 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
             await saveImage('/screenshot', path.join(directory, 'new-arrow.png'));
             if (!primary) await playModel('JUNNA_JA71', card.id);
         } else if (card.id === 'JK235') {
-            await playModel('JUNNA_JA53', card.id, true, { selectionCount: 2 });
+            await endTurn(card.id);
         } else if (card.id === 'U_CARD_320') {
             await playModel('JUNNA_FULL_DRAW', card.id);
             await playModel('JUNNA_JA71', card.id);
@@ -456,10 +456,10 @@ async function recordCard(card, videos, primary, retakes, upgraded) {
             await playModel('JUNNA_JA71', card.id);
         } else if (card.type === '能力' && card.id !== 'U_CARD_047' && card.id !== 'U_CARD_016') {
             const instant = ['JA22', 'JK37C', 'JZ05', 'JA118', 'JK254', 'JK260'].includes(card.id);
-            const rounds = primary && instant ? 0 : card.id === 'U_CARD_010' ? 3 : ['A', 'JA96', 'JA144'].includes(card.id) ? 2 : 1;
+            const rounds = primary && instant ? 0 : card.id === 'U_CARD_010' ? 3 : ['JA96', 'JA144'].includes(card.id) ? 2 : 1;
             for (let turn = 0; turn < rounds; turn++) await endTurn(card.id);
             const current = await state();
-            const triggerId = card.id === 'A' ? 'JUNNA_B' : card.id === 'JK32' ? 'JUNNA_JK32B'
+            const triggerId = card.id === 'JK32' ? 'JUNNA_JK32B'
                 : card.id === 'JZ05' ? 'JUNNA_STRIKE' : 'JUNNA_JA38';
             const trigger = current.player?.hand?.find(item => item.can_play && item.id !== 'JUNNA_JA71'
                 && (['JK260', 'JK254'].includes(card.id) ? item.description.includes('知识') : item.id === triggerId));

@@ -30,6 +30,7 @@ CARD_EXPORT_RULES = {
     'JK400B': {'damageCapable': False},
     'JH30': {'damageCapable': True},
     'JA108': {'descriptionSuffix': '{InCombat:\n（共{ArrowCount}张）|}'},
+    'U_CARD_240': {'damageCapable': False},
     'U_CARD_030': {'damageCapable': False, 'descriptionSuffix': '{InCombat:\n（共{MeteorCount}张）|}'},
     'U_CARD_013': {'unprintedValues': [('N1', 1, 1)]},
     'U_CARD_017': {'descriptionSuffix': '{InCombat:\n（抽{CategoryDrawCount}张牌）|}'},
@@ -60,7 +61,8 @@ SELECTION_PROMPTS = {
     "JA65": "选择1张飞矢。",
     "JK73B": "选择1张反证。",
     "JK126": "选择2张关联牌。",
-    "JK235": "选择抽牌堆中的{Cards}张牌放入手牌。",
+    "U_CARD_346": "选择弃牌堆中的1张牌。",
+    "U_CARD_348": "选择1张牌。",
     "JK127": "选择至多1张牌。",
     "U_CARD_278": "选择抽牌堆{Cards}张牌作为{Turns}回合飞矢打出。",
 }
@@ -445,7 +447,12 @@ def main():
             'JA205': '[gold]飞矢[/gold]造成[blue]{Amount}[/blue]%额外伤害。',
             'JK260': '每回合第一次打出[gold]知识[/gold]牌后，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。',
             'JK27': '打出[gold]知识[/gold]牌时，抽取其所有关联牌。',
-            'U_CARD_286': '每回合第一次造成攻击伤害后，获得等量的临时[gold]力量[/gold]。',
+            'JK235': '回合开始时，将弃牌堆中耗能最低的[blue]{Amount}[/blue]张牌放入手牌。',
+            'U_CARD_240': '打出[gold]闪耀[/gold]牌时，对所有敌人造成[blue]{Damage}[/blue]点伤害。',
+            'U_CARD_343': '打出[gold]飞矢[/gold]时，随机一个[gold]飞矢[/gold]加速[blue]{Turns}[/blue]回合。{Repetition}',
+            'U_CARD_344': '打出耗能大于等于2的牌时，抽[blue]{Amount}[/blue]张耗能为0的牌。',
+            'U_CARD_344B': '打出耗能为0的牌时，抽[blue]{Amount}[/blue]张耗能大于等于2的牌。',
+            'U_CARD_286': '每回合第一次造成攻击伤害时，获得等量的临时[gold]力量[/gold]。',
             'U_CARD_287': '攻击造成双倍伤害。所有[gold]飞矢[/gold]的回合数加[blue]{Amount}[/blue]。',
             'JK37C': '打出耗能为[blue]0[/blue]的牌后，在当回合获得[blue]{Amount}[/blue]点[gold]力量[/gold]和[gold]敏捷[/gold]。',
             'U_CARD_008': f'战斗结束时，向[gold]牌组[/gold]中添加[blue]{{Amount}}[/blue]张[gold]{friend_title}[/gold]{friend_sentence_end}',
@@ -455,8 +462,8 @@ def main():
         for cid, text in current_power_text.items():
             if cid not in ids:
                 continue
-            amount = 1 if cid in ('U_CARD_008', 'U_CARD_010', 'JK37C') else power_amounts[cid]
-            powers[f'JUNNA_{cid}_POWER.description'] = text.replace('{Amount}', str(amount)).replace('{Repeat}', '1').replace('{Damage}', str(amount)).replace('{Turns}', '1')
+            amount = 1 if cid in ('U_CARD_008', 'U_CARD_010', 'U_CARD_344', 'U_CARD_344B', 'JK37C') else power_amounts[cid]
+            powers[f'JUNNA_{cid}_POWER.description'] = text.replace('{Amount}', str(amount)).replace('{Repeat}', '1').replace('{Damage}', str(amount)).replace('{Turns}', '1').replace('{Repetition}', '')
             powers[f'JUNNA_{cid}_POWER.smartDescription'] = text
             if cid == 'U_CARD_016':
                 powers[f'JUNNA_{cid}_POWER.description'] = '打出[gold]知识[/gold]牌后，抽[blue]1[/blue]张牌。\n每次在[gold]知识[/gold]、[gold]飞矢[/gold]、[gold]闪耀[/gold]中轮换。'
@@ -471,7 +478,6 @@ def main():
             powers[key + '.description'] = next(c['text'] for c in cards if c['id'] == 'U_CARD_206')
             powers[key + '.smartDescription'] = '每打出[blue]{Threshold}[/blue]张[gold]知识[/gold]牌，获得[blue]{Energy}[/blue]点能量。（[blue]{Progress}[/blue]/{Threshold}）'
         for cid, power_id, text in (
-            ('JK235', 'JUNNA_JK235_POWER', '打出[gold]知识[/gold]牌抽牌时，改为从抽牌堆选择等量卡牌放入手牌。'),
             ('U_CARD_320', 'JUNNA_ARROW_EXPOSURE_POWER', '[gold]飞矢[/gold]对其造成的伤害增加50%。'),
         ):
             if cid in ids:
