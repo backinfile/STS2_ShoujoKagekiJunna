@@ -157,12 +157,12 @@ public static partial class WorkbenchSyncProbe
                 await Card(player, "JB01"); await Card(player, "JB02"); var source = await Card(player, "JA88");
                 await Play(source); Expect(ArrowCombat.Deployed.Count == 2 && source.Pile?.Type == PileType.Exhaust, "Batch deployment");
             });
-            await Case("布阵 chooses before hand flush and can decline", async () =>
+            await Case("布置舞台 chooses during turn-end auto-play and can decline", async () =>
             {
                 await Play(await Card(player, "JA87")); var material = await Card(player, "JB01");
                 var power = player.Creature.Powers.OfType<CatalogPower>().Single(p => p.DesignId == "JA87");
-                selector.Count = 0; await power.BeforeFlush(Context, player); Expect(material.Pile?.Type == PileType.Hand, "Decline");
-                selector.Count = 1; await power.BeforeFlush(Context, player); Expect(ArrowCombat.Find(material)?.Remaining == 5, "End turn deployment");
+                selector.Count = 0; await power.AfterAutoPostPlayPhaseEntered(Context, player); Expect(material.Pile?.Type == PileType.Hand, "Decline");
+                selector.Count = 1; await power.AfterAutoPostPlayPhaseEntered(Context, player); Expect(ArrowCombat.Find(material)?.Remaining == 3, "End turn deployment");
             });
             await Case("搭箭 draws then deploys and keeps normal destination", async () =>
             {

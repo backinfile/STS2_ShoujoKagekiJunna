@@ -928,7 +928,8 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                 if (Enhanced)
                 {
                     await Play(await Add(Id, upgrade: !upgraded));
-                    var second = await Add("JB02");
+                    var second = player.Creature.CombatState!.CreateCard<MegaCrit.Sts2.Core.Models.Cards.Burn>(player);
+                    await CardPileCmd.AddGeneratedCardToCombat(second, PileType.Hand, player);
                     var unselected = await Add("JB02");
                     selection.Preferred = second;
                     Check("混合版本按可选张数叠层", power.Amount == 2 && power.DisplayAmount == 2, true);
@@ -937,19 +938,19 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
                     Check("叠加提示与层数一致", powerText, "在你的回合结束时，可以将2张手牌作为3回合的飞矢打出。");
 
                     selection.Limit = 0;
-                    await power.BeforeFlush(_context, player);
+                    await power.AfterAutoPostPlayPhaseEntered(_context, player);
                     Check("可零张确认", selection.PickRequests.SequenceEqual([(0, 2)]) && ArrowCombat.Deployed.Count == 0, true);
                     selection.PickRequests.Clear();
                     selection.Limit = int.MaxValue;
-                    await power.BeforeFlush(_context, player);
+                    await power.AfterAutoPostPlayPhaseEntered(_context, player);
                     Check("叠层只开启一次多选", selection.PickRequests.SequenceEqual([(0, 2)]), true);
-                    Check("选中原牌均部署为三回合飞矢",
+                    Check("打击与灼伤原牌均部署为三回合飞矢",
                         ArrowCombat.Find(_selected!)?.Remaining == 3 && ArrowCombat.Find(second)?.Remaining == 3, true);
                     Check("第三张手牌保持可用", unselected.Pile?.Type, PileType.Hand);
                 }
                 else
                 {
-                    await power.BeforeFlush(_context, player);
+                    await power.AfterAutoPostPlayPhaseEntered(_context, player);
                     if (_selected != null) Check("回合末手牌布置", ArrowCombat.Find(_selected)?.Remaining, 3);
                     else Check("空手牌不弹选择", selection.PickRequests.Count, 0);
                 }

@@ -66,8 +66,8 @@ public sealed partial class JunnaPowerJA87
 {
     protected override int AmountPerGrant(Grant grant) => grant.V("Cards");
 
-    protected override Task BeforeHandFlush(PlayerChoiceContext context, Player player)
-        => _grants.Count > 0 && Amount > 0
+    public override Task AfterAutoPostPlayPhaseEntered(PlayerChoiceContext context, Player player)
+        => player == Owner.Player && _grants.Count > 0 && Amount > 0
             ? HandArrow.Select(context, _grants[0].Card, Amount, optional: true)
             : Task.CompletedTask;
 }

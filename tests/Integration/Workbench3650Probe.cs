@@ -247,14 +247,15 @@ public static partial class Workbench3650Probe
                 await Play(next);
                 Expect(before - enemy.CurrentHp == 2, "Following turn has no extra grant");
             });
-            await Case("布阵 upgrade stages two selected actual cards before playing", async () =>
+            await Case("布置舞台 stacks two grants into one selection", async () =>
             {
                 var a = await Card(player, "JB01"); var b = await Card(player, "JB01");
                 var source = await Card(player, "JA87", true); await Play(source);
+                await Play(await Card(player, "JA87"));
                 var power = player.Creature.Powers.OfType<CatalogPower>().Single(p => p.DesignId == "JA87");
-                Expect(CardChoices.Prompt(source, 2).GetFormattedText().Contains("2"), "Upgraded selection prompt");
-                await power.BeforeFlush(Context, player);
-                Expect(ArrowCombat.Find(a)?.Remaining == 5 && ArrowCombat.Find(b)?.Remaining == 5, "Both actual selected cards deployed");
+                Expect(CardChoices.Prompt(source, power.Amount).GetFormattedText().Contains("2"), "Stacked selection prompt");
+                await power.AfterAutoPostPlayPhaseEntered(Context, player);
+                Expect(ArrowCombat.Find(a)?.Remaining == 3 && ArrowCombat.Find(b)?.Remaining == 3, "Both actual selected cards deployed");
             });
             await Case("学有所成 depletion defers a saved optional copy reward", async () =>
             {
