@@ -161,9 +161,21 @@ Before each commit, check the input record against the user messages, finalize t
 Report the resulting branch, commit, verification, cleanup state, and task document path.
 </skill>
 
+### 合并确认
+
+```text
+<environment_context>
+  <current_date>2026-12-08</current_date>
+  <timezone>Asia/Shanghai</timezone>
+  <filesystem><workspace_roots><root><visualization-workspace></root></workspace_roots><permission_profile type="disabled"><file_system type="unrestricted" /></permission_profile></filesystem>
+</environment_context>
+```
+
+> 合并 清理分支
+
 ## 计划
 
-从纯那工作台导出正式卡池，核对模型、牌效、卡图和本地化。构建三个游戏版本的角色程序集与资源包，校验发布包并安装到本地游戏。
+从纯那工作台导出正式卡池，核对模型、牌效、卡图和本地化。构建三个游戏版本的角色程序集与资源包，校验发布包并安装到本地游戏。经用户确认后，将结果合并到本地 `main`，核对原工作区改动并清理本次任务分支和工作树。
 
 ## 结果
 
@@ -173,4 +185,6 @@ Report the resulting branch, commit, verification, cleanup state, and task docum
 - 在隔离的 v0.114.0 中，对 21 张受影响牌各测基础和升级版的正常、空场、组合及容量场景。各次定向复测按同牌同版本同场景取最新结果，共 168 个场景、4250 项断言通过。另以正常出牌录制「埋头学习」，核对能量 20→19、格挡 0→7、抽牌堆张数不变；复核后清理临时影像。
 - 打包期间，本地 `main` 前进至 `d5368af`。同步该提交后，重新构建并安装发布包。「舞台布置」另测 8 个场景、202 项断言全部通过，包含回合结束时选择灼伤作为飞矢。连同卡池定向验证累计覆盖 22 张牌、176 个场景、4452 项断言。
 - 发布包为 `dist/Junna-0.1.12-Core-2.0.6-r8044.zip`，含纯那 0.1.12 与 Core 2.0.6。20 个归档文件及 Steam 游戏目录中的 8 个纯那安装文件均通过 SHA-256 核验。发布包 SHA-256 为 `d84f304095db47cfb1eb8d77e1232cc33e55897cc97511199f957ed02e04bad8`。原安装保存在 `<game-install>/mod-backups/Junna-before-r8044-20261208-111420-810`。
-- 起点为本地 `main` 的 `1f276bd`，原工作区 68 个未提交路径均已核对保留，其中 19 个路径与本次源码变更重叠。任务分支为 `codex/sync-pool-release-20261208`，工作树为 `../worktrees/STS2_ShoujoKagekiJunna/sync-pool-release-20261208`。
+- 本地 `main` 起于 `1f276bd`，集成时从 `d5368af` 快进到已验证的发布提交 `6fd296f`。原有 68 个未提交路径中，49 个逐文件核对与合并前一致。19 个重叠路径按 r8044 牌效整合，战斗生成限制、「唯有星辰知晓」计数及能力图标相关改动保留在本地工作区，合计 62 个未提交路径。原有已跟踪文件的修改另存于本地 Git stash `da3e3f3`。
+- 含原有修改的组合重新生成了卡池、规则和本地化，Beta 程序集及集成测试项目编译通过。发布包和游戏安装目录中对应的 20 个文件逐一核对一致。
+- 用户批准清理本次任务分支 `codex/sync-pool-release-20261208` 和工作树 `../worktrees/STS2_ShoujoKagekiJunna/sync-pool-release-20261208`。
