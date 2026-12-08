@@ -1,6 +1,11 @@
+using System.Runtime.CompilerServices;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Models;
 using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
@@ -31,13 +36,43 @@ public sealed partial class JunnaCardU_CARD_344B
 
 public sealed partial class JunnaCardU_CARD_346
 {
+    private static readonly ConditionalWeakTable<CardEnergyCost, object> DiscountedCosts = new();
+
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await Block(play);
-        await CardActions.ChooseFreeUntilPlayed(context, this, PileType.Discard);
+        await CardActions.ChooseFreeUntilPlayed(context, this, PileType.Discard,
+            cost => DiscountedCosts.GetOrCreateValue(cost));
     }
 
     protected override void OnUpgrade() => ApplyCatalogUpgrade();
+
+    [HarmonyPatch(typeof(CardModel), nameof(CardModel.HoverTips), MethodType.Getter)]
+    private static class DiscountTip
+    {
+        private static void Postfix(CardModel __instance, ref IEnumerable<IHoverTip> __result)
+        {
+            if (DiscountedCosts.TryGetValue(__instance.EnergyCost, out _))
+                __result = __result.Append(new HoverTip(new LocString("cards", "JUNNA_U_CARD_346.title"),
+                    new LocString("gameplay_ui", "JUNNA.REBIRTH_DISCOUNT")));
+        }
+    }
+
+    [HarmonyPatch(typeof(CardEnergyCost), nameof(CardEnergyCost.Clone))]
+    private static class CopyDiscountTip
+    {
+        private static void Postfix(CardEnergyCost __instance, CardEnergyCost __result)
+        {
+            if (DiscountedCosts.TryGetValue(__instance, out _))
+                DiscountedCosts.GetOrCreateValue(__result);
+        }
+    }
+
+    [HarmonyPatch(typeof(CardEnergyCost), nameof(CardEnergyCost.AfterCardPlayedCleanup))]
+    private static class ClearDiscountTip
+    {
+        private static void Postfix(CardEnergyCost __instance) => DiscountedCosts.Remove(__instance);
+    }
 }
 
 public sealed partial class JunnaCardU_CARD_347

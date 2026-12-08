@@ -510,12 +510,21 @@ internal sealed partial class AuditScenario
         if (Id is "U_CARD_346" or "U_CARD_348")
         {
             var card = _selected!;
+            static int RebirthTips(CardModel model) => model.HoverTips.OfType<HoverTip>()
+                .Count(tip => tip.Title == "重获新生" && tip.Description == "直到下次打出前耗能为0");
+            if (Id == "U_CARD_346")
+            {
+                Check("重获新生向自己打出", _source.TargetType, TargetType.Self);
+                Check("只有被选中的原牌显示减费提示", CardActions.All(player).Where(c => RebirthTips(c) > 0).SequenceEqual([card]), true);
+            }
             await CardPileCmd.Add(card, PileType.Hand);
             player.PlayerCombatState!.IncrementTurnNumber();
+            Check("减费提示随原牌进入手牌并区分来源", RebirthTips(card), Id == "U_CARD_346" ? 1 : 0);
             int energy = player.PlayerCombatState.Energy;
             await Play(card);
             Check("下次打出不支付能量", player.PlayerCombatState.Energy, energy);
             Check("打出后恢复原费", CardActions.Cost(card), 1);
+            Check("打出后清除重获新生提示", RebirthTips(card), 0);
         }
         if (Id == "U_CARD_343")
         {

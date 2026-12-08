@@ -48,13 +48,15 @@ public static class CardActions
         })).ToArray();
     }
 
-    internal static async Task ChooseFreeUntilPlayed(PlayerChoiceContext context, CardModel source, PileType type)
+    internal static async Task ChooseFreeUntilPlayed(PlayerChoiceContext context, CardModel source, PileType type,
+        Action<CardEnergyCost>? onDiscount = null)
     {
         var pile = type.GetPile(source.Owner);
         foreach (var card in await Choose(context, source, pile.Cards.Where(HasNumericCost)))
         {
             if (card.Pile != pile) continue;
             card.EnergyCost.SetUntilPlayed(0);
+            onDiscount?.Invoke(card.EnergyCost);
             card.InvokeEnergyCostChanged();
         }
     }
