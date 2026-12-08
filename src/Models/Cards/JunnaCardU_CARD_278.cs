@@ -1,15 +1,23 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using ShoujoKageki.Core.V1;
 using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
 
-public sealed partial class JunnaCardU_CARD_278
+[CustomID("JUNNA_U_CARD_278")]
+public sealed class JunnaCardU_CARD_278() : CatalogCard("U_CARD_278", 0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
+    protected override bool HasEnergyCostX => true;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("ExtraCards", 0), new DynamicVar("Turns", 3)];
+
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         var draw = Owner.PlayerCombatState!.DrawPile;
@@ -17,7 +25,7 @@ public sealed partial class JunnaCardU_CARD_278
         int count = SelectionCount(ResolveEnergyXValue(), original.Length);
         if (count == 0) return;
 
-        int turns = Value("Turns");
+        int turns = DynamicVars["Turns"].IntValue;
         var prefs = new CardSelectorPrefs(CardChoices.Prompt(this, count), count);
         var selected = await CardSelectCmd.FromCombatPile(context, draw, Owner, prefs, filter: static _ => true);
         await CardExecution.PlayStaged(selected.Where(card => card.Pile == draw).ToArray(),
@@ -41,8 +49,8 @@ public sealed partial class JunnaCardU_CARD_278
         }
     }
 
-    protected override void OnUpgrade() => ApplyCatalogUpgrade();
+    protected override void OnUpgrade() => DynamicVars["ExtraCards"].UpgradeValueBy(1);
 
     private int SelectionCount(int x, int available) =>
-        Math.Clamp(x + Value("ExtraCards"), 0, available);
+        Math.Clamp(x + DynamicVars["ExtraCards"].IntValue, 0, available);
 }

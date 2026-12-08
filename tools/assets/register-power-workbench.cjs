@@ -7,7 +7,9 @@ const {callTool}=require('./junna-workbench-client.cjs');
 const root=path.resolve(__dirname,'../..');
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const unpack=result=>{if(result.isError)throw Error(result.content[0].text);return result.structuredContent||(result.content?JSON.parse(result.content[0].text):result);};
-const catalogIds=[...fs.readFileSync(path.join(root,'src/Models/CatalogPowers.Generated.cs'),'utf8').matchAll(/CatalogPower\("([^"]+)"\)/g)].map(m=>m[1]);
+const powerModels=path.join(root,'src/Models/Powers');
+const catalogIds=fs.readdirSync(powerModels).filter(name=>name.endsWith('.cs')).flatMap(name=>
+  [...fs.readFileSync(path.join(powerModels,name),'utf8').matchAll(/\[CustomID\("JUNNA_(\w+)_POWER"\)\]/g)].map(match=>match[1]));
 const nativeManifest='docs/design/assets/powers/2026-11-05/native-v3/manifest.json';
 const manifestPath=fs.existsSync(path.join(root,nativeManifest))?nativeManifest:'docs/design/assets/powers/2026-11-05/manifest.json';
 const manifest=read(manifestPath);

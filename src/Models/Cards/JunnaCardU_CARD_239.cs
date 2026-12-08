@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization;
@@ -8,8 +9,14 @@ using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
 
-public sealed partial class JunnaCardU_CARD_239
+[CustomID("JUNNA_U_CARD_239")]
+public sealed class JunnaCardU_CARD_239() : JunnaQuest("U_CARD_239")
 {
+    private const int RoomsToTravel = 6;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("N0", RoomsToTravel)];
+
     private int _roomsRemaining = -1;
 
     protected override string QuestNoteKey => "JUNNA.QUEST.next_station";
@@ -26,7 +33,7 @@ public sealed partial class JunnaCardU_CARD_239
     }
 
     private int RoomsRemaining(int currentFloor, int acquiredFloor)
-        => Definition.Values[0].Base - Math.Max(0, currentFloor - acquiredFloor);
+        => RoomsToTravel - Math.Max(0, currentFloor - acquiredFloor);
 
     protected override void AddExtraArgsToDescription(LocString description)
     {

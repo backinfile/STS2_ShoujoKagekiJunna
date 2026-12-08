@@ -38,7 +38,7 @@ public static class StudyAnimationObservation
             postfix: new HarmonyMethod(typeof(StudyAnimationObservation), nameof(Preview)));
         patch.Patch(AccessTools.Method(typeof(NCardFlyVfx), nameof(NCardFlyVfx.Create), [typeof(NCard), typeof(PileType), typeof(bool), typeof(string)]),
             postfix: new HarmonyMethod(typeof(StudyAnimationObservation), nameof(Fly)));
-        patch.Patch(AccessTools.Method(typeof(CatalogPower), nameof(CatalogPower.BeforeSideTurnEnd)),
+        patch.Patch(AccessTools.Method(typeof(CardGrantPower), nameof(CardGrantPower.BeforeSideTurnEnd)),
             prefix: new HarmonyMethod(typeof(StudyAnimationObservation), nameof(Settling)),
             postfix: new HarmonyMethod(typeof(StudyAnimationObservation), nameof(Settled)));
         long previous = 0;

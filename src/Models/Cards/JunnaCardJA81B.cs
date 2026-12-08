@@ -1,16 +1,26 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
 
-public sealed partial class JunnaCardJA81B
+[CustomID("JUNNA_JA81B")]
+public sealed class JunnaCardJA81B() : JunnaArrowCard("JA81B", 0, CardRarity.Token, TargetType.AnyEnemy)
 {
+    internal override CardType ArrowPayloadType => CardType.Attack;
+    public override HashSet<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, CardKeyword.Exhaust];
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(0, ValueProp.Move), new DynamicVar("Turns", 2)];
+
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         play = CardActions.ResolveTarget(play);
         await Attack(context, play);
     }
 
-    protected override void OnUpgrade() => ApplyCatalogUpgrade();
+    protected override void OnUpgrade() => DynamicVars["Turns"].UpgradeValueBy(-1);
 }

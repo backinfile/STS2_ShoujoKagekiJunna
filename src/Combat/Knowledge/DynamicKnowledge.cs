@@ -207,7 +207,7 @@ public static class DynamicKnowledge
 
     internal static void Describe(CardModel card, Creature? target, ref string description)
     {
-        if (!IsLinked(card) || card is JunnaCard junna && CardCatalog.Get(junna.DesignId).Knowledge) return;
+        if (!IsLinked(card) || card is JunnaCard { IsPrintedKnowledge: true }) return;
         string keyword = new LocString("card_keywords", "SHOUJOKAGEKIJUNNA-KNOWLEDGE.title").GetFormattedText();
         description = $"[gold]{keyword}[/gold]。\n" + description;
     }

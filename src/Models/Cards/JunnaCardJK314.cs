@@ -1,18 +1,27 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
 using ShoujoKageki.Core.V1;
 using ShoujoKagekiJunna.Combat;
 
 namespace ShoujoKagekiJunna.Models;
 
-public sealed partial class JunnaCardJK314
+[CustomID("JUNNA_JK314")]
+public sealed class JunnaCardJK314() : CatalogCard("JK314", 2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [.. base.CanonicalVars, .. AttackHitCount.DeclareCalculated(static (card, _) => ((JunnaCardJK314)card).ExtraHits())];
+    internal override bool IsPrintedKnowledge => true;
+    internal override CardType ArrowPayloadType => CardType.Attack;
 
-    private int ExtraHits() => DepletedPartners() / Value("CardsPerExtraHit") * Value("ExtraHits");
+    private const string CardsPerExtraHitKey = "N1";
+    private const string ExtraHitsKey = "N2";
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(9, ValueProp.Move), new DynamicVar(CardsPerExtraHitKey, 1), new DynamicVar(ExtraHitsKey, 1), .. AttackHitCount.DeclareCalculated(static (card, _) => ((JunnaCardJK314)card).ExtraHits())];
+
+    private int ExtraHits() => DepletedPartners() / DynamicVars[CardsPerExtraHitKey].IntValue * DynamicVars[ExtraHitsKey].IntValue;
 
     private int DepletedPartners()
     {
@@ -27,5 +36,5 @@ public sealed partial class JunnaCardJK314
         await Attack(context, play);
     }
 
-    protected override void OnUpgrade() => ApplyCatalogUpgrade();
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 }

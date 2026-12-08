@@ -85,7 +85,7 @@ public static class CardCatalog
     internal static bool CanGenerateAsKnowledgeMember(CardModel card) => card is JunnaCard junna
         ? junna.CanBeGeneratedAsKnowledgeMember
         : card.CanBeGeneratedInCombat;
-    public static bool IsKnowledge(CardModel card) => (card is JunnaCard junna && Get(junna.DesignId).Knowledge) || DynamicKnowledge.IsLinked(card);
+    public static bool IsKnowledge(CardModel card) => card is JunnaCard { IsPrintedKnowledge: true } || DynamicKnowledge.IsLinked(card);
     public static bool IsArrow(CardModel card) => HandArrow.IsArrow(card) || card.Type == ArrowPile.ArrowType;
     public static CardModel Model(string id)
     {

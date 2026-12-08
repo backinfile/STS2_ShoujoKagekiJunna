@@ -28,9 +28,9 @@
 
 ## 数据与生成
 
-`data/card-pool.json` 是编译输入，通过 `Junna.CardPool` 嵌入角色程序集。`docs/implementation/` 保存实现说明。工作台内容通过 MCP 维护，`tools/assets/generate-card-catalog.py` 读取 MCP 导出快照，生成运行卡池、模型声明、本地化和配图。
+`data/card-pool.json` 是编译输入，通过 `Junna.CardPool` 嵌入角色程序集。`docs/implementation/` 保存实现说明。工作台内容通过 MCP 维护，`tools/assets/generate-card-catalog.py` 读取 MCP 导出快照，生成卡池资料、本地化和配图。
 
-卡牌类名与模型 ID 保存在卡池定义中。生成器负责注册及数值的声明，具体卡牌类实现出牌和升级。CatalogPower 将施加快照交给原生命令，具体能力实现持续效果与自身触发。
+卡牌在自己的 C# 类中声明模型 ID、基础数值和关键词，执行出牌和升级。持续能力使用独立模型，按次结算的能力可复用来源快照。模型 ID 与卡池定义保持对应，旧动态变量名沿用存档和本地化绑定。参见[原版卡牌实现与同步约定](native-card-models.md)。
 
 ## 构建与定向检查
 

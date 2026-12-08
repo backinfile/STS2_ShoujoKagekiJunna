@@ -15,7 +15,7 @@ namespace ShoujoKagekiJunna.Combat;
 /// <summary>Keep the actual material card, its printed cost and its original effect.</summary>
 public static class HandArrow
 {
-    private const int DefaultTurns = 3;
+    internal const int DefaultTurns = 3;
     private sealed class Form(CardType originalType, int turns, bool temporary, Form? previous = null)
     {
         public readonly CardType OriginalType = originalType;
@@ -32,7 +32,7 @@ public static class HandArrow
     public static int Turns(CardModel card) => Forms.TryGetValue(card, out var form) ? form.Turns : card.DynamicVars["Turns"].IntValue;
 
     internal static int ConversionTurns(CardModel source)
-        => (source as CatalogCard)?.Value("HandArrowTurns", DefaultTurns) ?? DefaultTurns;
+        => (source as CatalogCard)?.HandArrowTurns ?? DefaultTurns;
 
     private static void Mark(CardModel card, int turns, bool temporary)
     {
@@ -95,7 +95,7 @@ public static class HandArrow
             card => Play(context, card, turns),
             unplayed => CardPileCmd.Add(unplayed, hand));
 
-    internal static bool Loops(CardModel card) => card is CatalogCard catalog && CardRules.Get(catalog.DesignId).LoopAsArrow;
+    internal static bool Loops(CardModel card) => card is CatalogCard { LoopsAsArrow: true };
 
     public static Task Play(PlayerChoiceContext context, CardModel card)
         => Play(context, card, null, DefaultTurns);

@@ -9,7 +9,7 @@ using ShoujoKagekiJunna.UI;
 namespace ShoujoKagekiJunna.Models;
 
 [Pool(typeof(TokenCardPool))]
-public abstract class JunnaQuest(string id) : CatalogCard(id)
+public abstract class JunnaQuest(string id) : CatalogCard(id, -1, CardType.Quest, CardRarity.Quest, TargetType.None)
 {
     private bool _completing;
     protected bool IsCompleting => _completing;

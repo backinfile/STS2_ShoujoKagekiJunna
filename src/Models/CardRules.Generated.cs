@@ -35,9 +35,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Threshold,
-            SinglePower = false,
         },
         ["JA108"] = new()
         {
@@ -51,9 +48,6 @@ internal static partial class CardRules
         {
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.BlockSum,
-            PowerAmount = PowerAmountKind.Block,
-            SinglePower = false,
         },
         ["JA119"] = new()
         {
@@ -73,9 +67,6 @@ internal static partial class CardRules
                 ["Threshold"] = "N0",
             },
             RelatedCards = ["JA119"],
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Threshold,
-            SinglePower = false,
         },
         ["JA145"] = new()
         {
@@ -108,17 +99,11 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = true,
         },
         ["JA22"] = new()
         {
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.Passive,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = true,
         },
         ["JA38"] = new()
         {
@@ -210,9 +195,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.Native,
-            PowerAmount = PowerAmountKind.Native,
-            SinglePower = false,
         },
         ["JA88"] = new()
         {
@@ -257,9 +239,6 @@ internal static partial class CardRules
         {
             Tips = [CardTip.Energy],
             UpgradedTips = [CardTip.Energy],
-            PowerDescription = PowerDescriptionKind.RepeatedApplications,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["JH24"] = new()
         {
@@ -309,9 +288,6 @@ internal static partial class CardRules
         {
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.RepeatedApplications,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["JK133"] = new()
         {
@@ -342,9 +318,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge, CardTip.Energy],
             UpgradedTips = [CardTip.Knowledge, CardTip.Energy],
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Threshold,
-            SinglePower = false,
         },
         ["JK206"] = new()
         {
@@ -362,9 +335,6 @@ internal static partial class CardRules
         },
         ["JK235"] = new()
         {
-            PowerDescription = PowerDescriptionKind.Applications,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["JK235B"] = new()
         {
@@ -383,17 +353,11 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.AmountWithThreshold,
-            PowerAmount = PowerAmountKind.Amount,
-            SinglePower = false,
         },
         ["JK27"] = new()
         {
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.Passive,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = true,
         },
         ["JK272"] = new()
         {
@@ -443,9 +407,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge, CardTip.Energy],
             UpgradedTips = [CardTip.Knowledge, CardTip.Energy],
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Threshold,
-            SinglePower = false,
         },
         ["JK32B"] = new()
         {
@@ -474,17 +435,11 @@ internal static partial class CardRules
                 ["Amount"] = "N1",
                 ["DisplayedAmount"] = "N1",
             },
-            PowerDescription = PowerDescriptionKind.ThresholdSum,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["JK400B"] = new()
         {
             Tips = [CardTip.Arrow, CardTip.Meteor],
             UpgradedTips = [CardTip.Arrow, CardTip.Meteor],
-            PowerDescription = PowerDescriptionKind.DamageGroups,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["JK49"] = new()
         {
@@ -553,9 +508,6 @@ internal static partial class CardRules
         ["U_CARD_008"] = new()
         {
             RelatedCards = ["U_CARD_008B"],
-            PowerDescription = PowerDescriptionKind.RepeatedApplications,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_008B"] = new()
         {
@@ -570,9 +522,6 @@ internal static partial class CardRules
             {
                 ["DrawCount"] = "N0",
             },
-            PowerDescription = PowerDescriptionKind.CategoryGroups,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_011"] = new()
         {
@@ -601,9 +550,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge, CardTip.Arrow],
             UpgradedTips = [CardTip.Knowledge, CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.CategoryGroups,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_017"] = new()
         {
@@ -761,9 +707,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge, CardTip.Energy],
             UpgradedTips = [CardTip.Knowledge, CardTip.Energy],
-            PowerDescription = PowerDescriptionKind.KnowledgePlayProgress,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_207"] = new()
         {
@@ -852,9 +795,6 @@ internal static partial class CardRules
         },
         ["U_CARD_240"] = new()
         {
-            PowerDescription = PowerDescriptionKind.DamageSum,
-            PowerAmount = PowerAmountKind.Damage,
-            SinglePower = false,
         },
         ["U_CARD_241"] = new()
         {
@@ -865,9 +805,6 @@ internal static partial class CardRules
         },
         ["U_CARD_243"] = new()
         {
-            PowerDescription = PowerDescriptionKind.Passive,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_260"] = new()
         {
@@ -892,9 +829,6 @@ internal static partial class CardRules
         },
         ["U_CARD_286"] = new()
         {
-            PowerDescription = PowerDescriptionKind.Native,
-            PowerAmount = PowerAmountKind.Native,
-            SinglePower = false,
         },
         ["U_CARD_287"] = new()
         {
@@ -904,9 +838,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.Native,
-            PowerAmount = PowerAmountKind.Native,
-            SinglePower = false,
         },
         ["U_CARD_288"] = new()
         {
@@ -928,9 +859,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Arrow],
             UpgradedTips = [CardTip.Arrow],
-            PowerDescription = PowerDescriptionKind.TurnGroups,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_344"] = new()
         {
@@ -942,9 +870,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.Applications,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_344B"] = new()
         {
@@ -956,9 +881,6 @@ internal static partial class CardRules
             },
             Tips = [CardTip.Knowledge],
             UpgradedTips = [CardTip.Knowledge],
-            PowerDescription = PowerDescriptionKind.Applications,
-            PowerAmount = PowerAmountKind.Applications,
-            SinglePower = false,
         },
         ["U_CARD_346"] = new()
         {

@@ -28,12 +28,7 @@
       ],
       "upgradedTips": [
         "Arrow"
-      ],
-      "power": {
-        "description": "Passive",
-        "amount": "Applications",
-        "single": true
-      }
+      ]
     },
     "A": {
       "fields": {
@@ -69,12 +64,7 @@
       ],
       "upgradedTips": [
         "Knowledge"
-      ],
-      "power": {
-        "description": "Passive",
-        "amount": "Applications",
-        "single": true
-      }
+      ]
     },
     "JK32": {
       "fields": {
@@ -89,12 +79,7 @@
       "upgradedTips": [
         "Knowledge",
         "Energy"
-      ],
-      "power": {
-        "description": "ThresholdSum",
-        "amount": "Threshold",
-        "single": false
-      }
+      ]
     },
     "JK32B": {
       "tips": [
@@ -138,11 +123,6 @@
       "fields": {
         "Amount": "N1",
         "DisplayedAmount": "N1"
-      },
-      "power": {
-        "description": "ThresholdSum",
-        "amount": "Applications",
-        "single": false
       }
     },
     "JK49": {
@@ -203,12 +183,7 @@
       ],
       "upgradedTips": [
         "Energy"
-      ],
-      "power": {
-        "description": "RepeatedApplications",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "JA64": {},
     "JA65": {
@@ -336,12 +311,7 @@
       ],
       "upgradedTips": [
         "Arrow"
-      ],
-      "power": {
-        "description": "Native",
-        "amount": "Native",
-        "single": false
-      }
+      ]
     },
     "JA88": {
       "fields": {
@@ -424,12 +394,7 @@
       ],
       "upgradedTips": [
         "Knowledge"
-      ],
-      "power": {
-        "description": "RepeatedApplications",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "JK133": {
       "fields": {
@@ -463,11 +428,6 @@
       "upgradedTips": [
         "Arrow"
       ],
-      "power": {
-        "description": "ThresholdSum",
-        "amount": "Threshold",
-        "single": false
-      },
       "fields": {
         "Turns": "N0",
         "DisplayedAmount": "N0",
@@ -498,12 +458,7 @@
       ],
       "upgradedTips": [
         "Arrow"
-      ],
-      "power": {
-        "description": "BlockSum",
-        "amount": "Block",
-        "single": false
-      }
+      ]
     },
     "JA119": {
       "fields": {
@@ -529,12 +484,7 @@
       },
       "relatedCards": [
         "JA119"
-      ],
-      "power": {
-        "description": "ThresholdSum",
-        "amount": "Threshold",
-        "single": false
-      }
+      ]
     },
     "JA145": {
       "fields": {
@@ -561,12 +511,7 @@
       "upgradedTips": [
         "Knowledge",
         "Energy"
-      ],
-      "power": {
-        "description": "ThresholdSum",
-        "amount": "Threshold",
-        "single": false
-      }
+      ]
     },
     "JK206": {
       "tips": [
@@ -587,13 +532,7 @@
         "Knowledge"
       ]
     },
-    "JK235": {
-      "power": {
-        "description": "Applications",
-        "amount": "Applications",
-        "single": false
-      }
-    },
+    "JK235": {},
     "JK235B": {
       "fields": {
         "DrawCount": "N1"
@@ -623,12 +562,7 @@
       ],
       "upgradedTips": [
         "Arrow"
-      ],
-      "power": {
-        "description": "ThresholdSum",
-        "amount": "Applications",
-        "single": true
-      }
+      ]
     },
     "JK260": {
       "fields": {
@@ -639,12 +573,7 @@
       ],
       "upgradedTips": [
         "Knowledge"
-      ],
-      "power": {
-        "description": "AmountWithThreshold",
-        "amount": "Amount",
-        "single": false
-      }
+      ]
     },
     "U_CARD_005": {
       "fields": {
@@ -717,12 +646,7 @@
     "U_CARD_008": {
       "relatedCards": [
         "U_CARD_008B"
-      ],
-      "power": {
-        "description": "RepeatedApplications",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_008B": {
       "fields": {
@@ -732,11 +656,6 @@
     "U_CARD_010": {
       "fields": {
         "DrawCount": "N0"
-      },
-      "power": {
-        "description": "CategoryGroups",
-        "amount": "Applications",
-        "single": false
       }
     },
     "U_CARD_011": {
@@ -777,12 +696,7 @@
       "upgradedTips": [
         "Knowledge",
         "Arrow"
-      ],
-      "power": {
-        "description": "CategoryGroups",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_017": {
       "tips": [
@@ -802,12 +716,7 @@
       "upgradedTips": [
         "Arrow",
         "Meteor"
-      ],
-      "power": {
-        "description": "DamageGroups",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_030": {
       "tips": [
@@ -985,12 +894,7 @@
       "upgradedTips": [
         "Knowledge",
         "Energy"
-      ],
-      "power": {
-        "description": "KnowledgePlayProgress",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_207": {
       "tips": [
@@ -1081,26 +985,14 @@
       ]
     },
     "U_CARD_239": {},
-    "U_CARD_240": {
-      "power": {
-        "description": "DamageSum",
-        "amount": "Damage",
-        "single": false
-      }
-    },
+    "U_CARD_240": {},
     "U_CARD_241": {},
     "U_CARD_241B": {
       "relatedCards": [
         "U_CARD_241"
       ]
     },
-    "U_CARD_243": {
-      "power": {
-        "description": "Passive",
-        "amount": "Applications",
-        "single": false
-      }
-    },
+    "U_CARD_243": {},
     "U_CARD_260": {
       "fields": {
         "NewCost": "N1"
@@ -1125,13 +1017,7 @@
         "Arrow"
       ]
     },
-    "U_CARD_286": {
-      "power": {
-        "description": "Native",
-        "amount": "Native",
-        "single": false
-      }
-    },
+    "U_CARD_286": {},
     "U_CARD_287": {
       "tips": [
         "Arrow"
@@ -1139,11 +1025,6 @@
       "upgradedTips": [
         "Arrow"
       ],
-      "power": {
-        "description": "Native",
-        "amount": "Native",
-        "single": false
-      },
       "fields": {
         "Delay": "N0"
       }
@@ -1169,12 +1050,7 @@
       ],
       "upgradedTips": [
         "Arrow"
-      ],
-      "power": {
-        "description": "TurnGroups",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_344": {
       "fields": {
@@ -1187,12 +1063,7 @@
       ],
       "upgradedTips": [
         "Knowledge"
-      ],
-      "power": {
-        "description": "Applications",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_344B": {
       "fields": {
@@ -1205,12 +1076,7 @@
       ],
       "upgradedTips": [
         "Knowledge"
-      ],
-      "power": {
-        "description": "Applications",
-        "amount": "Applications",
-        "single": false
-      }
+      ]
     },
     "U_CARD_346": {},
     "U_CARD_348": {},

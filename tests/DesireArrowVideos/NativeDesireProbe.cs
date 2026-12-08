@@ -21,7 +21,7 @@ public static class Startup
     public static void Initialize()
     {
         var harmony = new Harmony("Junna.DesireArrowVideos.Observe");
-        harmony.Patch(AccessTools.Method(typeof(CatalogPower), nameof(CatalogPower.AfterCardPlayed)),
+        harmony.Patch(AccessTools.Method(typeof(CardGrantPower), nameof(CardGrantPower.AfterCardPlayed)),
             prefix: new HarmonyMethod(typeof(Observe), nameof(Observe.BeforePower)),
             postfix: new HarmonyMethod(typeof(Observe), nameof(Observe.AfterPower)));
         harmony.Patch(AccessTools.Method(typeof(ArrowCombat), nameof(ArrowCombat.Accelerate)),

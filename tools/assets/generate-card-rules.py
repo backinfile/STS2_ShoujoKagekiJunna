@@ -31,7 +31,7 @@ def generate(root=ROOT, check=False):
     for key, rule in sorted(rules.items()):
         if key not in cards:
             raise ValueError(f'Unknown card rule {key}')
-        allowed = {'fields', 'tips', 'upgradedTips', 'power', 'relatedCards', 'loopAsArrow'}
+        allowed = {'fields', 'tips', 'upgradedTips', 'relatedCards'}
         if set(rule) - allowed:
             raise ValueError(f'Unknown properties for {key}')
         lines += ['        [' + quoted(key) + '] = new()', '        {']
@@ -51,33 +51,33 @@ def generate(root=ROOT, check=False):
                 raise ValueError(f'Duplicate {source} for {key}')
             if values:
                 lines += ['            ' + target + ' = [' + ', '.join(member('CardTip', value) for value in values) + '],']
-        if 'loopAsArrow' in rule:
-            if not isinstance(rule['loopAsArrow'], bool):
-                raise ValueError(f'Invalid loopAsArrow for {key}')
-            lines += ['            LoopAsArrow = ' + str(rule['loopAsArrow']).lower() + ',']
         if 'relatedCards' in rule:
             if set(rule['relatedCards']) - set(cards):
                 raise ValueError(f'Unknown card reference for {key}')
             lines += ['            RelatedCards = [' + ', '.join(quoted(value) for value in rule['relatedCards']) + '],']
-        if 'power' in rule:
-            power = rule['power']
-            lines += ['            PowerDescription = ' + member('PowerDescriptionKind', power['description']) + ',',
-                      '            PowerAmount = ' + member('PowerAmountKind', power['amount']) + ',',
-                      '            SinglePower = ' + str(power['single']).lower() + ',']
         lines += ['        },']
-    powers = set(re.findall(r'CatalogPower\("([^"]+)"\)',
-                 (root / 'src/Models/CatalogPowers.Generated.cs').read_text(encoding='utf-8')))
-    if any('power' not in rules.get(key, {}) for key in powers):
-        raise ValueError('Every catalog power needs an explicit display rule')
     lines += ['    };', '}', '']
     output = '\n'.join(lines)
     path = root / 'src/Models/CardRules.Generated.cs'
     if check:
+        model_dir = root / 'src/Models'
+        declarations = {}
+        for source in model_dir.rglob('*.cs'):
+            text = source.read_text(encoding='utf-8-sig')
+            for model_id, class_name in re.findall(
+                r'\[CustomID\("([^"]+)"\)\]\s*(?:\[[^\]]+\]\s*)*public sealed (?:partial )?class (\w+)', text
+            ):
+                if model_id in declarations:
+                    raise ValueError(f'Duplicate model ID {model_id} in {source.name}')
+                declarations[model_id] = class_name
+        for card in cards.values():
+            if declarations.get(card['modelId']) != card['className']:
+                raise ValueError(f'Card {card["id"]} needs its own C# model {card["className"]}')
         if not path.exists() or path.read_text(encoding='utf-8') != output:
             raise ValueError('Generated card rules are out of date')
     else:
         path.write_text(output, encoding='utf-8', newline='\n')
-    print(f'Validated {len(rules)} card rules, {len(powers)} power rules and saved field identities.')
+    print(f'Validated {len(rules)} card metadata entries and saved field identities.')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
