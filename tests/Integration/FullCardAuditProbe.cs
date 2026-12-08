@@ -810,7 +810,10 @@ internal sealed partial class AuditScenario(Player player, CardDefinition defini
             Check("连结梦想打出后进入弃牌堆", _source.Pile?.Type, PileType.Discard);
         }
         if (Id == "U_CARD_347")
+        {
+            Check("栖木向自己打出", _source.TargetType, TargetType.Self);
             Check("已布置飞矢升级数量", _helpers.Count(card => ArrowCombat.Find(card) != null && card.IsUpgraded), Empty ? 0 : upgraded ? 2 : 1);
+        }
         if (Id == "JA53")
         {
             var drawn = AuditObserver.Drawn.ToArray();

@@ -1,5 +1,5 @@
 {
-  "revision": 8073,
+  "revision": 8090,
   "cards": [
     {
       "id": "JA15",
@@ -3718,7 +3718,7 @@
       "upgradedCost": 1,
       "costsX": false,
       "type": "攻击",
-      "target": "AnyEnemy",
+      "target": "Self",
       "arrowSubtype": "技能",
       "rarity": "普通",
       "pool": true,

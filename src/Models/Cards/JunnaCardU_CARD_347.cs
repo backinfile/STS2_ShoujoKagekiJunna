@@ -14,7 +14,7 @@ using ShoujoKagekiJunna.Combat;
 namespace ShoujoKagekiJunna.Models;
 
 [CustomID("JUNNA_U_CARD_347")]
-public sealed class JunnaCardU_CARD_347() : CatalogCard("U_CARD_347", 1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class JunnaCardU_CARD_347() : CatalogCard("U_CARD_347", 1, CardType.Attack, CardRarity.Common, TargetType.Self)
 {
     public override bool GainsBlock => true;
 
