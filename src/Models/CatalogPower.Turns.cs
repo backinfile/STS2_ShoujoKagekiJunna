@@ -14,7 +14,6 @@ public abstract partial class CatalogPower
 {
     protected virtual Task TurnStarted(Grant grant, PlayerChoiceContext context) => Task.CompletedTask;
     protected virtual Task TurnEnding(Grant grant, PlayerChoiceContext context) => Task.CompletedTask;
-    protected virtual Task BeforeHandFlush(PlayerChoiceContext context, Player player) => Task.CompletedTask;
     protected virtual bool EndsWithTurn => false;
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {
@@ -22,8 +21,6 @@ public abstract partial class CatalogPower
         foreach (var grant in _grants.ToArray()) await TurnStarted(grant, context);
         if (RemainingTriggers != null) Synchronize();
     }
-    public override Task BeforeFlush(PlayerChoiceContext context, Player player)
-        => player == Owner.Player ? BeforeHandFlush(context, player) : Task.CompletedTask;
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != CombatSide.Player || !participants.Contains(Owner)) return;
